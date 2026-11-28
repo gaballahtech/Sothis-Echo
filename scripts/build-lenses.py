@@ -150,6 +150,20 @@ LENS_SITES = {
         },
         'label': 'Mexico City subsidence',
     },
+    'brazil': {
+        # Amazon deforestation (Brazil, 2026). Track 132 asc, frame 173; DHDH pre/post.
+        'bbox': (-60.2, -8.2, -59.8, -7.8),
+        'coords': (-8.1, -60.0),
+        'gcov': {
+            'before': 'NISAR_L2_PR_GCOV_025_132_A_173_2005_DHDH_A_20260717T094441_20260717T094515_P05023_N_F_J_001',
+            'after': 'NISAR_L2_PR_GCOV_035_132_A_173_2005_DHDH_A_20261114T094439_20261114T094514_P05036_N_F_J_001',
+        },
+        'gslc': {
+            'before': 'NISAR_L2_PR_GSLC_025_132_A_173_2005_DHDH_A_20260717T094441_20260717T094515_P05023_N_F_J_001',
+            'after': 'NISAR_L2_PR_GSLC_035_132_A_173_2005_DHDH_A_20261114T094439_20261114T094514_P05036_N_F_J_001',
+        },
+        'label': 'Amazon deforestation',
+    },
 }
 
 

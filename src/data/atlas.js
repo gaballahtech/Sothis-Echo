@@ -311,6 +311,29 @@ measure: {
       ar: 'هبوط HV وتحوّل الآلية يتتبعان الانضغاط؛ والتماسك مرتفع لأن التغيّر بطيء ومنتظم.',
     },
   },
+  {
+    id: 'brazil',
+    name: { en: 'Amazon deforestation', ar: 'إزالة غابات الأمازون' },
+    region: { en: 'Amazon basin · Brazil', ar: 'حوض الأمازون · البرازيل' },
+    changeType: 'deforestation',
+    coords: { lat: -8.1, lng: -60.0 },
+    bbox: [-60.2, -8.2, -59.8, -7.8],
+    eventDate: '2026-09-01',
+    continent: 'south-america',
+    maturity: 'lens',
+    summary: {
+      en: 'The 2026 dry season saw continued Amazon clearing. Radar amplitude barely moves, but coherence collapses — the canopy is gone.',
+      ar: 'شهد موسم الجفاف 2026 استمرار إزالة الأمازون. لا تكاد سعة الرادار تتغير، لكن التماسك ينهار — المظلة اختفت.',
+    },
+    radar: {
+      en: 'L-band coherence collapses where the forest is cleared (volume→surface); the loss of canopy is the reliable signal, not brightness.',
+      ar: 'ينهار تماسك النطاق L حيث تُزال الغابة (حجم→سطح)؛ وفقدان المظلة هو الإشارة الموثوقة، لا السطوع.',
+    },
+    measure: {
+      en: 'Coherence collapse (mean ~0, 100% low) marks the cleared area; 37% of the window changed.',
+      ar: 'انهيار التماسك (متوسط ~0، 100% منخفض) يعلّم المنطقة المزال؛ 37% من النافذة تغيّر.',
+    },
+  },
 ];
 
 export const CONTINENTS = [

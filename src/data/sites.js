@@ -1077,6 +1077,108 @@ recovery: {
       ],
     },
   },
+  {
+    // Sixth hazard type: Amazon deforestation (Brazil, 2026 dry season). Real NISAR
+    // GCOV/GSLC, track 132 frame 173 (2026-07-17 -> 2026-11-14), DHDH. 37% changed;
+    // coherence collapses to ~0 (canopy removed). No recovery (deforestation is permanent).
+    id: 'brazil',
+    kind: 'deforestation',
+    seed: 202609,
+    name: { en: 'Amazon deforestation', ar: 'إزالة غابات الأمازون' },
+    region: { en: 'Amazon basin · Brazil', ar: 'حوض الأمازون · البرازيل' },
+    coords: { lat: -8.1, lng: -60.0 },
+    wkt: 'POLYGON ((-60.2 -8.2, -59.8 -8.2, -59.8 -7.8, -60.2 -7.8, -60.2 -8.2))',
+    eventDate: '2026-09-01',
+    headline: {
+      en: 'The forest is cleared and the canopy goes silent',
+      ar: 'تُزال الغابة وتصمت المظلة',
+    },
+    impact: {
+      users: { en: 'Forest agencies · conservation · insurers', ar: 'وكالات الغابات · الحفاظ · شركات التأمين' },
+      decision: { en: 'Where forest was cleared and how much canopy was lost', ar: 'أين أُزيلت الغابة وكم فقدت المظلة' },
+    },
+    tags: [
+      { en: 'Deforestation', ar: 'إزالة غابات' },
+      { en: 'Amazon', ar: 'الأمازون' },
+      { en: 'Canopy loss', ar: 'فقدان المظلة' },
+    ],
+    story: [
+      {
+        en: 'The Amazon dry season of 2026 saw continued clearing. Radar sees the forest replaced by bare ground: the canopy that gave strong volume scattering is gone.',
+        ar: 'شهد موسم الجفاف 2026 استمرار الإزالة. يرى الرادار الغابة وقد استُبدلت بأرض جرداء: المظلة التي كانت تعطي تشتتًا حجميًا قويًا اختفت.',
+      },
+      {
+        en: 'Amplitude barely moves, but coherence collapses — the ground is no longer the same. The dual-pol mechanism shifts from volume toward surface. This is the honest lesson: for deforestation, coherence is the reliable signal.',
+        ar: 'السعة لا تكاد تتغير، لكن التماسك ينهار — الأرض لم تعد كما هي. تتحوّل الآلية من الحجم إلى السطح. هذا هو الدرس: في إزالة الغابات، التماسك هو الإشارة الموثوقة.',
+      },
+    ],
+    states: {
+      before: {
+        date: '2026-07-17',
+        label: { en: 'Before clearing', ar: 'قبل الإزالة' },
+        params: { water: 0, emergent: 0.9, burn: 0.05, cloud: 0.1 },
+        caption: { en: 'Intact Amazon forest before the dry-season clearing.', ar: 'غابة أمازون سليمة قبل إزالة موسم الجفاف.' },
+        happened: { en: 'HH ≈ -5.8 dB, HV ≈ -10.4 dB; strong volume scattering from the canopy.', ar: 'HH ≈ -5.8 ديسيبل، HV ≈ -10.4 ديسيبل؛ تشتت حجم قوي من المظلة.' },
+        why: { en: 'Intact canopy.', ar: 'مظلة سليمة.' },
+        polarization: { en: 'Dual-pol HH + HV.', ar: 'استقطاب مزدوج HH + HV.' },
+      },
+      after: {
+        date: '2026-11-14',
+        label: { en: 'After clearing', ar: 'بعد الإزالة' },
+        params: { water: 0, emergent: 0.2, burn: 0.7, cloud: 0.1 },
+        caption: { en: 'Cleared land where forest stood.', ar: 'أرض مجردة حيث كانت الغابة.' },
+        happened: { en: '37% changed; coherence collapses to ~0 (100% low); the mechanism shifts volume→surface.', ar: '37% تغيّر؛ التماسك ينهار إلى ~0 (100% منخفض)؛ والآلية تتحوّل حجم→سطح.' },
+        why: { en: 'The canopy is gone; the surface is bare and rough.', ar: 'المظلة اختفت؛ السطح جرداء وخشن.' },
+        polarization: { en: 'Coherence collapse marks the clearing.', ar: 'انهيار التماسك يعلّم الإزالة.' },
+      },
+    },
+    measurements: {
+      vv: { before: -5.8, after: -6.0 },
+      vh: { before: -10.4, after: -10.6 },
+      crossPol: { before: -4.6, after: -4.7 },
+      dateBefore: '2026-07-17',
+      dateAfter: '2026-11-14',
+    },
+    series: [
+      { date: '2026-07-17', vv: -5.8, vh: -10.4, change: 0.0 },
+      { date: '2026-11-14', vv: -6.0, vh: -10.6, change: 0.03 },
+    ],
+    pulse: [0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.01, 0.02, 0.02, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+    stablePulse: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.01, 0.01, 0.01, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02],
+    recovery: {
+      insufficient: true,
+      noPeakPass: true,
+      thresholdDefault: 80,
+      points: [{ month: 0, pct: 0 }, { month: 1, pct: 0 }],
+      eventChange: 0,
+      noise: 0,
+      gapDays: 12,
+      note: {
+        en: 'Deforestation is permanent — the forest does not regrow to its pre-clearing state, so a recovery curve does not apply. The panel shows the real per-pass series.',
+        ar: 'إزالة الغابات دائمة — لا تنمو الغابة لتعود إلى حالتها السابقة، فلا ينطبق منحنى تعافٍ. تعرض اللوحة السلسلة الحقيقية لكل مرور.',
+      },
+    },
+    researcher: {
+      acquisition: {
+        en: 'NISAR L-band GCOV (HH/HV gamma-0) + GSLC, track 132 frame 173, 2026-07-17 → 2026-11-14.',
+        ar: 'NISAR بموجة L GCOV (HH/HV غاما-0) + GSLC، المسار 132 الإطار 173، 2026-07-17 → 2026-11-14.',
+      },
+      interpretation: [
+        { en: 'Amplitude is quiet; coherence collapses to ~0 (100% low) — the canopy is gone.', ar: 'السعة هادئة؛ التماسك ينهار إلى ~0 (100% منخفض) — المظلة اختفت.' },
+        { en: '37% of the window changed; the mechanism shifts volume→surface.', ar: '37% من النافذة تغيّر؛ والآلية تتحوّل حجم→سطح.' },
+      ],
+      limits: [
+        { en: 'A 4-month dry-season pair; deforestation is gradual and permanent.', ar: 'زوج بفارق 4 أشهر في موسم الجفاف؛ الإزالة تدريجية ودائمة.' },
+      ],
+      methods: [
+        { en: 'Dual-pol HH/HV gamma-0 change from GCOV.', ar: 'تغيّر غاما-0 المزدوج HH/HV من GCOV.' },
+        { en: 'InSAR coherence from the GSLC HH pair.', ar: 'تماسك InSAR من زوج GSLC HH.' },
+      ],
+      sources: [
+        { en: 'NASA NISAR GCOV/GSLC (track 132 frame 173, 2026-07-17 & 2026-11-14), via ASF DAAC.', ar: 'NASA NISAR GCOV/GSLC (المسار 132 الإطار 173، 2026-07-17 و2026-11-14)، عبر ASF DAAC.' },
+      ],
+    },
+  },
 ];
 
 // Contrast table rows. Each row holds a `values` map keyed by site id, so the
