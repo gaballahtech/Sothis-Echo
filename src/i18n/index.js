@@ -38,7 +38,7 @@ const en = {
     provenance: 'Real NISAR L-band data · free & open · via NASA ASF',
     lastPass: 'Last real NISAR pass: 8 Nov 2026',
     reach: 'Real 2026 events · millions affected (Mexico City 22M · Limpopo 610k · Attica 30k ha)',
-    impact: 'Built for civil protection, forest services and researchers — 6 measured sites across 6 continents and 4 hazard types.',
+    impact: 'Built for civil protection, forest services and researchers — 8 measured sites across 6 continents and 6 hazard types.',
     honesty: 'The only site that says “insufficient” when the data doesn’t support a number — honesty enforced in code; new sites are added by data alone (no code).',
     ctaSee: 'See what the camera misses',
     ctaListen: 'Hear the surface',
@@ -585,7 +585,7 @@ subtitle:
   atlas: {
     title: 'Global atlas',
     subtitle:
-      'A curated field guide to NISAR-detectable change across six continents — six fully-measured case studies (Big Sur, Vietnam, Attica, Limpopo, Kilauea, Cantzama) plus explainers for the hazard types NISAR watches worldwide.',
+      'A curated field guide to NISAR-detectable change across six continents — eight fully-measured case studies (Big Sur, Vietnam, Attica, Limpopo, Kilauea, Cantzama, Mexico City, Amazon) plus explainers for the hazard types NISAR watches worldwide.',
     mapLabel: 'World map of change sites',
     lensMark: 'Measured (real lens)',
     measured: 'Measured',
@@ -717,7 +717,7 @@ const ar = {
     provenance: 'بيانات نيسار الحقيقية (نطاق L) · مجانية ومفتوحة · عبر ASF',
     lastPass: 'آخر مرور NISAR حقيقي: 8 نوفمبر 2026',
     reach: 'أحداث حقيقية 2026 · ملايين متأثرون (مكسيكو سيتي 22 مليون · ليمبوبو 610 آلاف · أتيكا 30 ألف هكتار)',
-    impact: 'مبني للحماية المدنية وخدمات الغابات والباحثين — 6 مواقع مقاسة عبر 6 قارات و4 أنواع كوارث.',
+    impact: 'مبني للحماية المدنية وخدمات الغابات والباحثين — 8 مواقع مقاسة عبر 6 قارات و6 أنواع كوارث.',
     honesty: 'الموقع الوحيد الذي يقول «غير كافٍ» عندما لا تدعم البيانات رقمًا — الأمانة مفعّلة في الكود؛ والمواقع تُضاف بالبيانات وحدها (بلا كود).',
     ctaSee: 'شاهد ما تفوته الكاميرا',
     ctaListen: 'اسمع سطح الأرض',
@@ -1260,7 +1260,7 @@ radarCaptionSentinel:
   atlas: {
     title: 'الأطلس العالمي',
     subtitle:
-      'دليل ميداني منتقى لأنواع التغيّر التي يرصدها نيسار عبر ست قارات — ست دراسات مقاسة بالكامل (بيغ سور، فيتنام، أتيكا، ليمبوبو، كيلويا، كانتازاما) إضافة إلى شروحات تعليمية لأنواع المخاطر التي يراقبها نيسار عالميًا.',
+      'دليل ميداني منتقى لأنواع التغيّر التي يرصدها نيسار عبر ست قارات — ثماني دراسات مقاسة بالكامل (بيغ سور، فيتنام، أتيكا، ليمبوبو، كيلويا، كانتازاما، مكسيكو سيتي، الأمازون) إضافة إلى شروحات تعليمية لأنواع المخاطر التي يراقبها نيسار عالميًا.',
     mapLabel: 'خريطة عالمية لمواقع التغيّر',
     lensMark: 'مقيس (عدسة حقيقية)',
     measured: 'مقيس',

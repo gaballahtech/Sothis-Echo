@@ -22,7 +22,7 @@
 
 ---
 
-**Sothis Echo** turns raw **NISAR L-band** data into a story you can see, hear and question. It follows six measured 2026 events on six continents — the **Big Sur megafire** (California), the **Attica megafire** (Greece), the **Central Vietnam flood**, the **Limpopo floods** (Southern Africa), the **Kilauea volcano** (Hawaii) and the **Cantzama landslide** (Ecuador) — across four hazard types (fire, flood, volcano, landslide), and lets you open any of them as a full-screen **case file**, then **compare two places side by side** with a single click.
+**Sothis Echo** turns raw **NISAR L-band** data into a story you can see, hear and question. It follows eight measured 2026 events on six continents — the **Big Sur megafire** (California), the **Attica megafire** (Greece), the **Central Vietnam flood**, the **Limpopo floods** (Southern Africa), the **Kilauea volcano** (Hawaii), the **Cantzama landslide** (Ecuador), **Mexico City subsidence** and **Amazon deforestation** (Brazil) — across six hazard types (fire, flood, volcano, landslide, subsidence, deforestation), and lets you open any of them as a full-screen **case file**, then **compare two places side by side** with a single click.
 
 > **Live:** <https://sothisecho.vercel.app> · Built for the **NASA Space Apps Challenge**.
 
@@ -113,7 +113,7 @@ A timed reasoning game over real change maps: choose an answer, then read the ev
 | 🔬 **Three independent lenses** | Amplitude · InSAR coherence · dual-pol scattering mechanism |
 | 📂 **Per-site case files** | A full-screen dossier for each measured site, with a dedicated sidebar |
 | ⚖️ **Strong comparison** | Pin a second site; synced sections; side-by-side or stacked; vitals diff |
-| 🌍 **Global field guide** | Change sites across six continents, six fully measured (all six continents, 4 hazard types) |
+| 🌍 **Global field guide** | Change sites across six continents, eight fully measured (6 hazard types) |
 | 🤖 **Sothis AI** | Grounded, context-aware chat about NISAR, radar and the data |
 | 🔊 **Sonification** | Hear the satellite-pass series as sound |
 | 🗣️ **Fully bilingual** | English + العربية with full RTL, persisted choice |
