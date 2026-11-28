@@ -6,7 +6,7 @@
  */
 export const sundarbansSnapshot = {
   "site": "sundarbans",
-  "computedAt": "2026-11-25",
+  "computedAt": "2026-11-28",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "thresholdDb": 2.0,
@@ -60,14 +60,14 @@ export const sundarbansSnapshot = {
     "before": {
       "date": "2026-09-09",
       "granule": "NISAR_L2_PR_GCOV_030_054_A_010_4005_DHDH_A_20260909T222101_20260909T222140_P05023_N_F_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     },
     "after": {
       "date": "2026-09-21",
       "granule": "NISAR_L2_PR_GCOV_031_054_A_010_4005_DHDH_A_20260921T222101_20260921T222140_P05023_N_F_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     }
   }
 };

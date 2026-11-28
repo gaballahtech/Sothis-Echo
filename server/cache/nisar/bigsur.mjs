@@ -6,7 +6,7 @@
  */
 export const bigsurSnapshot = {
   "site": "bigsur",
-  "computedAt": "2026-11-25",
+  "computedAt": "2026-11-28",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "thresholdDb": 2.0,
@@ -60,14 +60,14 @@ export const bigsurSnapshot = {
     "before": {
       "date": "2026-08-16",
       "granule": "NISAR_L2_PR_GCOV_028_042_D_070_4005_DHDH_A_20260816T025639_20260816T025713_P05023_N_F_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     },
     "after": {
       "date": "2026-08-28",
       "granule": "NISAR_L2_PR_GCOV_029_042_D_070_4005_DHDH_A_20260828T025638_20260828T025713_P05023_N_F_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     }
   }
 };

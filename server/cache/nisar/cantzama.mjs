@@ -6,7 +6,7 @@
  */
 export const cantzamaSnapshot = {
   "site": "cantzama",
-  "computedAt": "2026-11-26",
+  "computedAt": "2026-11-28",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "thresholdDb": 2.0,
@@ -60,14 +60,14 @@ export const cantzamaSnapshot = {
     "before": {
       "date": "2026-07-03",
       "granule": "NISAR_L2_PR_GCOV_024_112_D_090_4005_DHDH_A_20260703T233946_20260703T234021_P05023_N_F_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     },
     "after": {
       "date": "2026-07-15",
       "granule": "NISAR_L2_PR_GCOV_025_112_D_090_4005_DHDH_A_20260715T233946_20260715T234020_P05023_N_F_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     }
   }
 };

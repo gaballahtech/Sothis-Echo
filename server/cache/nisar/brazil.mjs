@@ -60,14 +60,14 @@ export const brazilSnapshot = {
     "before": {
       "date": "2026-07-17",
       "granule": "NISAR_L2_PR_GCOV_025_132_A_173_2005_DHDH_A_20260717T094441_20260717T094515_P05023_N_F_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     },
     "after": {
       "date": "2026-11-14",
       "granule": "NISAR_L2_PR_GCOV_035_132_A_173_2005_DHDH_A_20261114T094439_20261114T094514_P05036_N_F_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     }
   }
 };

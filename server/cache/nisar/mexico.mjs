@@ -6,7 +6,7 @@
  */
 export const mexicoSnapshot = {
   "site": "mexico",
-  "computedAt": "2026-11-26",
+  "computedAt": "2026-11-28",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "thresholdDb": 2.0,
@@ -60,14 +60,14 @@ export const mexicoSnapshot = {
     "before": {
       "date": "2026-01-10",
       "granule": "NISAR_L2_PR_GCOV_010_019_A_011_4005_DHDH_A_20260110T120542_20260110T120616_P05023_N_F_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     },
     "after": {
       "date": "2026-01-22",
       "granule": "NISAR_L2_PR_GCOV_011_019_A_011_4005_DHDH_A_20260122T120542_20260122T120617_P05023_N_F_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     }
   }
 };

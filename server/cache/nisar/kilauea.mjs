@@ -6,7 +6,7 @@
  */
 export const kilaueaSnapshot = {
   "site": "kilauea",
-  "computedAt": "2026-11-25",
+  "computedAt": "2026-11-28",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "thresholdDb": 2.0,
@@ -60,14 +60,14 @@ export const kilaueaSnapshot = {
     "before": {
       "date": "2026-01-14",
       "granule": "NISAR_L2_PR_GCOV_010_072_D_079_4005_DHDH_A_20260114T045817_20260114T045837_P05023_N_P_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     },
     "after": {
       "date": "2026-01-26",
       "granule": "NISAR_L2_PR_GCOV_011_072_D_079_4005_DHDH_A_20260126T045818_20260126T045838_P05023_N_P_J_001",
-      "width": 900,
-      "height": 600
+      "width": 640,
+      "height": 420
     }
   }
 };
