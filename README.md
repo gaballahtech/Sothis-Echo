@@ -122,7 +122,7 @@ A timed reasoning game over real change maps: choose an answer, then read the ev
 
 - **NISAR 101** — the mission, the two radar bands, the 12-day repeat, and why radar sees structure and moisture instead of colour.
 - **Camera vs radar slider** — drag a divider between a cloud-blinded optical basemap and the same place in radar.
-- **Six measured study areas** — the **August 2026 Big Sur megafire**, the **July 2026 Attica megafire (Greece)**, the **September 2026 Central Vietnam flood**, the **January 2026 Limpopo floods (Southern Africa)**, the **2026 Kilauea volcano (Hawaii)** and the **July 2026 Cantzama landslide (Ecuador)** — four hazard types across six continents. Each has before/after scenes, "what happened / why radar saw it / read the polarization" boxes, and a swipe comparison.
+- **Eight measured study areas** — the **2026 Big Sur megafire**, **Attica megafire (Greece)**, **Central Vietnam flood**, **Limpopo floods (Southern Africa)**, **Kilauea volcano (Hawaii)**, **Cantzama landslide (Ecuador)**, **Mexico City subsidence** and **Amazon deforestation (Brazil)** — six hazard types across six continents. Each has before/after scenes, "what happened / why radar saw it / read the polarization" boxes, and a swipe comparison.
 - **Case files** — open any measured site as a near-fullscreen dossier: sidebar (identity + vitals + section nav) and a main pane that shows one facet at a time.
 - **Three lenses** — amplitude, InSAR coherence and dual-pol mechanism, each computed from real NISAR granules.
 - **Compare mode** — pin a second site, synced sections, side-by-side/stacked layouts, and a vitals strip (ΔHH / ΔHV / cross-pol).
