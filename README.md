@@ -28,6 +28,8 @@
 
 > **Reproducible & honest:** every number is computed from public NISAR granules (committed scripts + `manifest.mjs`); where data is missing the site says *unavailable* — never a fabricated value.
 
+> **Uncertainty-aware, data-first:** Sothis Echo is the only site that says *insufficient* when the data doesn't support a number — and adding a new place is **data-only** (no code), so the platform scales with the data, not with developers.
+
 <details open>
 <summary><strong>Table of contents</strong></summary>
 
