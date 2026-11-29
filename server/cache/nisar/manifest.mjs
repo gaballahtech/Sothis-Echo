@@ -9,11 +9,13 @@ import { brazilSnapshot } from './brazil.mjs';
 import { brazilRgbBase64 } from './brazil-rgb.mjs';
 import { brazilHhBase64 } from './brazil-hh.mjs';
 import { brazilChangeBase64 } from './brazil-change.mjs';
+import { brazilRecovery } from './brazil-recovery.mjs';
 import { lensesSnapshot as brazilLensesSnapshot } from './brazil-lenses.mjs';
 import { cantzamaSnapshot } from './cantzama.mjs';
 import { cantzamaRgbBase64 } from './cantzama-rgb.mjs';
 import { cantzamaHhBase64 } from './cantzama-hh.mjs';
 import { cantzamaChangeBase64 } from './cantzama-change.mjs';
+import { cantzamaRecovery } from './cantzama-recovery.mjs';
 import { lensesSnapshot as cantzamaLensesSnapshot } from './cantzama-lenses.mjs';
 import { greeceSnapshot } from './greece.mjs';
 import { greeceRgbBase64 } from './greece-rgb.mjs';
@@ -36,6 +38,7 @@ import { mexicoSnapshot } from './mexico.mjs';
 import { mexicoRgbBase64 } from './mexico-rgb.mjs';
 import { mexicoHhBase64 } from './mexico-hh.mjs';
 import { mexicoChangeBase64 } from './mexico-change.mjs';
+import { mexicoRecovery } from './mexico-recovery.mjs';
 import { lensesSnapshot as mexicoLensesSnapshot } from './mexico-lenses.mjs';
 import { sundarbansSnapshot } from './sundarbans.mjs';
 import { sundarbansRgbBase64 } from './sundarbans-rgb.mjs';
@@ -76,5 +79,5 @@ export const SNAPSHOT_CHANGE = {
   mexico: mexicoChangeBase64,
   sundarbans: sundarbansChangeBase64,
 };
-export const RECOVERY = [bigsurRecovery, kilaueaRecovery, limpopoRecovery, sundarbansRecovery];
+export const RECOVERY = [bigsurRecovery, brazilRecovery, cantzamaRecovery, kilaueaRecovery, limpopoRecovery, mexicoRecovery, sundarbansRecovery];
 export const LENSES = [bigsurLensesSnapshot, brazilLensesSnapshot, cantzamaLensesSnapshot, greeceLensesSnapshot, kilaueaLensesSnapshot, limpopoLensesSnapshot, mexicoLensesSnapshot, sundarbansLensesSnapshot];
