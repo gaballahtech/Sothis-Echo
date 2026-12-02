@@ -334,6 +334,29 @@ measure: {
       ar: 'انهيار التماسك (متوسط ~0، 100% منخفض) يعلّم المنطقة المزال؛ 37% من النافذة تغيّر.',
     },
   },
+  {
+    id: 'alps',
+    name: { en: 'Alpine glacier', ar: 'نهر جليدي (الألب)' },
+    region: { en: 'Valais · Switzerland', ar: 'فاليه · سويسرا' },
+    changeType: 'glacier',
+    coords: { lat: 46.0, lng: 7.8 },
+    bbox: [7.775, 45.975, 7.825, 46.025],
+    eventDate: '2026-08-15',
+    continent: 'europe',
+    maturity: 'lens',
+    summary: {
+      en: 'The 2026 Alpine melt removed ice. Radar amplitude barely moved, but coherence collapsed — the ice is gone.',
+      ar: 'أزال جفاف 2026 الجليد. لا تكاد سعة الرادار تتغير، لكن التماسك انهار — الجليد اختفى.',
+    },
+    radar: {
+      en: 'L-band coherence collapses where the ice melts; the loss of the ice that held the surface is the reliable signal.',
+      ar: 'ينهار تماسك النطاق L حيث يذوب الجليد؛ وفقدان الجليد الذي كان يربط السطح هو الإشارة الموثوقة.',
+    },
+    measure: {
+      en: 'Coherence collapse (mean 0.30, 71% low) marks the ice loss; 47.8% of the window changed.',
+      ar: 'انهيار التماسك (متوسط 0.30، 71% منخفض) يعلّم فقدان الجليد؛ 47.8% من النافذة تغيّر.',
+    },
+  },
 ];
 
 export const CONTINENTS = [

@@ -164,6 +164,20 @@ LENS_SITES = {
         },
         'label': 'Amazon deforestation',
     },
+    'alps': {
+        # Alpine glacier (Valais, 2026). Track 037 desc, frame 065; DHDH pre/post.
+        'bbox': (7.775, 45.975, 7.825, 46.025),
+        'coords': (46.0, 7.8),
+        'gcov': {
+            'before': 'NISAR_L2_PR_GCOV_024_037_D_065_4005_DHDH_A_20260628T183426_20260628T183501_P05023_N_F_J_001',
+            'after': 'NISAR_L2_PR_GCOV_036_037_D_065_4005_DHDH_A_20261119T183425_20261119T183500_P05036_N_F_J_001',
+        },
+        'gslc': {
+            'before': 'NISAR_L2_PR_GSLC_024_037_D_065_4005_DHDH_A_20260628T183426_20260628T183501_P05023_N_F_J_001',
+            'after': 'NISAR_L2_PR_GSLC_036_037_D_065_4005_DHDH_A_20261119T183425_20261119T183500_P05036_N_F_J_001',
+        },
+        'label': 'Alpine glacier',
+    },
 }
 
 
@@ -181,7 +195,7 @@ def token():
 def search(level, wkt, start='2026-01-01T00:00:00Z', end='2026-12-31T23:59:59Z'):
     q = urlencode({
         'dataset': 'NISAR', 'processingLevel': level, 'intersectsWith': wkt,
-        'start': start, 'end': end, 'output': 'json', 'maxResults': 5000,
+        'start': start, 'end': end, 'output': 'json', 'maxResults': 500,
     })
     out = subprocess.run(['curl', '-sS', '-m', str(FETCH_TIMEOUT), f'{ASF}?{q}'],
                          capture_output=True, text=True, timeout=FETCH_TIMEOUT + 10)

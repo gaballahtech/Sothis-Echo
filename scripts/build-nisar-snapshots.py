@@ -149,6 +149,18 @@ SITES = {
         'before': 'NISAR_L2_PR_GCOV_025_132_A_173_2005_DHDH_A_20260717T094441_20260717T094515_P05023_N_F_J_001',
         'after': 'NISAR_L2_PR_GCOV_035_132_A_173_2005_DHDH_A_20261114T094439_20261114T094514_P05036_N_F_J_001',
     },
+    'alps': {
+        # Alpine glacier (Valais, Switzerland, 2026 melt). Track 037 descending,
+        # frame 065, DHDH pre/post (2026-06-28 -> 2026-11-19). Both DHDH.
+        'kind': 'glacier',
+        'label': 'Alpine glacier',
+        'coords': (46.0, 7.8),
+        'bbox': (7.775, 45.975, 7.825, 46.025),
+        'window': 'calibration',
+        'eventDate': '2026-08-15',
+        'before': 'NISAR_L2_PR_GCOV_024_037_D_065_4005_DHDH_A_20260628T183426_20260628T183501_P05023_N_F_J_001',
+        'after': 'NISAR_L2_PR_GCOV_036_037_D_065_4005_DHDH_A_20261119T183425_20261119T183500_P05036_N_F_J_001',
+    },
 }
 
 
@@ -185,7 +197,7 @@ def asf_granules(wkt):
         'start': '2026-01-01T00:00:00Z',
         'end': '2026-12-31T23:59:59Z',
         'output': 'json',
-        'maxResults': 5000,
+        'maxResults': 500,
     })
     url = f'{ASF}?{query}'
     out = subprocess.run(['curl', '-sS', '-m', str(FETCH_TIMEOUT), url], capture_output=True, text=True)

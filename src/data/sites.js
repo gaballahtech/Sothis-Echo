@@ -1179,6 +1179,108 @@ recovery: {
       ],
     },
   },
+  {
+    // Seventh hazard type: Alpine glacier (Valais, Switzerland, 2026 melt). Real
+    // NISAR GCOV/GSLC, track 037 frame 065 (2026-06-28 -> 2026-11-19), DHDH.
+    // 47.8% changed; coherence collapses (0.301, 71.4% low) — ice loss. No recovery.
+    id: 'alps',
+    kind: 'glacier',
+    seed: 202608,
+    name: { en: 'Alpine glacier', ar: 'نهر جليدي (الألب)' },
+    region: { en: 'Valais, Switzerland', ar: 'فاليه، سويسرا' },
+    coords: { lat: 46.0, lng: 7.8 },
+    wkt: 'POLYGON ((7.775 45.975, 7.825 45.975, 7.825 46.025, 7.775 46.025, 7.775 45.975))',
+    eventDate: '2026-08-15',
+    headline: {
+      en: 'The glacier is losing its ice',
+      ar: 'النهر الجليدي يفقد جليده',
+    },
+    impact: {
+      users: { en: 'Glacier services · water managers · insurers', ar: 'خدمات الأنهار الجليدية · مديرو المياه · شركات التأمين' },
+      decision: { en: 'Where the glacier is retreating fastest', ar: 'أين يتراجع النهر الجليدي أسرع' },
+    },
+    tags: [
+      { en: 'Glacier', ar: 'نهر جليدي' },
+      { en: 'Ice loss', ar: 'فقدان الجليد' },
+      { en: 'Alps', ar: 'الألب' },
+    ],
+    story: [
+      {
+        en: 'The 2026 Alpine melt removed ice and snow. Radar amplitude barely moves, but coherence collapses — the surface is no longer the same.',
+        ar: 'أزال جفاف 2026 الجليد والثلج. لا تكاد سعة الرادار تتغير، لكن التماسك ينهار — السطح لم يعد كما هو.',
+      },
+      {
+        en: 'For a glacier, coherence is the reliable signal: the ice that held the surface together is gone.',
+        ar: 'في النهر الجليدي، التماسك هو الإشارة الموثوقة: الجليد الذي كان يربط السطح اختفى.',
+      },
+    ],
+    states: {
+      before: {
+        date: '2026-06-28',
+        label: { en: 'Before the melt', ar: 'قبل الجفاف' },
+        params: { water: 0.1, emergent: 0.8, burn: 0.05, cloud: 0.1 },
+        caption: { en: 'Alpine glacier before the 2026 melt.', ar: 'نهر جليدي قبل جفاف 2026.' },
+        happened: { en: 'HH ≈ -6.6 dB, HV ≈ -13.4 dB.', ar: 'HH ≈ -6.6 ديسيبل، HV ≈ -13.4 ديسيبل.' },
+        why: { en: 'Ice and snow present.', ar: 'جليد وثلج موجودان.' },
+        polarization: { en: 'Dual-pol HH + HV.', ar: 'استقطاب مزدوج HH + HV.' },
+      },
+      after: {
+        date: '2026-11-19',
+        label: { en: 'After the melt', ar: 'بعد الجفاف' },
+        params: { water: 0.1, emergent: 0.3, burn: 0.5, cloud: 0.1 },
+        caption: { en: 'The glacier after the melt.', ar: 'النهر الجليدي بعد الجفاف.' },
+        happened: { en: '47.8% changed; coherence collapses (71.4% low); the mechanism shifts (40.4%).', ar: '47.8% تغيّر؛ التماسك ينهار (71.4% منخفض)؛ والآلية تتحوّل (40.4%).' },
+        why: { en: 'The ice is gone; the surface is exposed.', ar: 'الجليد اختفى؛ السطح مكشوف.' },
+        polarization: { en: 'Coherence collapse marks the ice loss.', ar: 'انهيار التماسك يعلّم فقدان الجليد.' },
+      },
+    },
+    measurements: {
+      vv: { before: -6.6, after: -7.0 },
+      vh: { before: -13.4, after: -14.5 },
+      crossPol: { before: -6.8, after: -7.4 },
+      dateBefore: '2026-06-28',
+      dateAfter: '2026-11-19',
+    },
+    series: [
+      { date: '2026-06-28', vv: -6.6, vh: -13.4, change: 0.0 },
+      { date: '2026-11-19', vv: -7.0, vh: -14.5, change: 0.03 },
+    ],
+    pulse: [0.0, 0.0, 0.0, 0.0, 0.01, 0.01, 0.02, 0.02, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03, 0.03],
+    stablePulse: [0.0, 0.0, 0.0, 0.0, 0.0, 0.01, 0.01, 0.01, 0.01, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02],
+    recovery: {
+      insufficient: true,
+      noPeakPass: true,
+      thresholdDefault: 80,
+      points: [{ month: 0, pct: 0 }, { month: 1, pct: 0 }],
+      eventChange: 0,
+      noise: 0,
+      gapDays: 12,
+      note: {
+        en: 'A glacier does not regrow to its pre-melt state — a recovery curve does not apply. The panel shows the real per-pass series.',
+        ar: 'النهر الجليدي لا ينمو عائدًا إلى حالته السابقة — لا ينطبق منحنى تعافٍ. تعرض اللوحة السلسلة الحقيقية لكل مرور.',
+      },
+    },
+    researcher: {
+      acquisition: {
+        en: 'NISAR L-band GCOV (HH/HV gamma-0) + GSLC, track 037 frame 065, 2026-06-28 → 2026-11-19.',
+        ar: 'NISAR بموجة L GCOV (HH/HV غاما-0) + GSLC، المسار 037 الإطار 065، 2026-06-28 → 2026-11-19.',
+      },
+      interpretation: [
+        { en: 'Amplitude is quiet; coherence collapses (0.301, 71.4% low) — the ice is gone.', ar: 'السعة هادئة؛ التماسك ينهار (0.301، 71.4% منخفض) — الجليد اختفى.' },
+        { en: '47.8% changed; the mechanism shifts (40.4%).', ar: '47.8% تغيّر؛ والآلية تتحوّل (40.4%).' },
+      ],
+      limits: [
+        { en: 'A 5-month melt-season pair; glacier change is gradual.', ar: 'زوج بفارق 5 أشهر في موسم الجفاف؛ التغيّر تدريجي.' },
+      ],
+      methods: [
+        { en: 'Dual-pol HH/HV gamma-0 change from GCOV.', ar: 'تغيّر غاما-0 المزدوج HH/HV من GCOV.' },
+        { en: 'InSAR coherence from the GSLC HH pair.', ar: 'تماسك InSAR من زوج GSLC HH.' },
+      ],
+      sources: [
+        { en: 'NASA NISAR GCOV/GSLC (track 037 frame 065, 2026-06-28 & 2026-11-19), via ASF DAAC.', ar: 'NASA NISAR GCOV/GSLC (المسار 037 الإطار 065، 2026-06-28 و2026-11-19)، عبر ASF DAAC.' },
+      ],
+    },
+  },
 ];
 
 // Contrast table rows. Each row holds a `values` map keyed by site id, so the
