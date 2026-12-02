@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Button, Card } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
 import SariAvatar from './SariAvatar';
+import { useTypewriter } from '../utils/useTypewriter';
 
 const STORAGE_KEY = 'sothis-guide:v1';
 
@@ -86,6 +87,9 @@ export function Coachmark() {
   const { active, dismiss } = useGuide();
   const [rect, setRect] = useState(null);
   const tip = TIPS.find((x) => x.id === active);
+  const bodyText = tip ? t(tip.body) : '';
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const { displayed, isTyping, skip } = useTypewriter(bodyText, { speed: 32, enabled: !reduced });
 
   useEffect(() => {
     if (!tip) { setRect(null); return undefined; }
@@ -112,10 +116,13 @@ export function Coachmark() {
       <div className="coachmark-ring" style={{ left: rect.left - 6, top: rect.top - 6, width: rect.width + 12, height: rect.height + 12 }} aria-hidden="true" />
       <Card className="coachmark" elevation={4} style={{ left: Math.max(12, Math.min(rect.left, window.innerWidth - 372)), top: cardTop }} role="dialog" aria-label={t('guide.tour')}>
         <div className="coachmark-head">
-          <SariAvatar size={72} />
+          <SariAvatar talking={isTyping} size={72} />
           <div className="coachmark-title">{t(tip.title)}</div>
         </div>
-        <p className="coachmark-body">{t(tip.body)}</p>
+        <p className="coachmark-body" onClick={skip}>
+          {displayed}
+          {isTyping ? <span className="sari-caret" aria-hidden="true" /> : null}
+        </p>
         <div className="coachmark-actions">
           <Button small variant="outlined" text={t('guide.skip')} onClick={() => dismiss(tip.id)} />
           <Button small intent="primary" text={t('guide.gotIt')} onClick={() => dismiss(tip.id)} />
