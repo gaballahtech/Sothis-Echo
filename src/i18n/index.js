@@ -564,8 +564,8 @@ subtitle:
     populationTotal: 'Population (total)',
   },
   aiChat: {
-    title: 'Sothis AI',
-    open: 'Open Sothis AI',
+    title: 'SARI',
+    open: 'Open SARI',
     hint: 'Ask me anything about NISAR, radar, or the data on this page.',
     placeholder: 'Type your question...',
     inputLabel: 'Your question',
@@ -1240,8 +1240,8 @@ radarCaptionSentinel:
     populationTotal: 'السكان (الإجمالي)',
   },
   aiChat: {
-    title: 'Sothis AI',
-    open: 'فتح Sothis AI',
+    title: 'ساري',
+    open: 'فتح ساري',
     hint: 'اسألني أي شيء عن نيسار أو الرادار أو البيانات المعروضة في هذه الصفحة.',
     placeholder: 'اكتب سؤالك...',
     inputLabel: 'سؤالك',

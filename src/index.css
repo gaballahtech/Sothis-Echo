@@ -3993,6 +3993,9 @@ html[data-theme='dark'] .ai-chat-panel {
   padding: 12px;
 }
 .coachmark-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.sari-avatar { object-fit: contain; display: inline-block; flex: 0 0 auto; }
+.coachmark-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.coachmark-head .coachmark-title { margin: 0; }
 .coachmark-body { margin: 0 0 10px; font-size: 12.5px; line-height: 1.45; }
 .coachmark-actions { display: flex; gap: 8px; justify-content: flex-end; }
 .tour-beacon {

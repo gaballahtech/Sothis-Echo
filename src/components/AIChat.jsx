@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { useCaseFile } from '../context/CaseFileContext';
 import GlossaryText from './GlossaryText';
+import SariAvatar from './SariAvatar';
 import { useActiveSection } from '../utils/useActiveSection';
 import { localized } from '../data/localized';
 import { API_BASE } from '../services/sarApi';
@@ -227,6 +228,7 @@ export default function AIChat() {
       ) : (
         <div className="ai-chat-panel" ref={panelRef} role="dialog" aria-label={t('aiChat.title')}>
           <div className="ai-chat-head">
+            <SariAvatar talking={isTyping || loading} size={36} />
             <span className="ai-chat-head-title">{t('aiChat.title')}</span>
             <div className="ai-chat-head-actions">
               <button className="ai-chat-close" onClick={() => setOpen(false)} aria-label={t('common.close')}>
