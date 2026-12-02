@@ -217,14 +217,19 @@ export default function AIChat() {
   return (
     <div className="ai-chat-root">
       {!open ? (
-        <button
-          className="ai-chat-toggle"
-          onClick={() => setOpen(true)}
-          aria-label={t('aiChat.open')}
-          title={t('aiChat.open')}
-        >
-          {t('aiChat.title')}
-        </button>
+        <>
+          <div className="ai-chat-sari" aria-hidden="true">
+            <SariAvatar size={56} />
+          </div>
+          <button
+            className="ai-chat-toggle"
+            onClick={() => setOpen(true)}
+            aria-label={t('aiChat.open')}
+            title={t('aiChat.open')}
+          >
+            {t('aiChat.title')}
+          </button>
+        </>
       ) : (
         <div className="ai-chat-panel" ref={panelRef} role="dialog" aria-label={t('aiChat.title')}>
           <div className="ai-chat-head">
