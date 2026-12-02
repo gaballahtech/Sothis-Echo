@@ -10,6 +10,7 @@ import Recovery from './Recovery';
 import TimeSeries from './TimeSeries';
 import RapidResponse from './RapidResponse';
 import Sonification from './Sonification';
+import SariGuide from './SariGuide';
 import SeeThrough from './SeeThrough';
 import ExplainPanel from './ExplainPanel';
 import ValidationFacet from './ValidationFacet';
@@ -171,6 +172,7 @@ function Workspace() {
       </aside>
 
       <div className="casefile-main">
+        <SariGuide section={activeSection} />
         <div className="casefile-toolbar">
           <div className="casefile-toolbar-group">
             {!isComparing ? (
