@@ -228,7 +228,7 @@ export default function AIChat() {
       ) : (
         <div className="ai-chat-panel" ref={panelRef} role="dialog" aria-label={t('aiChat.title')}>
           <div className="ai-chat-head">
-            <SariAvatar talking={isTyping || loading} size={36} />
+            <SariAvatar talking={isTyping || loading} size={52} />
             <span className="ai-chat-head-title">{t('aiChat.title')}</span>
             <div className="ai-chat-head-actions">
               <button className="ai-chat-close" onClick={() => setOpen(false)} aria-label={t('common.close')}>

@@ -110,9 +110,9 @@ export function Coachmark() {
   return (
     <>
       <div className="coachmark-ring" style={{ left: rect.left - 6, top: rect.top - 6, width: rect.width + 12, height: rect.height + 12 }} aria-hidden="true" />
-      <Card className="coachmark" elevation={4} style={{ left: Math.max(12, Math.min(rect.left, window.innerWidth - 320)), top: cardTop }} role="dialog" aria-label={t('guide.tour')}>
+      <Card className="coachmark" elevation={4} style={{ left: Math.max(12, Math.min(rect.left, window.innerWidth - 372)), top: cardTop }} role="dialog" aria-label={t('guide.tour')}>
         <div className="coachmark-head">
-          <SariAvatar size={48} />
+          <SariAvatar size={72} />
           <div className="coachmark-title">{t(tip.title)}</div>
         </div>
         <p className="coachmark-body">{t(tip.body)}</p>

@@ -14,11 +14,11 @@ export default function SariGuide({ section }) {
   const line = SARI_LINES[section] || SARI_LINES.overview;
   const text = line[language] || line.en;
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const { displayed, isTyping, skip } = useTypewriter(text, { speed: 16, enabled: !reduced });
+  const { displayed, isTyping, skip } = useTypewriter(text, { speed: 32, enabled: !reduced });
 
   return (
     <div className="sari-guide" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-      <SariAvatar talking={isTyping} size={56} />
+      <SariAvatar talking={isTyping} size={76} />
       <div className="sari-bubble" onClick={skip} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); skip(); } }}>
         {displayed}
         {isTyping ? <span className="sari-caret" aria-hidden="true" /> : null}

@@ -3987,16 +3987,16 @@ html[data-theme='dark'] .ai-chat-panel {
 }
 .coachmark {
   position: fixed;
-  width: 300px;
+  width: 360px;
   max-width: calc(100vw - 24px);
   z-index: 960;
-  padding: 12px;
+  padding: 14px;
 }
 .coachmark-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
 .sari-avatar { object-fit: contain; display: inline-block; flex: 0 0 auto; }
 .sari-guide { display: flex; align-items: flex-start; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--te-rule, var(--bp-surface-border-color-default, #e1e1e1)); background: var(--te-bg, #f7f6f2); }
 .bp6-dark .sari-guide { background: #0c0e13; }
-.sari-bubble { flex: 1; padding: 8px 12px; border: 1px solid var(--te-rule, var(--bp-surface-border-color-default, #e1e1e1)); border-radius: 8px; font-size: 13.5px; line-height: 1.5; cursor: pointer; min-height: 40px; }
+.sari-bubble { flex: 1; padding: 10px 14px; border: 1px solid var(--te-rule, var(--bp-surface-border-color-default, #e1e1e1)); border-radius: 8px; font-size: 15px; line-height: 1.5; cursor: pointer; min-height: 44px; }
 .sari-caret { display: inline-block; width: 6px; height: 1em; background: currentColor; animation: ai-chat-blink 1s steps(1) infinite; vertical-align: text-bottom; }
 @media (prefers-reduced-motion: reduce) { .sari-caret { animation: none; } }
 .coachmark-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
