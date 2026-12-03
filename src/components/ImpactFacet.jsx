@@ -41,6 +41,14 @@ export default function ImpactFacet({ embedded = false, siteId }) {
           <p className="body-copy">{t('impact.pathBody')}</p>
         </Panel>
 
+        <Panel title={t('impact.breaksTitle')} bodyClassName="card-pad">
+          <p className="body-copy">{t('impact.breaksBody')}</p>
+        </Panel>
+
+        <Panel title={t('impact.businessTitle')} bodyClassName="card-pad">
+          <p className="body-copy">{t('impact.businessBody')}</p>
+        </Panel>
+
         <Panel title={t('impact.accessTitle')} bodyClassName="card-pad" className="impact-access">
           <ul className="impact-list">
             <li>{t('impact.accessSonify')}</li>

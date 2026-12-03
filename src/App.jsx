@@ -21,6 +21,7 @@ import Method from './components/Method';
 import Team from './components/Team';
 import Footer from './components/Footer';
 import GuidedTour from './components/GuidedTour';
+import DemoMode from './components/DemoMode';
 import { CoachmarksProvider, Coachmark, CoachmarkTriggers, TourBeacon } from './components/Coachmarks';
 import AIChat from './components/AIChat';
 import './index.css';
@@ -64,6 +65,7 @@ function AppContent() {
       <Coachmark />
       <TourBeacon />
       <CaseFileOverlay />
+      <DemoMode />
       <AIChat />
     </div>
   );

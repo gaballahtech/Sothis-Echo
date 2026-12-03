@@ -6,7 +6,7 @@
 
 ### Radar stories of a changing Earth — the accessible, honest NISAR atlas
 
-> **A camera stops at cloud. Radar doesn't.** Sothis Echo is a bilingual, data-honest **NISAR** atlas: 9 sites, 7 hazards, 2 languages, and a **change-confidence index** that tells you when it can — and can't — time the change. Every number is computed from real satellite granules, and the tool says **insufficient** rather than inventing a date.
+> **The honest NISAR tool that tells you what changed, when, and how sure it is.** A camera stops at cloud. Radar doesn't. Sothis Echo is a bilingual, data-honest **NISAR** atlas: 9 sites, 7 hazards, 2 languages, and a **change-confidence index**. Every number is computed from real satellite granules, and the tool says **insufficient** rather than inventing a date.
 
 [![Live demo](https://img.shields.io/badge/Live%20Demo-sothisecho.vercel.app-brightgreen?style=for-the-badge)](https://sothisecho.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)

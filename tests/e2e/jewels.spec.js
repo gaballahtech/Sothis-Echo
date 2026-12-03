@@ -369,3 +369,24 @@ test('SARI discloses AI use', async ({ page }) => {
   await expect(page.locator('.ai-chat-disclosure')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('Play demo runs the core flow', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+  await page.getByTestId('demo-play').click();
+  await expect(page.getByTestId('demo-bar')).toBeVisible();
+  await expect(page.locator('.casefile-dialog')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Impact facet shows what-breaks-first and company panels', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+  await openCaseFile(page, 'bigsur');
+  await caseSection(page, /Impact & access|الأثر والوصول/);
+  await expect(page.getByText(/What breaks first|إيه اللي بيكسر الأول/)).toBeVisible();
+  await expect(page.getByText(/Could this be a company\?|ممكن تكون شركة؟/)).toBeVisible();
+  expect(errors).toEqual([]);
+});

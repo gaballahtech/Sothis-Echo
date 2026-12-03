@@ -30,7 +30,7 @@ const en = {
   hero: {
     title: 'Radar sees what a camera can\'t.',
     subtitle:
-      'The accessible, honest NISAR atlas: 7 hazards, 2 languages, and a change-confidence index that tells you when it can — and can\'t — time the change.',
+      'The honest NISAR tool that tells you what changed, when, and how sure it is — across 7 hazards, in 2 languages.',
     why: 'In 2026 NISAR saw a Nepal slope move weeks before the flood — but no one read it in time. Radar sees through cloud, smoke and darkness; Sothis Echo reads the signal.',
     learn: [
       'See what a camera misses',
@@ -45,6 +45,7 @@ const en = {
     honesty: 'The only site that says “insufficient” when the data doesn’t support a number — honesty enforced in code; new sites are added by data alone (no code).',
     ctaSee: 'See what the camera misses',
     ctaListen: 'Hear the surface',
+    ctaDemo: 'Play the 30-second demo',
     liveData: 'NISAR L-band record',
     lastPass: 'Last real pass',
     statusLive: 'LIVE',
@@ -686,6 +687,12 @@ subtitle:
     accessBilingual: 'Bilingual English / Arabic with full right-to-left support.',
     accessHonest: 'Honest insufficient states — the tool says when it does not know.',
     reproLine: 'Open-source (MIT) · reproducible with scripts/build-*.py · live at sothisecho.vercel.app',
+    breaksTitle: 'What breaks first',
+    breaksBody:
+      'The change-timing is only confident where the radar step is clearly above noise (1 of 7 sites here); the rest are honestly insufficient. The 2.5 km window mean smooths local damage, and GCOV amplitude is not centimetre InSAR. Mitigation: per-site detectability, explicit uncertainty, and a path to validated GUNW.',
+    businessTitle: 'Could this be a company?',
+    businessBody:
+      'Yes — a decision-support layer for emergency managers, insurers and NGOs who need to know where and when the ground changed, and how sure the record is. The data pipeline is open and automated, so the path from prototype to product is ingest → alert → report, not a rewrite.',
   },
   sources: {
     title: 'Sources & methods',
@@ -701,6 +708,13 @@ subtitle:
     reproBody:
       'Everything is regenerated from the committed cache with scripts/build-nisar-snapshots.py, build-lenses.py, build-echo-alert.py and build-nisar-manifest.py. Open-source (MIT).',
     citeTitle: 'References',
+  },
+  demo: {
+    step1: 'Step 1 · The change alert — what changed, when, and how sure.',
+    step2: 'Step 2 · The detectability matrix — where it works and where it honestly cannot.',
+    step3: 'Step 3 · Impact & sources — who it helps, what it would take, and the references.',
+    next: 'Next',
+    stop: 'Stop',
   },
   validation: {
     title: 'How we checked this',
@@ -805,7 +819,7 @@ const ar = {
   hero: {
     title: 'الرادار يرى ما لا تراه الكاميرا.',
     subtitle:
-      'أطلس نيسار الأمين والمتاح: 7 مخاطر، لغتان، ومؤشر ثقة التغيير الذي يقلّك إمتى يقدر — وإمتى ما يقدرش — يوقّت التغيير.',
+      'أداة نيسار الأمينة اللي بتقولك إيه اللي اتغيّر، إمتى، وإقد إيه متأكد — عبر 7 مخاطر، بلغتين.',
     why: 'في 2026 رأى نيسار منحدرًا في نيبال يتحرك قبل أسابيع من الفيضان — لكن أحدًا لم يقرأه في الوقت المناسب. الرادار يرى عبر السحاب والدخان والظلام؛ وSothis Echo يقرأ الإشارة.',
     learn: [
       'شاهد ما تفوته الكاميرا',
@@ -820,6 +834,7 @@ const ar = {
     honesty: 'الموقع الوحيد الذي يقول «غير كافٍ» عندما لا تدعم البيانات رقمًا — الأمانة مفعّلة في الكود؛ والمواقع تُضاف بالبيانات وحدها (بلا كود).',
     ctaSee: 'شاهد ما تفوته الكاميرا',
     ctaListen: 'اسمع سطح الأرض',
+    ctaDemo: 'شغّل الديمو (30 ثانية)',
     liveData: 'سجل نيسار نطاق L',
     lastPass: 'آخر مرور حقيقي',
     statusLive: 'مباشر',
@@ -1457,6 +1472,12 @@ radarCaptionSentinel:
     accessBilingual: 'ثنائي اللغة إنجليزي/عربي مع دعم كامل للكتابة من اليمين إلى اليسار.',
     accessHonest: 'حالات «غير كافٍ» صادقة — الأداة تقول متى لا تعرف.',
     reproLine: 'مفتوح المصدر (MIT) · قابل للتكرار عبر scripts/build-*.py · حيّ على sothisecho.vercel.app',
+    breaksTitle: 'إيه اللي بيكسر الأول',
+    breaksBody:
+      'توقيت التغير واثق فقط عندما تكون خطوة الرادار أعلى بوضوح من الضوضاء (موقع واحد من 7 هنا)؛ والباقي «غير كافٍ» بصدق. متوسط نافذة 2.5 كم ينعّم الضرر المحلي، وGCOV سعة وليس إنسار سنتيمتر. الحل: قابلية لكل موقع، وعدم يقين صريح، وطريق إلى GUNW متحقق.',
+    businessTitle: 'ممكن تكون شركة؟',
+    businessBody:
+      'أيوه — طبقة دعم قرار لإدارة الطوارئ وشركات التأمين والمنظمات اللي محتاجة تعرف فين وإمتى اتغيّر السطح، وإقد إيه السجل متأكد. خط البيانات مفتوح وآلي، فالمسار من نموذج أولي إلى منتج هو استيعاب → إنذار → تقرير، مش إعادة كتابة.',
   },
   sources: {
     title: 'المصادر والمنهج',
@@ -1472,6 +1493,13 @@ radarCaptionSentinel:
     reproBody:
       'كل شيء يُعاد توليده من الكاش الملتزم عبر build-nisar-snapshots.py وbuild-lenses.py وbuild-echo-alert.py وbuild-nisar-manifest.py. مفتوح المصدر (MIT).',
     citeTitle: 'المراجع',
+  },
+  demo: {
+    step1: 'الخطوة 1 · إنذار التغير — إيه اللي اتغيّر، إمتى، وإقد إيه متأكد.',
+    step2: 'الخطوة 2 · مصفوفة القابلية — فين بيشتغل وفين بصدق ما يقدرش.',
+    step3: 'الخطوة 3 · الأثر والمصادر — لمين بيفيد، وإيه اللي ناقص، والمراجع.',
+    next: 'التالي',
+    stop: 'إيقاف',
   },
   validation: {
     title: 'كيف تحققنا من هذا',
