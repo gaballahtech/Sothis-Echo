@@ -370,16 +370,6 @@ test('SARI discloses AI use', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('Play demo runs the core flow', async ({ page }) => {
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  await openApp(page);
-  await page.getByTestId('demo-play').click();
-  await expect(page.getByTestId('demo-bar')).toBeVisible();
-  await expect(page.locator('.casefile-dialog')).toBeVisible();
-  expect(errors).toEqual([]);
-});
-
 test('Impact facet shows what-breaks-first and company panels', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -399,15 +389,5 @@ test('Submission section maps the five criteria', async ({ page }) => {
   await caseSection(page, /Submission|التقديم/);
   await expect(page.locator('.submission-table')).toBeVisible();
   await expect(page.getByText(/Category fit|ملاءمة الفئة/)).toBeVisible();
-  expect(errors).toEqual([]);
-});
-
-test('Atlas has a second Play-demo entry', async ({ page }) => {
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  await openApp(page);
-  await page.locator('#atlas').scrollIntoViewIfNeeded();
-  await page.getByTestId('demo-play-2').click();
-  await expect(page.getByTestId('demo-bar')).toBeVisible();
   expect(errors).toEqual([]);
 });

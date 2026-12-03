@@ -96,13 +96,6 @@ export default function Hero() {
           <div className="hero-actions">
             <Button intent="primary" icon="layers" text={t('hero.ctaSee')} onClick={() => go('see-through')} />
             <Button variant="outlined" icon="volume-up" text={t('hero.ctaListen')} onClick={() => go('sound')} />
-            <Button
-              variant="outlined"
-              icon="play"
-              text={t('hero.ctaDemo')}
-              onClick={() => window.dispatchEvent(new CustomEvent('sothis:demo'))}
-              data-testid="demo-play"
-            />
           </div>
 
           {isApiConfigured() ? (

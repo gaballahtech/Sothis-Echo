@@ -89,7 +89,7 @@ export default function AtlasSection() {
   const { t, i18n } = useTranslation();
   const language = i18n.language;
   const { sites } = useSiteData();
-  const { open: openCaseFile, setActiveSection } = useCaseFile();
+  const { open: openCaseFile } = useCaseFile();
   const [selectedId, setSelectedId] = useState(() => atlasSites[0]?.id);
   const [timeMode, setTimeMode] = useState(false);
   const [expanded, setExpanded] = useState(() => new Set());
@@ -295,29 +295,6 @@ export default function AtlasSection() {
         </div>
 
         <EchoMatrix />
-
-        <div className="atlas-cta-row">
-          <Button
-            intent="primary"
-            icon="play"
-            text={t('hero.ctaDemo')}
-            onClick={() => window.dispatchEvent(new CustomEvent('sothis:demo'))}
-            data-testid="demo-play-2"
-          />
-          <Button
-            variant="outlined"
-            icon="document"
-            text={t('casefile.section.submission')}
-            onClick={() => {
-              const measured = sites.find((s) => s.measured) || sites[0];
-              if (measured) {
-                openCaseFile(measured.id);
-                setActiveSection('submission');
-              }
-            }}
-            data-testid="open-submission"
-          />
-        </div>
       </div>
     </section>
   );
