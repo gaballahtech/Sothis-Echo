@@ -679,6 +679,7 @@ subtitle:
   },
   timeSlider: {
     toggle: 'Time slider',
+    title: 'Time series · date by date',
     play: 'Play',
     pause: 'Pause',
     prev: 'Previous pass',
@@ -696,6 +697,7 @@ subtitle:
   casefile: {
     open: 'Open case file',
     close: 'Close',
+    menu: 'Menu',
     askAI: 'Ask AI about this',
     compare: 'Compare',
     compareWith: 'Compare with',
@@ -1398,6 +1400,7 @@ radarCaptionSentinel:
   },
   timeSlider: {
     toggle: 'شريط الزمن',
+    title: 'السلسلة الزمنية · تاريخًا بتاريخ',
     play: 'تشغيل',
     pause: 'إيقاف',
     prev: 'المرور السابق',
@@ -1415,6 +1418,7 @@ radarCaptionSentinel:
   casefile: {
     open: 'افتح ملف الموقع',
     close: 'إغلاق',
+    menu: 'القائمة',
     askAI: 'اسأل الـ AI عن هذا',
     compare: 'مقارنة',
     compareWith: 'قارن مع',

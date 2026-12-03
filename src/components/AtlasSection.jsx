@@ -6,6 +6,7 @@ import { atlasSites, CHANGE_TYPES } from '../data/atlas';
 import AtlasMap from './AtlasMap';
 import TimeSliderMap from './TimeSliderMap';
 import EchoMatrix from './EchoMatrix';
+import { Panel } from './ui';
 import { useSiteData } from '../context/SiteDataContext';
 import { useCaseFile } from '../context/CaseFileContext';
 import GlossaryText from './GlossaryText';
@@ -153,9 +154,10 @@ export default function AtlasSection() {
             <span className="micro">{t('atlas.mapLabel')}</span>
             {selectedMeasured ? (
               <Button
-                small
-                variant={timeMode ? 'solid' : 'outlined'}
+                intent={timeMode ? 'none' : 'primary'}
+                variant={timeMode ? 'outlined' : 'solid'}
                 active={timeMode}
+                icon="pulse"
                 text={t('timeSlider.toggle')}
                 onClick={() => setTimeMode((v) => !v)}
                 data-testid="time-slider-toggle"
@@ -163,7 +165,9 @@ export default function AtlasSection() {
             ) : null}
           </div>
           {timeMode && selectedMeasured ? (
-            <TimeSliderMap site={selectedMeasured} language={language} />
+            <Panel title={t('timeSlider.title')} bodyClassName="card-pad" className="atlas-time-panel">
+              <TimeSliderMap site={selectedMeasured} language={language} />
+            </Panel>
           ) : (
             <AtlasMap selectedId={selectedId} onSelect={choose} />
           )}
@@ -246,40 +250,43 @@ export default function AtlasSection() {
                           <dd>{LOCAL_IMPACT[site.changeType]?.[language] || LOCAL_IMPACT[site.changeType]?.en || '—'}</dd>
                         </dl>
 
-                        <div className="atlas-card-action">
-                          {measured ? (
-                            <button
-                              type="button"
-                              className="atlas-open"
-                              onClick={(event) => {
-                                event.stopPropagation();
-                                activate(site);
-                              }}
-                              data-testid={isSelected ? 'atlas-open' : undefined}
-                              title={t('atlas.clickToOpen')}
-                            >
-                              {t('casefile.open')} →
-                            </button>
-                          ) : (
+                        {!measured ? (
+                          <div className="atlas-card-action">
                             <span className="atlas-pending micro">{t('atlas.storyNote')}</span>
-                          )}
-                        </div>
+                          </div>
+                        ) : null}
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      className="atlas-details-toggle"
-                      aria-expanded={expanded.has(site.id)}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        toggleExpanded(site.id);
-                      }}
-                      data-testid={`atlas-details-${site.id}`}
-                    >
-                      <span>{t(expanded.has(site.id) ? 'atlas.hideDetails' : 'atlas.showDetails')}</span>
-                      <span className="atlas-details-chevron" aria-hidden="true">⌄</span>
-                    </button>
+                    <div className="atlas-card-foot">
+                      {measured ? (
+                        <button
+                          type="button"
+                          className="atlas-open"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            activate(site);
+                          }}
+                          data-testid={isSelected ? 'atlas-open' : undefined}
+                          title={t('atlas.clickToOpen')}
+                        >
+                          {t('casefile.open')} →
+                        </button>
+                      ) : null}
+                      <button
+                        type="button"
+                        className="atlas-details-toggle"
+                        aria-expanded={expanded.has(site.id)}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          toggleExpanded(site.id);
+                        }}
+                        data-testid={`atlas-details-${site.id}`}
+                      >
+                        <span>{t(expanded.has(site.id) ? 'atlas.hideDetails' : 'atlas.showDetails')}</span>
+                        <span className="atlas-details-chevron" aria-hidden="true">⌄</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </article>

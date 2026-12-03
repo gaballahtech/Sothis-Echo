@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Button, ButtonGroup, Dialog, Tag } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../context/LanguageContext';
@@ -128,10 +128,12 @@ function Workspace() {
     toggleCompare,
     setLayout,
     setActiveSection,
+    close,
   } = useCaseFile();
 
   const primary = sites.find((site) => site.id === openSiteId) ?? sites[0];
   const secondary = isComparing ? sites.find((site) => site.id === compareSiteId) ?? null : null;
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const otherSites = useMemo(
     () => sites.filter((site) => site.id !== openSiteId),
@@ -144,8 +146,23 @@ function Workspace() {
   const dir = language === 'ar' ? 'rtl' : 'ltr';
 
   return (
-    <div className="casefile-shell" dir={dir}>
+    <div className={`casefile-shell${sidebarOpen ? ' is-sidebar-open' : ''}`} dir={dir}>
+      <button
+        type="button"
+        className="casefile-sidebar-backdrop"
+        aria-label={t('casefile.close')}
+        onClick={() => setSidebarOpen(false)}
+      />
       <aside className="casefile-sidebar">
+        <div className="casefile-sidebar-head">
+          <Button
+            className="casefile-sidebar-close"
+            minimal
+            icon="cross"
+            text={t('casefile.close')}
+            onClick={() => setSidebarOpen(false)}
+          />
+        </div>
         <div className="casefile-identity">
           <span className="casefile-kind">{primary.kind ? <Tag minimal>{primary.kind}</Tag> : null}</span>
           <h2 className="casefile-title">{localized(primary.name, language)}</h2>
@@ -175,9 +192,18 @@ function Workspace() {
       </aside>
 
       <div className="casefile-main">
-        <SariGuide section={activeSection} />
         <div className="casefile-toolbar">
           <div className="casefile-toolbar-group">
+            <Button
+              className="casefile-menu-toggle"
+              small
+              outlined
+              icon="menu"
+              active={sidebarOpen}
+              aria-expanded={sidebarOpen}
+              text={t('casefile.menu')}
+              onClick={() => setSidebarOpen((open) => !open)}
+            />
             {!isComparing ? (
               <span className="casefile-compare-hint">{t('casefile.compareHint')}</span>
             ) : null}
@@ -248,6 +274,7 @@ function Workspace() {
               </div>
             </div>
             <div className="casefile-single-body">
+              <SariGuide section={activeSection} />
               <Facet section={activeSection} site={primary} />
             </div>
           </div>

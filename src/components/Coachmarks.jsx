@@ -109,7 +109,9 @@ export function Coachmark() {
   }, [tip]);
 
   if (!tip || !rect) return null;
-  const cardTop = Math.min(rect.bottom + 12, window.innerHeight - 180);
+  // Keep the whole card on-screen: clamp the top so the actions row (Got it)
+  // never falls below the viewport on short/phone screens.
+  const cardTop = Math.max(12, Math.min(rect.bottom + 12, window.innerHeight - 240 - 12));
 
   return (
     <>

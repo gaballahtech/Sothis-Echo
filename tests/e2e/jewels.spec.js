@@ -195,6 +195,34 @@ test('Atlas shows the cross-site change-timing detectability matrix', async ({ p
   expect(errors).toEqual([]);
 });
 
+test('Mobile case file shows content and a slide-in menu drawer', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openApp(page);
+  await openCaseFile(page, 'bigsur');
+
+  const shell = page.locator('.casefile-shell');
+  const menu = page.getByRole('button', { name: /Menu|القائمة/ });
+
+  // Main content is visible by default; the sidebar drawer is closed.
+  await expect(page.locator('.casefile-single-body')).toBeVisible();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(shell).not.toHaveClass(/is-sidebar-open/);
+
+  // Menu opens the drawer.
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await expect(shell).toHaveClass(/is-sidebar-open/);
+
+  // The sidebar close button hides it again.
+  await page.locator('.casefile-sidebar-close').click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(shell).not.toHaveClass(/is-sidebar-open/);
+
+  expect(errors).toEqual([]);
+});
+
 test('Atlas card details toggle expands/collapses without opening the case file', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -223,6 +251,54 @@ test('Atlas card details toggle expands/collapses without opening the case file'
   // Clicking the card itself (not the toggle) opens the case file.
   await card.click();
   await expect(page.locator('.casefile-dialog')).toBeVisible();
+
+  expect(errors).toEqual([]);
+});
+
+test('Atlas collapsed cards show the right actions', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+  await page.locator('#atlas').scrollIntoViewIfNeeded();
+
+  // Measured card: both "Open file" and "Details".
+  const measured = page.getByTestId('atlas-item-bigsur');
+  await expect(measured.locator('.atlas-open')).toBeVisible();
+  await expect(page.getByTestId('atlas-details-bigsur')).toBeVisible();
+
+  // Story-only card: only "Details" (no Open file).
+  const story = page.getByTestId('atlas-item-peru-earthquake');
+  await expect(story.locator('.atlas-open')).toHaveCount(0);
+  await expect(page.getByTestId('atlas-details-peru-earthquake')).toBeVisible();
+
+  expect(errors).toEqual([]);
+});
+
+test('Mobile coachmark "Got it" is tappable', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    try {
+      localStorage.removeItem('sothis-guide:v1');
+      localStorage.setItem('sothis-echo-tour-seen', '1');
+    } catch {
+      /* storage unavailable */
+    }
+  });
+  await page.goto('/');
+  await expect(page.locator('h1')).toBeVisible();
+
+  // Open the guide via the "?" beacon (programmatic click avoids the
+  // launcher's own hit-testing), then "Got it" must be tappable — not covered
+  // by the AI launcher.
+  await page.evaluate(() => {
+    document.querySelector('[data-testid="tour-beacon"]')?.click();
+  });
+  const gotIt = page.locator('.coachmark').getByRole('button', { name: /Got it|فهمت/ });
+  await expect(gotIt).toBeVisible({ timeout: 6000 });
+  await gotIt.click();
+  await expect(page.locator('.coachmark')).toHaveCount(0);
 
   expect(errors).toEqual([]);
 });
