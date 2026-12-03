@@ -1,9 +1,9 @@
 /**
  * Unified AI calling layer with multi-provider fallback.
  *
- * Priority chain (cheapest / fastest first, best quality within each tier):
- *   1. Google Gemini — 6 free-tier keys × 3 efficient models
- *        (gemini-3-flash-preview → gemini-3.1-flash-lite → gemini-3.5-flash-lite)
+ * Priority chain (Google first, fastest model first, then other providers):
+ *   1. Google Gemini — 6 free-tier keys × 3 models, fastest first
+ *        (gemini-3.1-flash-lite → gemini-3-flash-preview → gemini-3.5-flash-lite)
  *   2. Cohere — Command A (free trial key)
  *   3. OpenRouter — free model auto-router (last resort)
  *
@@ -55,7 +55,7 @@ async function tryGemini(key, model, system, messages, maxTokens, temperature) {
         contents,
         generationConfig: { maxOutputTokens: maxTokens, temperature, thinkingConfig: { thinkingBudget: 0 } },
       }),
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(8000),
     },
   );
   const data = await res.json().catch(() => null);
@@ -83,7 +83,7 @@ async function tryCohere(system, messages, maxTokens, temperature) {
       max_tokens: maxTokens,
       temperature,
     }),
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(8000),
   });
   const data = await res.json().catch(() => null);
   const text = data?.message?.content?.[0]?.text?.trim() || null;
@@ -106,7 +106,7 @@ async function tryOpenRouter(system, messages, maxTokens, temperature) {
       max_tokens: maxTokens,
       temperature,
     }),
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(8000),
   });
   const data = await res.json().catch(() => null);
   const text = data?.choices?.[0]?.message?.content?.trim() || null;
