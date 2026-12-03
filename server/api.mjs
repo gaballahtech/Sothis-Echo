@@ -29,6 +29,7 @@ import {
   nisarSnapshotCapabilities,
   nisarLenses,
   nisarRecoverySnapshot,
+  nisarEchoSnapshot,
   nisarSnapshotHh,
   nisarSnapshotChange,
   nisarSnapshotRgb,
@@ -262,6 +263,8 @@ async function getSites() {
           }
         }
         merged.hasLenses = Boolean(nisarLenses(site.id));
+        const nisarEcho = nisarEchoSnapshot(site.id);
+        if (nisarEcho) merged.echo = nisarEcho;
         return merged;
       } catch (error) {
         // Never hide a fallback: the payload says fixture/degraded so the UI

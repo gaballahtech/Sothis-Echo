@@ -284,6 +284,13 @@ function mergeRecovery(local, remote) {
   };
 }
 
+function mergeEcho(local, remote) {
+  // The change-point result is precomputed from the calibrated series; prefer
+  // the live record when present, otherwise keep the bundled reference.
+  if (!remote || typeof remote !== 'object') return local;
+  return { ...local, ...remote };
+}
+
 function mergeSite(local, remote) {
   if (!remote || typeof remote !== 'object') return local;
   const lat = toNumber(remote.coords?.lat);
@@ -301,6 +308,7 @@ function mergeSite(local, remote) {
     pulse: mergePulse(local.pulse, remote.pulse),
     stablePulse: mergePulse(local.stablePulse, remote.stablePulse),
     recovery: mergeRecovery(local.recovery, remote.recovery),
+    echo: mergeEcho(local.echo, remote.echo),
     updatedAt: typeof remote.updatedAt === 'string' ? remote.updatedAt : null,
     source: typeof remote.source === 'string' ? remote.source : local.source,
     hasLenses: remote.hasLenses === true,
@@ -603,15 +611,23 @@ export function buildSiteCsv(site) {
   const granuleBefore = cards.granules?.before || site.states?.before?.nisarGranule || '';
   const granuleAfter = cards.granules?.after || site.states?.after?.nisarGranule || '';
   const recoveryFitted = site.recovery?.fromApi === true;
+  const echo = site.echo || null;
 
   const rows = [
     [
       'site', 'date_or_month', 'vv_db', 'vh_db', 'water_proxy', 'burn_proxy',
       'change_index', 'recovery_pct', 'projected', 'sensor', 'polarizations',
       'unit', 'calibration', 'source', 'granule_before', 'granule_after', 'illustrative',
+      'echo_index', 'echo_onset', 'echo_confidence', 'echo_insufficient',
     ],
   ];
   const context = [sensor, polarizations, unit, calibration, source, granuleBefore, granuleAfter];
+  const echoContext = [
+    echo?.echoIndex ?? '',
+    echo?.onsetDate ?? '',
+    echo?.confidence ?? '',
+    echo?.insufficient ? 'yes' : 'no',
+  ];
   for (const point of site.series || []) {
     rows.push([
       localizedName,
@@ -625,6 +641,7 @@ export function buildSiteCsv(site) {
       '',
       ...context,
       site.degraded || !site.provenance ? 'yes' : 'no',
+      ...echoContext,
     ]);
   }
   if (recoveryFitted) {
@@ -636,6 +653,7 @@ export function buildSiteCsv(site) {
         point.projected ? 'yes' : 'no',
         ...context,
         'no',
+        ...echoContext,
       ]);
     }
   }

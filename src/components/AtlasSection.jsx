@@ -5,6 +5,7 @@ import { localized } from '../data/localized';
 import { atlasSites, CHANGE_TYPES } from '../data/atlas';
 import AtlasMap from './AtlasMap';
 import TimeSliderMap from './TimeSliderMap';
+import EchoMatrix from './EchoMatrix';
 import { useSiteData } from '../context/SiteDataContext';
 import { useCaseFile } from '../context/CaseFileContext';
 import GlossaryText from './GlossaryText';
@@ -90,6 +91,16 @@ export default function AtlasSection() {
   const { open: openCaseFile } = useCaseFile();
   const [selectedId, setSelectedId] = useState(() => atlasSites[0]?.id);
   const [timeMode, setTimeMode] = useState(false);
+  const [expanded, setExpanded] = useState(() => new Set());
+
+  const toggleExpanded = (id) => {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
   const measuredIds = new Set(sites.map((site) => site.id));
 
@@ -222,41 +233,61 @@ export default function AtlasSection() {
                       </button>
                     </div>
 
-                    <dl className="atlas-story">
-                      <dt>{t('atlas.whatHappened')}</dt>
-                      <dd><GlossaryText text={localized(site.summary, language)} /></dd>
-                      <dt>{t('atlas.whyRadar')}</dt>
-                      <dd><GlossaryText text={localized(site.radar, language)} /></dd>
-                      <dt>{t('atlas.whatMeasures')}</dt>
-                      <dd><GlossaryText text={localized(site.measure, language)} /></dd>
-                      <dt>{t('atlas.localImpact')}</dt>
-                      <dd>{LOCAL_IMPACT[site.changeType]?.[language] || LOCAL_IMPACT[site.changeType]?.en || '—'}</dd>
-                    </dl>
+                    <div className={`atlas-card-details${expanded.has(site.id) ? ' is-open' : ''}`}>
+                      <div className="atlas-card-details-inner">
+                        <dl className="atlas-story">
+                          <dt>{t('atlas.whatHappened')}</dt>
+                          <dd><GlossaryText text={localized(site.summary, language)} /></dd>
+                          <dt>{t('atlas.whyRadar')}</dt>
+                          <dd><GlossaryText text={localized(site.radar, language)} /></dd>
+                          <dt>{t('atlas.whatMeasures')}</dt>
+                          <dd><GlossaryText text={localized(site.measure, language)} /></dd>
+                          <dt>{t('atlas.localImpact')}</dt>
+                          <dd>{LOCAL_IMPACT[site.changeType]?.[language] || LOCAL_IMPACT[site.changeType]?.en || '—'}</dd>
+                        </dl>
 
-                    <div className="atlas-card-action">
-                      {measured ? (
-                        <button
-                          type="button"
-                          className="atlas-open"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            activate(site);
-                          }}
-                          data-testid={isSelected ? 'atlas-open' : undefined}
-                          title={t('atlas.clickToOpen')}
-                        >
-                          {t('casefile.open')} →
-                        </button>
-                      ) : (
-                        <span className="atlas-pending micro">{t('atlas.storyNote')}</span>
-                      )}
+                        <div className="atlas-card-action">
+                          {measured ? (
+                            <button
+                              type="button"
+                              className="atlas-open"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                activate(site);
+                              }}
+                              data-testid={isSelected ? 'atlas-open' : undefined}
+                              title={t('atlas.clickToOpen')}
+                            >
+                              {t('casefile.open')} →
+                            </button>
+                          ) : (
+                            <span className="atlas-pending micro">{t('atlas.storyNote')}</span>
+                          )}
+                        </div>
+                      </div>
                     </div>
+
+                    <button
+                      type="button"
+                      className="atlas-details-toggle"
+                      aria-expanded={expanded.has(site.id)}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        toggleExpanded(site.id);
+                      }}
+                      data-testid={`atlas-details-${site.id}`}
+                    >
+                      <span>{t(expanded.has(site.id) ? 'atlas.hideDetails' : 'atlas.showDetails')}</span>
+                      <span className="atlas-details-chevron" aria-hidden="true">⌄</span>
+                    </button>
                   </div>
                 </div>
               </article>
             );
           })}
         </div>
+
+        <EchoMatrix />
       </div>
     </section>
   );

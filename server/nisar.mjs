@@ -25,6 +25,7 @@ import {
   SNAPSHOT_CHANGE,
   RECOVERY,
   LENSES,
+  ECHO,
 } from './cache/nisar/manifest.mjs';
 
 const ASF_SEARCH = 'https://api.daac.asf.alaska.edu/services/search/param';
@@ -353,6 +354,17 @@ const RECOVERY_SNAPSHOTS = new Map(RECOVERY.map((snapshot) => [snapshot.site, sn
 /** Bundled calibrated L-band recovery series for a site, or null. */
 export function nisarRecoverySnapshot(siteId) {
   return RECOVERY_SNAPSHOTS.get(siteId) || null;
+}
+
+const ECHO_SNAPSHOTS = new Map(ECHO.map((snapshot) => [snapshot.site, snapshot]));
+
+/**
+ * Bundled training-free change-point ("Echo Alert") result for a site, or null.
+ * Reports the earliest pass the surface changed, with confidence and an honest
+ * `insufficient` flag when the record cannot support a date.
+ */
+export function nisarEchoSnapshot(siteId) {
+  return ECHO_SNAPSHOTS.get(siteId) || null;
 }
 
 /** Bundled GCOV telemetry for a site, or null when none was precomputed. */

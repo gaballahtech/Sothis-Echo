@@ -157,3 +157,72 @@ test('Selecting a story-only place shows a full radar story card', async ({ page
 
   expect(errors).toEqual([]);
 });
+
+test('Echo Alert times a confident site and marks a weak site insufficient', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+
+  // Big Sur has a confident (if late) change-point.
+  await openCaseFile(page, 'bigsur');
+  await caseSection(page, /Echo Alert|إنذار الصدى/);
+  const body = page.locator('.casefile-single-body');
+  await expect(page.getByTestId('echo-index')).toBeVisible();
+  await expect(page.getByTestId('echo-index')).not.toContainText(/Insufficient|غير كافٍ/);
+  await expect(page.getByTestId('echo-source')).toBeVisible();
+
+  // Cantzama's record cannot support a date — it must say so honestly.
+  await page.keyboard.press('Escape');
+  await openCaseFile(page, 'cantzama');
+  await caseSection(page, /Echo Alert|إنذار الصدى/);
+  await expect(page.getByTestId('echo-insufficient')).toBeVisible();
+  await expect(page.getByTestId('echo-index')).toContainText(/Insufficient|غير كافٍ/);
+
+  expect(errors).toEqual([]);
+});
+
+test('Atlas shows the cross-site change-timing detectability matrix', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+
+  await page.locator('#atlas').scrollIntoViewIfNeeded();
+  const matrix = page.getByTestId('echo-matrix');
+  await expect(matrix).toBeVisible();
+  await expect(page.getByTestId('echo-row-bigsur')).toBeVisible();
+  await expect(page.getByTestId('echo-row-cantzama')).toBeVisible();
+
+  expect(errors).toEqual([]);
+});
+
+test('Atlas card details toggle expands/collapses without opening the case file', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+
+  await page.locator('#atlas').scrollIntoViewIfNeeded();
+  const card = page.getByTestId('atlas-item-bigsur');
+  const toggle = page.getByTestId('atlas-details-bigsur');
+  const details = card.locator('.atlas-card-details');
+
+  // Collapsed by default.
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(details).not.toHaveClass(/is-open/);
+
+  // Expand — details open, but no case file opens.
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(details).toHaveClass(/is-open/);
+  await expect(page.locator('.casefile-dialog')).toBeHidden();
+
+  // Collapse again.
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(details).not.toHaveClass(/is-open/);
+
+  // Clicking the card itself (not the toggle) opens the case file.
+  await card.click();
+  await expect(page.locator('.casefile-dialog')).toBeVisible();
+
+  expect(errors).toEqual([]);
+});

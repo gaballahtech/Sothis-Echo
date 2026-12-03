@@ -1632,6 +1632,58 @@ li,
   margin-top: 4px;
 }
 
+/* Collapsible card details — compact by default, slide down/up on toggle. */
+.atlas-card-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.atlas-card-details.is-open {
+  grid-template-rows: 1fr;
+}
+
+.atlas-card-details-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.atlas-details-toggle {
+  margin-top: 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bp-intent-primary-color, #2d72d2);
+  background: color-mix(in srgb, var(--bp-intent-primary-color, #2d72d2) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bp-intent-primary-color, #2d72d2) 24%, transparent);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.atlas-details-toggle:hover {
+  background: color-mix(in srgb, var(--bp-intent-primary-color, #2d72d2) 14%, transparent);
+}
+
+.atlas-details-toggle:active {
+  transform: translateY(1px);
+}
+
+.atlas-details-chevron {
+  display: inline-block;
+  font-size: 12px;
+  transition: transform 0.28s ease;
+}
+
+.atlas-details-toggle[aria-expanded='true'] .atlas-details-chevron {
+  transform: rotate(180deg);
+}
+
 .atlas-card .atlas-story {
   grid-template-columns: 1fr;
   gap: 1px;
@@ -2168,6 +2220,45 @@ table.bp6-html-table.bp6-html-table-striped tbody tr:nth-child(odd) td {
 .recovery-info-caveat {
   padding-top: 9px;
   border-top: 1px solid var(--te-border);
+}
+
+/* ---------- Echo Alert detectability matrix ---------- */
+.echo-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.echo-matrix th,
+.echo-matrix td {
+  text-align: start;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--te-border);
+  white-space: nowrap;
+}
+
+.echo-matrix th {
+  color: var(--te-muted);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.echo-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.echo-status.is-timed {
+  color: var(--bp-intent-success-color, #2d8a4e);
+  background: color-mix(in srgb, var(--bp-intent-success-color, #2d8a4e) 14%, transparent);
+}
+
+.echo-status.is-insufficient {
+  color: var(--bp-intent-warning-color, #c58b3a);
+  background: color-mix(in srgb, var(--bp-intent-warning-color, #c58b3a) 16%, transparent);
 }
 
 /* ---------- Detective game ---------- */

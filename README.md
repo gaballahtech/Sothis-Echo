@@ -130,6 +130,7 @@ A timed reasoning game over real change maps: choose an answer, then read the ev
 - **Compare mode** — pin a second site, synced sections, side-by-side/stacked layouts, and a vitals strip (ΔHH / ΔHV / cross-pol).
 - **Global atlas** — a world map of change sites across six continents; measured sites open case files, the rest are labelled field-guide entries.
 - **Recovery clock** — parametric recovery curves with confidence intervals, or an honest *insufficient* state with the real per-pass series.
+- **Echo Alert (change-timing)** — a **training-free Bayesian change-point** method that estimates the satellite pass where the surface first changed, with a 95% interval, confidence and an *Echo Alert Index* (0–100). A binary-segmentation split is run as an independent cross-check. Where the record is too short or the step is inside the noise, it honestly reports *insufficient* — never a fabricated date. A cross-site **detectability matrix** shows, per hazard, where NISAR L-band amplitude can and cannot time a change. Reproduce with `.venv-nisar/bin/python scripts/build-echo-alert.py`.
 - **Rapid response** — extent (km²), population exposed (WorldPop, labelled an estimate), dominant mechanism, and a shareable PNG.
 - **Sonification & time series** — hear and watch every real pass in order.
 - **Radar detective** — a timed reasoning game over real change maps.
