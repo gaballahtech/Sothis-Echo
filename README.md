@@ -22,7 +22,7 @@
 
 ---
 
-**Sothis Echo** turns raw **NISAR L-band** data into a story you can see, hear and question. It follows eight measured 2026 events on six continents — the **Big Sur megafire** (California), the **Attica megafire** (Greece), the **Central Vietnam flood**, the **Limpopo floods** (Southern Africa), the **Kilauea volcano** (Hawaii), the **Cantzama landslide** (Ecuador), **Mexico City subsidence** and **Amazon deforestation** (Brazil) — across six hazard types (fire, flood, volcano, landslide, subsidence, deforestation), and lets you open any of them as a full-screen **case file**, then **compare two places side by side** with a single click.
+**Sothis Echo** turns raw **NISAR L-band** data into a story you can see, hear and question. It follows nine measured 2026 events on six continents — the **Big Sur megafire** (California), the **Attica megafire** (Greece), the **Central Vietnam flood**, the **Limpopo floods** (Southern Africa), the **Kilauea volcano** (Hawaii), the **Cantzama landslide** (Ecuador), **Mexico City subsidence**, **Amazon deforestation** (Brazil) and the **Alpine glacier** (Switzerland) — across seven hazard types (fire, flood, volcano, landslide, subsidence, deforestation, glacier), and lets you open any of them as a full-screen **case file**, then **compare two places side by side** with a single click.
 
 > **Live:** <https://sothisecho.vercel.app> · Built for the **NASA Space Apps Challenge**.
 
@@ -54,7 +54,7 @@
 
 ### 1 · Hero — the mission, live
 
-The landing view introduces NISAR and the idea: a new way to watch the planet change, day or night, through cloud and smoke.
+The landing view introduces NISAR and the idea: a radar sees what a camera can't — day or night, through cloud and smoke.
 
 ![Hero](docs/screenshots/01-hero.png)
 
@@ -66,13 +66,13 @@ Drag the divider between a cloud-blinded optical basemap and the **same** place 
 
 ### 3 · Global Atlas — the entry point
 
-A world map of change sites coloured by hazard. **Measured** sites (Big Sur, Attica, Vietnam) carry a cover card — click one to open its full case file; the rest are clearly-labelled field-guide entries.
+A world map of change sites coloured by hazard. **Measured** sites carry a cover card — click one to open its full case file; the rest are clearly-labelled field-guide entries.
 
 ![Global Atlas](docs/screenshots/03-atlas.png)
 
 ### 4 · The Case File — every site, one dossier
 
-Each measured site opens a **near-fullscreen case file**: a dedicated sidebar (identity + at-a-glance vitals + section navigation) and a main pane that shows one facet at a time — overview, scene, change map, lenses, recovery, time series, measurements, rapid response, sonification, see-through, explain and researcher notes. Numbers are real NISAR GCOV/GSLC.
+Each measured site opens a **near-fullscreen case file**: a dedicated sidebar (identity + at-a-glance vitals + section navigation) and a main pane that shows one facet at a time — overview, scene, change map, lenses, recovery, Echo Alert, impact & access, sources & methods, submission, time series, measurements, rapid response, sonification, see-through, explain and researcher notes. Numbers are real NISAR GCOV/GSLC.
 
 ![Case file](docs/screenshots/04-casefile-overview.png)
 
@@ -96,7 +96,7 @@ Pin a second site and the workspace splits into two panes that **share the same 
 
 ### 8 · Radar Detective — learn by doing
 
-A timed reasoning game over real change maps: choose an answer, then read the evidence. Six rounds across the three sites.
+A timed reasoning game over real change maps: choose an answer, then read the evidence. Nine rounds across the sites.
 
 ![Detective](docs/screenshots/08-detective.png)
 
@@ -115,26 +115,29 @@ A timed reasoning game over real change maps: choose an answer, then read the ev
 | 🔬 **Three independent lenses** | Amplitude · InSAR coherence · dual-pol scattering mechanism |
 | 📂 **Per-site case files** | A full-screen dossier for each measured site, with a dedicated sidebar |
 | ⚖️ **Strong comparison** | Pin a second site; synced sections; side-by-side or stacked; vitals diff |
-| 🌍 **Global field guide** | Change sites across six continents, eight fully measured (6 hazard types) |
+| 🌍 **Global field guide** | Change sites across six continents, nine fully measured (7 hazard types) |
 | 🤖 **Sothis AI** | Grounded, context-aware chat about NISAR, radar and the data |
 | 🔊 **Sonification** | Hear the satellite-pass series as sound |
 | 🗣️ **Fully bilingual** | English + العربية with full RTL, persisted choice |
+| 👁️ **CVD-safe palette** | One-tap Okabe–Ito colours for colour-vision-deficient users |
 
 ## What's inside
 
 - **NISAR 101** — the mission, the two radar bands, the 12-day repeat, and why radar sees structure and moisture instead of colour.
 - **Camera vs radar slider** — drag a divider between a cloud-blinded optical basemap and the same place in radar.
-- **Eight measured study areas** — the **2026 Big Sur megafire**, **Attica megafire (Greece)**, **Central Vietnam flood**, **Limpopo floods (Southern Africa)**, **Kilauea volcano (Hawaii)**, **Cantzama landslide (Ecuador)**, **Mexico City subsidence** and **Amazon deforestation (Brazil)** — six hazard types across six continents. Each has before/after scenes, "what happened / why radar saw it / read the polarization" boxes, and a swipe comparison.
+- **Nine measured study areas** — the **2026 Big Sur megafire**, **Attica megafire (Greece)**, **Central Vietnam flood**, **Limpopo floods (Southern Africa)**, **Kilauea volcano (Hawaii)**, **Cantzama landslide (Ecuador)**, **Mexico City subsidence**, **Amazon deforestation (Brazil)** and the **Alpine glacier (Switzerland)** — seven hazard types across six continents. Each has before/after scenes, "what happened / why radar saw it / read the polarization" boxes, and a swipe comparison. Scene images are committed as static PNGs (`public/nisar/`), so they render offline too.
 - **Case files** — open any measured site as a near-fullscreen dossier: sidebar (identity + vitals + section nav) and a main pane that shows one facet at a time.
 - **Three lenses** — amplitude, InSAR coherence and dual-pol mechanism, each computed from real NISAR granules.
 - **Compare mode** — pin a second site, synced sections, side-by-side/stacked layouts, and a vitals strip (ΔHH / ΔHV / cross-pol).
-- **Global atlas** — a world map of change sites across six continents; measured sites open case files, the rest are labelled field-guide entries.
+- **Global atlas** — a world map of change sites across six continents; measured sites open case files, the rest are labelled field-guide entries. A **change-timing detectability matrix** summarises, per hazard, where NISAR L-band can and cannot time a change.
 - **Recovery clock** — parametric recovery curves with confidence intervals, or an honest *insufficient* state with the real per-pass series.
 - **Echo Alert (change-timing)** — a **training-free Bayesian change-point** method that estimates the satellite pass where the surface first changed, with a 95% interval, confidence and an *Echo Alert Index* (0–100). A **multi-algorithm consensus** (Bayesian + binary segmentation + window-sliding + bottom-up, majority vote) reports how many methods agree. Where the record is too short or the step is inside the noise, it honestly reports *insufficient* — never a fabricated date. A cross-site **detectability matrix** shows, per hazard, where NISAR L-band amplitude can and cannot time a change. Reproduce with `.venv-nisar/bin/python scripts/build-echo-alert.py`.
-- **Impact & access** — a plain-language "what it's for, who it helps, where it works, and what it would take to make it real" section, plus the accessibility choices (sonification, bilingual EN/AR + RTL, honest *insufficient* states).
+- **Impact & access** — a plain-language "what it's for, who it helps, where it works, and what it would take to make it real" section, plus the accessibility choices (sonification, bilingual EN/AR + RTL, CVD-safe palette, honest *insufficient* states).
+- **Sources & methods** — cites the exact datasets/granules and methods, with reference links and a reproducibility note.
+- **Submission** — an explicit map of Sothis Echo to the five judging criteria (Impact · Creativity · Validity · Relevance · Presentation), category fit, breadth/accessibility/honesty, and the eligibility checklist.
 - **Rapid response** — extent (km²), population exposed (WorldPop, labelled an estimate), dominant mechanism, and a shareable PNG.
 - **Sonification & time series** — hear and watch every real pass in order.
-- **Radar detective** — a timed reasoning game over real change maps.
+- **Radar detective** — a timed reasoning game over real change maps (9 rounds across the sites).
 - **Sothis AI** — a bilingual, grounded chat assistant (Google Gemini with a provider fallback chain) — no image analysis, just the science.
 
 ## Quick start
@@ -176,6 +179,8 @@ ASF DAAC (NISAR GCOV + GSLC)
    → scripts/build-nisar-snapshots.py   → server/cache/nisar/<site>.mjs + RGB/HH/change PNGs
    → scripts/build-lenses.py            → <site>-lenses.mjs  (amplitude · coherence · mechanism)
    → scripts/build-nisar-recovery.py    → <site>-recovery.mjs (parametric fit + CI + validation)
+   → scripts/build-echo-alert.py        → <site>-echo.mjs (training-free change-point + consensus)
+   → scripts/build-static-images.py     → public/nisar/<site>-*.png (offline image fallback)
    → scripts/build-nisar-manifest.py    → server/cache/nisar/manifest.mjs (auto site registry)
 ```
 
@@ -192,7 +197,7 @@ src/
   services/        scene renderer, sonifier, recovery maths, API adapter (cached)
   context/         language, site data, case-file / compare state
   components/      one section per idea + CaseFileOverlay (full-screen dossier + compare)
-  i18n/            English + Arabic UI strings (423 keys, parity-checked)
+  i18n/            English + Arabic UI strings (543 keys, parity-checked)
 server/
   api.mjs          HTTP router (study areas, lenses, explain, rapid-response, ask)
   nisar.mjs        NISAR snapshot/lens access (driven by a generated manifest)
@@ -205,6 +210,8 @@ scripts/
   build-lenses.py           GCOV/GSLC lens builder
   build-nisar-snapshots.py  NISAR GCOV cards + change stats
   build-nisar-recovery.py   recovery-curve fit from real passes
+  build-echo-alert.py       training-free change-point + consensus per site
+  build-static-images.py    exports committed NISAR PNGs to public/nisar/
   build-nisar-manifest.py   regenerates the server site registry (data-driven)
   i18n-parity.mjs           EN/AR key-parity check
 ```
@@ -214,8 +221,8 @@ The visual system is a terminal / phosphor-monitor aesthetic: monospace, zero-ra
 ## Testing
 
 ```bash
-npm run test:e2e                    # Playwright end-to-end suite (19 tests)
-node scripts/i18n-parity.mjs        # EN/AR key parity (423 keys)
+npm run test:e2e                    # Playwright end-to-end suite (34 tests)
+node scripts/i18n-parity.mjs        # EN/AR key parity (543 keys)
 ```
 
 ## Contributing
