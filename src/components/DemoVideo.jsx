@@ -97,7 +97,7 @@ export default function DemoVideo() {
             ref={videoRef}
             className="demo-video"
             src="/Demo.mp4"
-            poster="/Demo-poster.jpg"
+            poster="/Demo-poster.webp"
             playsInline
             preload="metadata"
             onClick={toggle}
