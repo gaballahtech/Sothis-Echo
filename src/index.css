@@ -498,6 +498,11 @@ li,
   gap: 6px;
 }
 
+.navbar-end {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
 /* Blueprint floats the two navbar groups, and floats do not follow the text
    direction, so Arabic needs them swapped by hand. */
 [dir='rtl'] .app-navbar .navbar-start {
@@ -559,7 +564,8 @@ li,
 }
 
 .app-navbar .language-toggle,
-.app-navbar .theme-toggle {
+.app-navbar .theme-toggle,
+.app-navbar .palette-toggle {
   flex: 0 0 auto;
   min-width: 58px;
   min-height: 32px;
@@ -904,6 +910,8 @@ li,
   z-index: 0;
   inset: 0;
   overflow: hidden;
+  /* Fallback so the hero is never a black block if the video/poster fail. */
+  background: linear-gradient(135deg, var(--te-bg) 0%, color-mix(in srgb, var(--te-accent) 18%, var(--te-bg)) 100%);
 }
 
 /* Scrim that keeps the hero copy legible over the footage, plus a bottom fade
@@ -3181,6 +3189,15 @@ button,
   .app-navbar .theme-toggle {
     padding: 0 8px;
     font-size: 11px;
+  }
+
+  /* Palette button becomes icon-only on phones so the navbar never overflows. */
+  .app-navbar .palette-toggle {
+    min-width: 44px;
+    padding: 0 8px;
+  }
+  .app-navbar .palette-toggle .bp6-button-text {
+    display: none;
   }
 
   .site-choice {

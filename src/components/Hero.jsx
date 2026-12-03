@@ -58,11 +58,12 @@ export default function Hero() {
         <video
           className="hero-video"
           src="/Video.mp4"
+          poster="/Demo-poster.jpg"
           autoPlay
           muted
           loop
           playsInline
-          preload="none"
+          preload="metadata"
           tabIndex={-1}
         />
       </div>

@@ -350,6 +350,18 @@ test('Sources & methods facet renders with references', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('Mobile has no horizontal overflow at 390px', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openApp(page);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  expect(errors).toEqual([]);
+});
+
 test('Palette toggle switches to CVD-safe colors', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
