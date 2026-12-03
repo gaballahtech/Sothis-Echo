@@ -81,12 +81,12 @@ test('sonification starts, reports passes, and stops', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('detective game scores six rounds and resets', async ({ page }) => {
+test('detective game scores nine rounds and resets', async ({ page }) => {
   await openApp(page);
   await page.locator('#game').scrollIntoViewIfNeeded();
   await page.getByTestId('detective-start').click();
 
-  const answers = ['flood', 'fire', 'context', 'coherence', 'specular', 'mechanism'];
+  const answers = ['flood', 'fire', 'context', 'coherence', 'specular', 'mechanism', 'flood', 'volcano', 'subsidence'];
   for (let index = 0; index < answers.length; index += 1) {
     await page.getByTestId(`detective-option-${answers[index]}`).click();
     const feedback = page.getByTestId('detective-feedback');
@@ -106,7 +106,7 @@ test('detective game scores six rounds and resets', async ({ page }) => {
 
   const result = page.getByTestId('detective-result');
   await expect(result).toBeVisible();
-  await expect(result).toContainText('6 / 6');
+  await expect(result).toContainText('9 / 9');
   await result.getByRole('button', { name: /Play again/i }).click();
   await expect(page.getByTestId('detective-option-flood')).toBeVisible();
 });

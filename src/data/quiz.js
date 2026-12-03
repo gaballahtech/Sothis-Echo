@@ -230,6 +230,72 @@ export const detectiveRounds = [
       ar: 'الحريق السطحي الذي يستهلك المظلة دون التربة قد يترك سعة الاستقطاب المشترك شبه ثابتة بينما تنخفض نسبة التشتت الحجمي وترتفع نسبة السطح. وآلية الاستقطاب الثنائي — لا السطوع — هي الإشارة الموثوقة للحرق هنا.',
     },
   },
+  {
+    id: 'limpopo-flood',
+    siteId: 'limpopo',
+    title: { en: 'A wetland becomes a lake', ar: 'منبقة تتحول إلى بحيرة' },
+    brief: {
+      en: 'Two NISAR L-band passes over the Limpopo floodplain around the 2026 flood. Match the signal to the cause.',
+      ar: 'مروران لـ NISAR L-band فوق سهل ليمبوبو حول فيضان 2026. طابق الإشارة مع السبب.',
+    },
+    before: { date: '2026-01-10', params: { water: 0.25, emergent: 0.65, burn: 0, cloud: 0.6 } },
+    after: { date: '2026-01-28', params: { water: 0.88, emergent: 0.35, burn: 0, cloud: 0.85 } },
+    options: [
+      { id: 'flood', label: { en: 'River flooding after heavy rain', ar: 'فيضان نهري بعد أمطار غزيرة' } },
+      { id: 'drought', label: { en: 'Drought / water retreat', ar: 'جفاف / انحسار الماء' } },
+      { id: 'fire', label: { en: 'Wildfire', ar: 'حريق غابات' } },
+      { id: 'urban', label: { en: 'New construction', ar: 'بناء جديد' } },
+    ],
+    answer: 'flood',
+    explanation: {
+      en: 'Open water appears as dark, smooth sheets while trees and buildings that stay above the surface remain bright islands. A dark sheet with bright islands is flooding, not drought or fire.',
+      ar: 'يظهر الماء المكشوف كمسطحات داكنة ناعمة بينما تبقى الأشجار والمباني فوق السطح جزرًا لامعة. طبقة داكنة وجزر لامعة = فيضان، وليس جفافًا أو حريقًا.',
+    },
+  },
+  {
+    id: 'kilauea-volcano',
+    siteId: 'kilauea',
+    title: { en: 'The ground turns to rock', ar: 'الأرض تتحول إلى صخر' },
+    brief: {
+      en: 'Two NISAR L-band passes over Kilauea before and after the 2026 eruption. Read the two polarization channels.',
+      ar: 'مروران لـ NISAR L-band فوق كيلويا قبل ثوران 2026 وبعده. اقرأ قناتي الاستقطاب.',
+    },
+    before: { date: '2026-03-02', params: { water: 0, emergent: 0.82, burn: 0.05, cloud: 0.2 } },
+    after: { date: '2026-03-20', params: { water: 0, emergent: 0.15, burn: 0.65, cloud: 0.2 } },
+    options: [
+      { id: 'volcano', label: { en: 'Lava flow / new rock', ar: 'تدفق حمم / صخر جديد' } },
+      { id: 'flood', label: { en: 'Flooding', ar: 'فيضان' } },
+      { id: 'logging', label: { en: 'Selective logging', ar: 'قطع انتقائي للأشجار' } },
+      { id: 'quake', label: { en: 'Earthquake deformation', ar: 'تشوه زلزالي' } },
+    ],
+    answer: 'volcano',
+    explanation: {
+      en: 'Fresh lava and rock are dark and smooth: HH and HV both fall sharply as vegetation is buried and the surface becomes a low-return, volume-poor sheet. A flood would leave bright roofs and banks; logging would keep the soil bright.',
+      ar: 'الحمم والصخر الجديد داكن وناعم: ينخفض HH وHV بحدة مع دفن النباتات وتحول السطح إلى طبقة منخفضة الارتداد فقيرة بالحجم. الفيضان كان سيُبقي الأسطح والضفاف لامعة؛ والقطع كان سيُبقي التربة لامعة.',
+    },
+  },
+  {
+    id: 'mexico-subsidence',
+    siteId: 'mexico',
+    title: { en: 'The city sinks', ar: 'المدينة تغرق' },
+    brief: {
+      en: 'Two NISAR L-band passes over Mexico City around the 2026 subsidence. The amplitude barely changes — look for what does.',
+      ar: 'مروران لـ NISAR L-band فوق مكسيكو سيتي حول هط 2026. السعة لا تتغير تقريبًا — ابحث عن إيه اللي يتغير.',
+    },
+    before: { date: '2026-02-01', params: { water: 0, emergent: 0.9, burn: 0, cloud: 0.3 } },
+    after: { date: '2026-02-19', params: { water: 0.05, emergent: 0.88, burn: 0, cloud: 0.3 } },
+    options: [
+      { id: 'subsidence', label: { en: 'Slow ground subsidence', ar: 'هط تدريجي في الأرض' } },
+      { id: 'flood', label: { en: 'Flooding', ar: 'فيضان' } },
+      { id: 'fire', label: { en: 'Wildfire', ar: 'حريق غابات' } },
+      { id: 'logging', label: { en: 'Selective logging', ar: 'قطع انتقائي للأشجار' } },
+    ],
+    answer: 'subsidence',
+    explanation: {
+      en: 'Subsidence is a slow sinking: the backscatter amplitude barely changes because the surface stays the same city. What reveals it is the phase and coherence between passes, not a dramatic brightness change — so the honest read is subtle, not a dark scar.',
+      ar: 'الهط غرق بطيء: سعة الارتداد لا تتغير تقريبًا لأن السطح يبقى نفس المدينة. اللي يكشفه هو الطور والتماسك بين المرورات، لا تغيّر سطوع درامي — فالقراءة الصادقة دقيقة، لا ندبة داكنة.',
+    },
+  },
 ];
 
 function nearestPass(series, date) {
