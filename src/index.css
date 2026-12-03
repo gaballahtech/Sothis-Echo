@@ -3905,7 +3905,7 @@ html[data-theme='dark'] .ai-chat-panel {
   margin: 0 auto;
   background: #000;
   border: 1px solid var(--te-border);
-  overflow: visible;
+  overflow: hidden;
 }
 
 .demo-video {
@@ -3959,11 +3959,8 @@ html[data-theme='dark'] .ai-chat-panel {
   to { opacity: 1; }
 }
 
-/* Custom transport bar — sticks to the bottom while the video is in view. */
+/* Custom transport bar */
 .demo-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
   display: flex;
   align-items: center;
   gap: 10px;
