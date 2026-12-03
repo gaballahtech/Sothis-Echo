@@ -1,6 +1,7 @@
 import { AnchorButton } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
 import { Panel, SectionHead } from './ui';
+import GitHubMark from './GitHubMark';
 
 const teamMembers = [
   {
@@ -87,6 +88,7 @@ export default function Team() {
                     variant="outlined"
                     small
                     text={t(`team.links.${link.labelKey}`)}
+                    icon={link.icon === 'code' ? <GitHubMark size={14} /> : undefined}
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"

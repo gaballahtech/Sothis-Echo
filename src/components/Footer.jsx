@@ -1,5 +1,6 @@
 import { Icon } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
+import GitHubMark from './GitHubMark';
 
 const GITHUB = 'https://github.com/gaballahtech/Sothis-Echo';
 
@@ -76,7 +77,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="row">
           <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="ref-link">
-            <Icon icon="code" size={13} aria-hidden="true" />
+            <GitHubMark size={13} />
             GitHub
           </a>
           <a href="https://www.spaceappschallenge.org/" target="_blank" rel="noopener noreferrer" className="ref-link">

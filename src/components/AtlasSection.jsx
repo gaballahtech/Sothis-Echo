@@ -177,10 +177,12 @@ export default function AtlasSection() {
           {orderedSites.map((site) => {
             const measured = measuredIds.has(site.id);
             const isSelected = site.id === selectedId;
-            const thumb = measured
-              ? sites.find((item) => item.id === site.id)?.states?.after?.imageUrl
-              : null;
             const sat = satelliteThumb(site);
+            // Measured cards: real NISAR browse when the API provides it, else
+            // the Esri world-imagery thumb (offline) so the card is never blank.
+            const thumb = measured
+              ? sites.find((item) => item.id === site.id)?.states?.after?.imageUrl || sat
+              : null;
             const color = swatchFor(site);
             return (
               <article
