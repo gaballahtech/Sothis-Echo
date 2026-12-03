@@ -30,8 +30,9 @@ const en = {
   hero: {
     title: 'Radar sees what a camera can\'t.',
     subtitle:
-      'The honest NISAR tool that tells you what changed, when, and how sure it is — across 7 hazards, in 2 languages.',
-    why: 'In 2026 NISAR saw a Nepal slope move weeks before the flood — but no one read it in time. Radar sees through cloud, smoke and darkness; Sothis Echo reads the signal.',
+      'The honest NISAR atlas: what changed, when, and how sure — 7 hazards, 2 languages.',
+    why: 'In 2026 NISAR saw a Nepal slope move weeks before a flood that killed 1,451 people — but no one read it in time. Sothis Echo reads it.',
+    trust: 'Real NISAR L-band data · free & open · 9 sites · says "insufficient" when the data doesn\'t support a number.',
     learn: [
       'See what a camera misses',
       'Read the change in real NISAR data',
@@ -43,8 +44,8 @@ const en = {
     outcome: 'Used by civil protection & researchers to prioritise response and reforestation.',
     impact: 'Built for civil protection, forest services and researchers — 9 measured sites across 6 continents and 7 hazard types.',
     honesty: 'The only site that says “insufficient” when the data doesn’t support a number — honesty enforced in code; new sites are added by data alone (no code).',
-    ctaSee: 'See what the camera misses',
-    ctaListen: 'Hear the surface',
+    ctaSee: 'Explore the atlas',
+    ctaListen: 'Hear the change',
     ctaDemo: 'Play the 30-second demo',
     liveData: 'NISAR L-band record',
     lastPass: 'Last real pass',
@@ -863,8 +864,9 @@ const ar = {
   hero: {
     title: 'الرادار يرى ما لا تراه الكاميرا.',
     subtitle:
-      'أداة نيسار الأمينة اللي بتقولك إيه اللي اتغيّر، إمتى، وإقد إيه متأكد — عبر 7 مخاطر، بلغتين.',
-    why: 'في 2026 رأى نيسار منحدرًا في نيبال يتحرك قبل أسابيع من الفيضان — لكن أحدًا لم يقرأه في الوقت المناسب. الرادار يرى عبر السحاب والدخان والظلام؛ وSothis Echo يقرأ الإشارة.',
+      'أطلس نيسار الأمين: إيه اللي اتغيّر، إمتى، وإقد إيه متأكد — 7 مخاطر، بلغتين.',
+    why: 'في 2026 رأى نيسار منحدرًا في نيبال يتحرك قبل أسابيع من فيضان قتل 1,451 شخصًا — لكن أحدًا لم يقرأه في الوقت المناسب. Sothis Echo يقرأه.',
+    trust: 'بيانات نيسار الحقيقية · مجانية ومفتوحة · 9 مواقع · يقول «غير كافٍ» عندما لا تدعم البيانات رقمًا.',
     learn: [
       'شاهد ما تفوته الكاميرا',
       'اقرأ التغيّر في بيانات نيسار الحقيقية',
@@ -876,8 +878,8 @@ const ar = {
     outcome: 'تستخدمها الحماية المدنية والباحثون لتحديد أولويات الاستجابة وإعادة التحريج.',
     impact: 'مبني للحماية المدنية وخدمات الغابات والباحثين — 9 مواقع مقاسة عبر 6 قارات و7 أنواع كوارث.',
     honesty: 'الموقع الوحيد الذي يقول «غير كافٍ» عندما لا تدعم البيانات رقمًا — الأمانة مفعّلة في الكود؛ والمواقع تُضاف بالبيانات وحدها (بلا كود).',
-    ctaSee: 'شاهد ما تفوته الكاميرا',
-    ctaListen: 'اسمع سطح الأرض',
+    ctaSee: 'استكشف الأطلس',
+    ctaListen: 'اسمع التغيير',
     ctaDemo: 'شغّل الديمو (30 ثانية)',
     liveData: 'سجل نيسار نطاق L',
     lastPass: 'آخر مرور حقيقي',

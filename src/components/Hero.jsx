@@ -79,25 +79,12 @@ export default function Hero() {
 
           <p className="hero-why">{t('hero.why')}</p>
 
-          <ul className="hero-learn">
-            {(t('hero.learn', { returnObjects: true }) || []).map((item, index) => (
-              <li key={index}>
-                <GlossaryText text={item} />
-              </li>
-            ))}
-          </ul>
-
-          <p className="hero-prov">{t('hero.provenance')}</p>
-          <p className="hero-prov">{t('hero.lastPass')}</p>
-          <p className="hero-impact">{t('hero.impact')}</p>
-          <p className="hero-prov">{t('hero.reach')}</p>
-          <p className="hero-prov">{t('hero.outcome')}</p>
-          <p className="hero-honesty">{t('hero.honesty')}</p>
-
           <div className="hero-actions">
             <Button intent="primary" icon="layers" text={t('hero.ctaSee')} onClick={() => go('see-through')} />
             <Button variant="outlined" icon="volume-up" text={t('hero.ctaListen')} onClick={() => go('sound')} />
           </div>
+
+          <p className="hero-prov">{t('hero.trust')}</p>
 
           {isApiConfigured() ? (
             <div className="hero-status" data-testid="hero-status" style={{ marginTop: 14 }}>
