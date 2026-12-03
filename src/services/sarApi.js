@@ -107,6 +107,15 @@ export function getApiConfig() {
   };
 }
 
+/**
+ * Static, always-on image fallback (offline + online): the committed NISAR
+ * RGB composite served from /public/nisar/<site>-rgb.png. Used when the API
+ * hasn't provided a state imageUrl yet.
+ */
+export function fallbackImageUrl(siteId, side = 'after') {
+  return `/nisar/${siteId}-rgb.png`;
+}
+
 async function request(path) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);

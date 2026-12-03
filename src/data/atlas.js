@@ -197,29 +197,6 @@ export const atlasSites = [
     },
   },
   {
-    id: 'brazil-deforest',
-    name: { en: 'Amazon deforestation', ar: 'إزالة غابات الأمازون' },
-    region: { en: 'Pará, Brazil', ar: 'بارا، البرازيل' },
-    changeType: 'deforestation',
-    coords: { lat: -5.5, lng: -55.5 },
-    bbox: [-55.7, -5.7, -55.3, -5.3],
-    eventDate: '2026-04-01',
-    continent: 'south-america',
-    maturity: 'story',
-    summary: {
-      en: 'Clearing removes the forest canopy, exposing soil and leaving sharp straight edges where the forest used to be.',
-      ar: 'تزيل عمليات القطع مظلة الغابة، فتكشف التربة وتترك حواف مستقيمة حادة حيث كانت الغابة.',
-    },
-    radar: {
-      en: 'Canopy volume gives strong cross-pol (HV); cleared ground loses it and roughens co-pol. Cloud never blocks L-band.',
-      ar: 'حجم المظلة يعطي استقطابًا متقاطعًا قويًا (HV)؛ والأرض المكشوفة تفقده وتخشّن الاستقطاب المشترك. والسحاب لا يحجب النطاق L.',
-    },
-    measure: {
-      en: 'Amplitude change (HH up, HV down) and a volume→surface mechanism shift mark the forest-to-cleared boundary.',
-      ar: 'تغيّر السعة (HH أعلى، HV أدنى) وتحوّل الآلية من الحجم إلى السطح يعلّمان حد الغابة إلى الأرض المكشوفة.',
-    },
-  },
-  {
     id: 'peru-earthquake',
     name: { en: 'Peru earthquake', ar: 'زلزال بيرو' },
     region: { en: 'Lima, Peru', ar: 'ليما، بيرو' },

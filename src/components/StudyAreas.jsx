@@ -5,7 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { localized } from '../data/localized';
 import { contrastRows } from '../data/sites';
-import { buildSiteCsv, loadChangeStats, sceneImageUrl } from '../services/sarApi';
+import { buildSiteCsv, loadChangeStats, sceneImageUrl, fallbackImageUrl } from '../services/sarApi';
 import { SceneCanvas } from './SceneCanvas';
 import { SwipeCompare } from './SwipeCompare';
 import { Disclosure, FacetShell, Panel, SectionHead } from './ui';
@@ -94,11 +94,11 @@ export default function StudyAreas({ embedded = false, siteId }) {
   const swipeBeforeUrl =
     swipeMode === 'rgb' && rgbSides.before
       ? sceneImageUrl(site.id, 'before', 'nisar', 'rgb')
-      : site.states.before.imageUrl;
+      : site.states.before.imageUrl || fallbackImageUrl(site.id, 'before');
   const swipeAfterUrl =
     swipeMode === 'rgb' && rgbSides.after
       ? sceneImageUrl(site.id, 'after', 'nisar', 'rgb')
-      : site.states.after.imageUrl;
+      : site.states.after.imageUrl || fallbackImageUrl(site.id, 'after');
   const polList = (list) => (Array.isArray(list) ? list.join('/') : '');
   const cardsText = provenance?.cards
     ? t(provenance.cards.sensor === 'NISAR' ? 'sites.provCardsNisar' : 'sites.provCardsSentinel', {
@@ -334,7 +334,7 @@ export default function StudyAreas({ embedded = false, siteId }) {
                         imageUrl={
                           showComposite(stateKey)
                             ? sceneImageUrl(site.id, stateKey, 'nisar', 'rgb')
-                            : state.imageUrl
+                            : state.imageUrl || fallbackImageUrl(site.id, stateKey)
                         }
                         alt={t('sites.ariaScene', { site: L(site.name), state: L(state.label) })}
                       />
