@@ -3722,6 +3722,15 @@ html[data-theme='dark'] .ai-chat-panel {
     bottom: 12px;
     inset-inline-end: 12px;
     inset-inline-start: 12px;
+    display: flex;
+    justify-content: flex-end;
+    /* The root spans the width so the open panel can be full-width, but it must
+       not swallow taps meant for the "?" guide beacon underneath it. */
+    pointer-events: none;
+  }
+  .ai-chat-toggle,
+  .ai-chat-panel {
+    pointer-events: auto;
   }
   .ai-chat-panel {
     width: auto;
@@ -4099,7 +4108,15 @@ html[data-theme='dark'] .ai-chat-panel {
   padding: 14px;
 }
 .coachmark-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
-.sari-avatar { object-fit: contain; display: inline-block; flex: 0 0 auto; }
+.sari-avatar {
+  object-fit: contain;
+  display: inline-block;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  /* Theme-independent soft light backdrop so the character reads the same in
+     light and dark (the avatar art itself is never altered). */
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.82) 58%, rgba(255, 255, 255, 0) 76%);
+}
 .bp6-dark .sari-avatar { filter: none; }
 .sari-guide { display: flex; align-items: flex-start; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--te-rule, var(--bp-surface-border-color-default, #e1e1e1)); background: var(--te-bg, #f7f6f2); }
 .bp6-dark .sari-guide { background: #0c0e13; }
