@@ -3959,13 +3959,8 @@ html[data-theme='dark'] .ai-chat-panel {
   to { opacity: 1; }
 }
 
-/* Custom transport bar — fixed to the bottom of the video frame. */
+/* Custom transport bar — solid strip below the video. */
 .demo-bar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 5;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -4417,48 +4412,6 @@ button, a, .term, .bp6-button, input { touch-action: manipulation; }
   --bp-intent-success-color: #009E73;
   --bp-intent-warning-color: #E69F00;
   --bp-intent-danger-color: #D55E00;
-}
-
-/* ---------- One-click demo bar ---------- */
-.demo-bar {
-  position: fixed;
-  inset-inline: 12px;
-  bottom: 76px;
-  z-index: 1500;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background: var(--bp-surface-color, #fff);
-  border: 1px solid var(--te-border, var(--bp-surface-border-color-default, #e1e1e1));
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
-  font-size: 13px;
-}
-
-.demo-step {
-  flex: 1 1 auto;
-}
-
-.demo-actions {
-  display: flex;
-  gap: 8px;
-  flex: 0 0 auto;
-}
-
-.demo-actions button {
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--te-border, var(--bp-surface-border-color-default, #e1e1e1));
-  background: transparent;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-.demo-actions .demo-next {
-  color: var(--bp-intent-primary-color, #2d72d2);
-  border-color: color-mix(in srgb, var(--bp-intent-primary-color, #2d72d2) 40%, transparent);
 }
 
 /* ---------- Phones: use the poster image instead of the video (no black) ---------- */
