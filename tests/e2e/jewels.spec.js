@@ -325,3 +325,27 @@ test('Echo Alert shows the multi-method consensus', async ({ page }) => {
   await expect(page.locator('.casefile-single-body')).toContainText(/Consensus:|توافق:/);
   expect(errors).toEqual([]);
 });
+
+test('Echo Alert shows a confidence badge and baseline comparison', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+  await openCaseFile(page, 'bigsur');
+  await caseSection(page, /Echo Alert|إنذار الصدى/);
+  await expect(page.getByTestId('echo-confidence')).toBeVisible();
+  await expect(page.getByTestId('echo-baseline')).toBeVisible();
+  await expect(page.locator('.casefile-single-body')).toContainText(
+    /Baseline: midpoint pass|خط أساس: الممر الأوسط/,
+  );
+  expect(errors).toEqual([]);
+});
+
+test('Sources & methods facet renders with references', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+  await openCaseFile(page, 'bigsur');
+  await caseSection(page, /Sources & methods|المصادر والمنهج/);
+  await expect(page.locator('.sources-list')).toBeVisible();
+  expect(errors).toEqual([]);
+});

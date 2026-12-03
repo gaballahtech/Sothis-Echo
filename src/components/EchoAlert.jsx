@@ -132,8 +132,8 @@ export default function EchoAlert({ embedded = false, siteId: forcedSiteId }) {
           </p>
 
           {!insufficient && conf != null ? (
-            <p className="micro" style={{ margin: '2px 0 0' }}>
-              {t('echo.confidenceLine', { p: Math.round(conf * 100) })}
+            <p className="micro" style={{ margin: '2px 0 0' }} data-testid="echo-confidence">
+              <span className="echo-confidence-badge">{t('echo.confidenceLine', { p: Math.round(conf * 100) })}</span>
             </p>
           ) : null}
 
@@ -196,6 +196,34 @@ export default function EchoAlert({ embedded = false, siteId: forcedSiteId }) {
                 total: echo.methodsTotal ?? 0,
               })}
             </p>
+          ) : null}
+
+          {!insufficient && echo.methodErrorDays != null && echo.baselineMidpointErrorDays != null ? (
+            <div className="echo-baseline" data-testid="echo-baseline">
+              <p className="micro echo-baseline-title">{t('echo.baselineTitle')}</p>
+              <table className="echo-baseline-table">
+                <thead>
+                  <tr>
+                    <th>{t('echo.colMethod')}</th>
+                    <th>{t('echo.colError')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{t('echo.methodName')}</td>
+                    <td dir="ltr">{echo.methodErrorDays} d</td>
+                  </tr>
+                  <tr>
+                    <td>{t('echo.baselineThreshold')}</td>
+                    <td dir="ltr">{echo.baselineThresholdErrorDays} d</td>
+                  </tr>
+                  <tr>
+                    <td>{t('echo.baselineMidpoint')}</td>
+                    <td dir="ltr">{echo.baselineMidpointErrorDays} d</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           ) : null}
 
           <div className="recovery-method-block">

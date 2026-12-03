@@ -29,7 +29,7 @@ const en = {
     title: 'Radar sees what a camera can\'t.',
     subtitle:
       'The accessible, honest NISAR atlas: 7 hazards, 2 languages, and a change-confidence index that tells you when it can — and can\'t — time the change.',
-    why: 'Floods and fires are increasing. Radar is the only sensor that sees them through cloud, smoke and darkness — day or night.',
+    why: 'In 2026 NISAR saw a Nepal slope move weeks before the flood — but no one read it in time. Radar sees through cloud, smoke and darkness; Sothis Echo reads the signal.',
     learn: [
       'See what a camera misses',
       'Read the change in real NISAR data',
@@ -630,6 +630,12 @@ subtitle:
     disagreeLine: 'The two methods disagree — treat the date with caution.',
     consensusLine: 'Consensus: {{n}}/{{total}} change-point methods agree on the break.',
     consensusNo: 'Consensus: only {{n}}/{{total}} methods agree — low confidence.',
+    baselineTitle: 'Method vs. naive baselines (timing error vs. event date)',
+    colMethod: 'Method',
+    colError: 'Error',
+    methodName: 'Change-point (this tool)',
+    baselineThreshold: 'Baseline: mean-threshold',
+    baselineMidpoint: 'Baseline: midpoint pass',
     insufficientTitle: 'Insufficient',
     insufficientBody:
       'The backscatter step is within the pass-to-pass noise, so a change date would be a guess. The measured series is shown instead.',
@@ -662,7 +668,7 @@ subtitle:
       'What this is for, who it helps, where it works — and what it would take to make it operational. The honest answer, not a pitch.',
     problemTitle: 'The problem',
     problemBody:
-      'Climate-driven disasters are becoming more frequent, and the damage often happens under cloud, smoke or darkness — exactly when optical satellites cannot see. Radar (NISAR) can, day or night. But translating complex radar observations into something a person can act on is hard.',
+      'Climate-driven disasters are increasing, and the damage often happens under cloud, smoke or darkness — when optical satellites cannot see. In 2026, NISAR recorded a Nepal slope moving weeks before the flood that killed 1,451 people, but no one read the signal in time. Radar can see; the hard part is turning it into something a person can act on.',
     whoTitle: 'Who it is for',
     whoBody:
       'Emergency managers and first responders, educators and students, local communities in high-risk regions, and people who are blind or low-vision (via sonification). Bilingual (English / Arabic) and right-to-left by design.',
@@ -676,6 +682,22 @@ subtitle:
     accessSonify: 'Sonification — hear the change, not only see it (for blind and low-vision users).',
     accessBilingual: 'Bilingual English / Arabic with full right-to-left support.',
     accessHonest: 'Honest insufficient states — the tool says when it does not know.',
+    reproLine: 'Open-source (MIT) · reproducible with scripts/build-*.py · live at sothisecho.vercel.app',
+  },
+  sources: {
+    title: 'Sources & methods',
+    subtitle:
+      'Every number here is computed from real NASA data, and every method is cited. No synthetic data, no hidden steps.',
+    dataTitle: 'Data',
+    dataBody:
+      'NISAR L-band GCOV (HH/HV) and GSLC coherence from the Alaska Satellite Facility, plus the mission. Each site names its exact granules (before / after) and calibration (10·log10 gamma-0, calibrated).',
+    methodTitle: 'Method',
+    methodBody:
+      'Change timing = training-free Bayesian single-change-point (uniform prior, step-robust noise) with a multi-algorithm consensus (Bayesian, binary segmentation, window-sliding, bottom-up) and an honest 95% interval. Baselines (threshold, midpoint) are shown for comparison.',
+    reproTitle: 'Reproducible',
+    reproBody:
+      'Everything is regenerated from the committed cache with scripts/build-nisar-snapshots.py, build-lenses.py, build-echo-alert.py and build-nisar-manifest.py. Open-source (MIT).',
+    citeTitle: 'References',
   },
   validation: {
     title: 'How we checked this',
@@ -737,6 +759,7 @@ subtitle:
       recovery: 'Recovery',
       alert: 'Echo Alert',
       impact: 'Impact & access',
+      sources: 'Sources & methods',
       timeseries: 'Time series',
       respond: 'Rapid response',
       sound: 'Sonification',
@@ -778,7 +801,7 @@ const ar = {
     title: 'الرادار يرى ما لا تراه الكاميرا.',
     subtitle:
       'أطلس نيسار الأمين والمتاح: 7 مخاطر، لغتان، ومؤشر ثقة التغيير الذي يقلّك إمتى يقدر — وإمتى ما يقدرش — يوقّت التغيير.',
-    why: 'الفيضانات والحرائق تتزايد. الرادار هو المستشعر الوحيد الذي يراها عبر السحاب والدخان والظلام — ليلًا ونهارًا.',
+    why: 'في 2026 رأى نيسار منحدرًا في نيبال يتحرك قبل أسابيع من الفيضان — لكن أحدًا لم يقرأه في الوقت المناسب. الرادار يرى عبر السحاب والدخان والظلام؛ وSothis Echo يقرأ الإشارة.',
     learn: [
       'شاهد ما تفوته الكاميرا',
       'اقرأ التغيّر في بيانات نيسار الحقيقية',
@@ -1375,6 +1398,12 @@ radarCaptionSentinel:
     disagreeLine: 'تختلف الطريقتان — تعامل مع التاريخ بحذر.',
     consensusLine: 'توافق: {{n}}/{{total}} من خوارزميات كشف التغير تتفق على نقطة التغير.',
     consensusNo: 'توافق: {{n}}/{{total}} فقط تتفق — ثقة منخفضة.',
+    baselineTitle: 'الطريقة مقابل خطوط أساس ساذجة (خطأ التوقيت مقابل تاريخ الحدث)',
+    colMethod: 'الطريقة',
+    colError: 'الخطأ',
+    methodName: 'كشف التغير (هذه الأداة)',
+    baselineThreshold: 'خط أساس: عتبة المتوسط',
+    baselineMidpoint: 'خط أساس: الممر الأوسط',
     insufficientTitle: 'غير كافٍ',
     insufficientBody:
       'خطوة الارتداد داخل ضوضاء الممرات، لذا فإن تاريخ التغير سيكون تخمينًا. تُعرض السلسلة المقاسة بدلًا من ذلك.',
@@ -1407,7 +1436,7 @@ radarCaptionSentinel:
       'لماذا هذا، ولمن يفيد، وأين يعمل — وما الذي يتطلبه ليصبح تشغيليًا. الإجابة الصادقة، لا عرضًا ترويجيًا.',
     problemTitle: 'المشكلة',
     problemBody:
-      'الكوارث المناخية تتزايد، والضرر يحدث غالبًا تحت السحب أو الدخان أو الظلام — بالضبط عندما لا تستطيع الأقمار البصرية الرؤية. الرادار (نيسار) يستطيع، ليلًا ونهارًا. لكن تحويل ملاحظات الرادار المعقدة إلى شيء يمكن للإنسان التصرف بناءً عليه أمر صعب.',
+      'الكوارث المناخية تتزايد، والضرر يحدث غالبًا تحت السحب أو الدخان أو الظلام — عندما لا تستطيع الأقمار البصرية الرؤية. في 2026، سجّل نيسار حركة منحدر في نيبال قبل أسابيع من الفيضان الذي قتل 1,451 شخصًا، لكن أحدًا لم يقرأ الإشارة في الوقت المناسب. الرادار يرى؛ الجزء الصعب هو تحويله إلى شيء يمكن للإنسان التصرف بناءً عليه.',
     whoTitle: 'لمن هذا',
     whoBody:
       'لإدارة الطوارئ والمستجيبين الأوائل، والمعلمين والطلاب، والمجتمعات المحلية في المناطق عالية الخطر، وللأشخاص المكفوفين وضعاف البصر (عبر السونيفكيشن). ثنائي اللغة (إنجليزي/عربي) ويدعم الكتابة من اليمين إلى اليسار.',
@@ -1421,6 +1450,22 @@ radarCaptionSentinel:
     accessSonify: 'السونيفكيشن — اسمع التغيير لا تره فقط (للمكفوفين وضعاف البصر).',
     accessBilingual: 'ثنائي اللغة إنجليزي/عربي مع دعم كامل للكتابة من اليمين إلى اليسار.',
     accessHonest: 'حالات «غير كافٍ» صادقة — الأداة تقول متى لا تعرف.',
+    reproLine: 'مفتوح المصدر (MIT) · قابل للتكرار عبر scripts/build-*.py · حيّ على sothisecho.vercel.app',
+  },
+  sources: {
+    title: 'المصادر والمنهج',
+    subtitle:
+      'كل رقم هنا محسوب من بيانات ناسا الحقيقية، وكل منهج مُستشهد به. لا بيانات مُصطنعة، لا خطوات مخفية.',
+    dataTitle: 'البيانات',
+    dataBody:
+      'بيانات NISAR L-band GCOV (HH/HV) وتماسك GSLC من Alaska Satellite Facility، بالإضافة للمهمة. كل موقع يذكر الحُبيبات الدقيقة (قبل/بعد) والمعايرة (10·log10 جاما-0، معايَرة).',
+    methodTitle: 'المنهج',
+    methodBody:
+      'توقيت التغيير = كشف تغيّر بيزي بلا تدريب (أسبقية منتظمة، ضوضاء مقاومة للخطوة) مع توافق متعدد الخوارزميات (بيزي، تقسيم ثنائي، نافذة منزلقة، من الأسفل للأعلى) وفاصل 95% صادق. تُعرض خطوط الأساس (عتبة، منتصف) للمقارنة.',
+    reproTitle: 'قابلية التكرار',
+    reproBody:
+      'كل شيء يُعاد توليده من الكاش الملتزم عبر build-nisar-snapshots.py وbuild-lenses.py وbuild-echo-alert.py وbuild-nisar-manifest.py. مفتوح المصدر (MIT).',
+    citeTitle: 'المراجع',
   },
   validation: {
     title: 'كيف تحققنا من هذا',
@@ -1482,6 +1527,7 @@ radarCaptionSentinel:
       recovery: 'التعافي',
       alert: 'إنذار الصدى',
       impact: 'الأثر والوصول',
+      sources: 'المصادر والمنهج',
       timeseries: 'السلسلة الزمنية',
       respond: 'الاستجابة السريعة',
       sound: 'السونفيكيشن',

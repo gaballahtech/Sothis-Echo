@@ -2229,6 +2229,42 @@ table.bp6-html-table.bp6-html-table-striped tbody tr:nth-child(odd) td {
   border-top: 1px solid var(--te-border);
 }
 
+/* ---------- Echo Alert baseline vs. method ---------- */
+.echo-confidence-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--bp-intent-primary-color, #2d72d2) 14%, transparent);
+}
+
+.echo-baseline {
+  margin-top: 10px;
+}
+
+.echo-baseline-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.echo-baseline-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.echo-baseline-table th,
+.echo-baseline-table td {
+  text-align: start;
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--te-border, var(--bp-surface-border-color-default, #e1e1e1));
+}
+
+.echo-baseline-table th {
+  color: var(--te-muted, var(--bp-typography-color-muted));
+  font-weight: 600;
+}
+
 /* ---------- Impact & access facet ---------- */
 .impact-grid {
   display: grid;
@@ -2245,6 +2281,22 @@ table.bp6-html-table.bp6-html-table-striped tbody tr:nth-child(odd) td {
 
 .impact-access {
   border-inline-start: 3px solid var(--bp-intent-primary-color, #2d72d2);
+}
+
+.sources-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.sources-list a {
+  color: var(--bp-intent-primary-color, #2d72d2);
+  text-decoration: none;
+}
+
+.sources-list a:hover {
+  text-decoration: underline;
 }
 
 /* ---------- Echo Alert detectability matrix ---------- */
