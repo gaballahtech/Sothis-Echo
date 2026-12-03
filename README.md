@@ -4,9 +4,9 @@
 
 # Sothis Echo
 
-### Radar stories of a changing Earth — an interactive NISAR mission explorer
+### Radar stories of a changing Earth — the accessible, honest NISAR atlas
 
-> **A camera stops at cloud. Radar doesn't.** Sothis Echo is a bilingual, data-honest explorer that shows how **NASA NISAR L-band radar** sees the changes an optical camera misses — through three real 2026 events, with every number computed from real satellite granules.
+> **A camera stops at cloud. Radar doesn't.** Sothis Echo is a bilingual, data-honest **NISAR** atlas: 9 sites, 7 hazards, 2 languages, and a **change-confidence index** that tells you when it can — and can't — time the change. Every number is computed from real satellite granules, and the tool says **insufficient** rather than inventing a date.
 
 [![Live demo](https://img.shields.io/badge/Live%20Demo-sothisecho.vercel.app-brightgreen?style=for-the-badge)](https://sothisecho.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
@@ -130,7 +130,8 @@ A timed reasoning game over real change maps: choose an answer, then read the ev
 - **Compare mode** — pin a second site, synced sections, side-by-side/stacked layouts, and a vitals strip (ΔHH / ΔHV / cross-pol).
 - **Global atlas** — a world map of change sites across six continents; measured sites open case files, the rest are labelled field-guide entries.
 - **Recovery clock** — parametric recovery curves with confidence intervals, or an honest *insufficient* state with the real per-pass series.
-- **Echo Alert (change-timing)** — a **training-free Bayesian change-point** method that estimates the satellite pass where the surface first changed, with a 95% interval, confidence and an *Echo Alert Index* (0–100). A binary-segmentation split is run as an independent cross-check. Where the record is too short or the step is inside the noise, it honestly reports *insufficient* — never a fabricated date. A cross-site **detectability matrix** shows, per hazard, where NISAR L-band amplitude can and cannot time a change. Reproduce with `.venv-nisar/bin/python scripts/build-echo-alert.py`.
+- **Echo Alert (change-timing)** — a **training-free Bayesian change-point** method that estimates the satellite pass where the surface first changed, with a 95% interval, confidence and an *Echo Alert Index* (0–100). A **multi-algorithm consensus** (Bayesian + binary segmentation + window-sliding + bottom-up, majority vote) reports how many methods agree. Where the record is too short or the step is inside the noise, it honestly reports *insufficient* — never a fabricated date. A cross-site **detectability matrix** shows, per hazard, where NISAR L-band amplitude can and cannot time a change. Reproduce with `.venv-nisar/bin/python scripts/build-echo-alert.py`.
+- **Impact & access** — a plain-language "what it's for, who it helps, where it works, and what it would take to make it real" section, plus the accessibility choices (sonification, bilingual EN/AR + RTL, honest *insufficient* states).
 - **Rapid response** — extent (km²), population exposed (WorldPop, labelled an estimate), dominant mechanism, and a shareable PNG.
 - **Sonification & time series** — hear and watch every real pass in order.
 - **Radar detective** — a timed reasoning game over real change maps.

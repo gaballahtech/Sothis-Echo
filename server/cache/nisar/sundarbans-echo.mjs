@@ -17,6 +17,9 @@ export const sundarbansEcho = {
   "withinRevisit": false,
   "timingErrorDays": 16,
   "methodsAgree": true,
+  "methodsAgreeCount": 4,
+  "methodsTotal": 4,
+  "consensus": true,
   "series": [
     {
       "date": "2026-08-16",

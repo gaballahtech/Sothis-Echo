@@ -28,7 +28,7 @@ const en = {
   hero: {
     title: 'Radar sees what a camera can\'t.',
     subtitle:
-      'Radar sees through cloud, smoke and darkness. Meet NISAR and learn to read what it finds.',
+      'The accessible, honest NISAR atlas: 7 hazards, 2 languages, and a change-confidence index that tells you when it can — and can\'t — time the change.',
     why: 'Floods and fires are increasing. Radar is the only sensor that sees them through cloud, smoke and darkness — day or night.',
     learn: [
       'See what a camera misses',
@@ -628,6 +628,8 @@ subtitle:
     leadEarly: 'Onset {{n}} d before the recorded event.',
     agreeLine: 'Bayesian and binary-segmentation methods agree on the break.',
     disagreeLine: 'The two methods disagree — treat the date with caution.',
+    consensusLine: 'Consensus: {{n}}/{{total}} change-point methods agree on the break.',
+    consensusNo: 'Consensus: only {{n}}/{{total}} methods agree — low confidence.',
     insufficientTitle: 'Insufficient',
     insufficientBody:
       'The backscatter step is within the pass-to-pass noise, so a change date would be a guess. The measured series is shown instead.',
@@ -653,6 +655,27 @@ subtitle:
     insufficientShort: 'insufficient',
     matrixFootnote:
       'Lead is onset minus the recorded event date (negative = late). Sites marked insufficient are shown honestly rather than assigned a date.',
+  },
+  impact: {
+    title: 'Impact & path to real use',
+    subtitle:
+      'What this is for, who it helps, where it works — and what it would take to make it operational. The honest answer, not a pitch.',
+    problemTitle: 'The problem',
+    problemBody:
+      'Climate-driven disasters are becoming more frequent, and the damage often happens under cloud, smoke or darkness — exactly when optical satellites cannot see. Radar (NISAR) can, day or night. But translating complex radar observations into something a person can act on is hard.',
+    whoTitle: 'Who it is for',
+    whoBody:
+      'Emergency managers and first responders, educators and students, local communities in high-risk regions, and people who are blind or low-vision (via sonification). Bilingual (English / Arabic) and right-to-left by design.',
+    worksTitle: 'Where it works — and where it does not',
+    worksBody:
+      'For {{site}}, the change-timing method is confident only where the radar step is clearly above the noise; otherwise it honestly reports insufficient. The cross-site detectability matrix shows, per hazard, where NISAR L-band amplitude can and cannot time a change — no fabricated dates.',
+    pathTitle: 'What it would take to make it real',
+    pathBody:
+      'Operational ingest of each new NISAR granule to auto-update the change-timing alert; validated GUNW interferometry for centimetre-scale displacement; and local-language / local-partner expansion. The architecture is already data-driven and open-source, so this is a path, not a rewrite.',
+    accessTitle: 'Accessible by design',
+    accessSonify: 'Sonification — hear the change, not only see it (for blind and low-vision users).',
+    accessBilingual: 'Bilingual English / Arabic with full right-to-left support.',
+    accessHonest: 'Honest insufficient states — the tool says when it does not know.',
   },
   validation: {
     title: 'How we checked this',
@@ -713,6 +736,7 @@ subtitle:
       lenses: 'Three lenses',
       recovery: 'Recovery',
       alert: 'Echo Alert',
+      impact: 'Impact & access',
       timeseries: 'Time series',
       respond: 'Rapid response',
       sound: 'Sonification',
@@ -753,7 +777,7 @@ const ar = {
   hero: {
     title: 'الرادار يرى ما لا تراه الكاميرا.',
     subtitle:
-      'الرادار يرى عبر الغيوم والدخان والظلام. تعرّف على نيسار وتعلّم قراءة ما يجده.',
+      'أطلس نيسار الأمين والمتاح: 7 مخاطر، لغتان، ومؤشر ثقة التغيير الذي يقلّك إمتى يقدر — وإمتى ما يقدرش — يوقّت التغيير.',
     why: 'الفيضانات والحرائق تتزايد. الرادار هو المستشعر الوحيد الذي يراها عبر السحاب والدخان والظلام — ليلًا ونهارًا.',
     learn: [
       'شاهد ما تفوته الكاميرا',
@@ -1349,6 +1373,8 @@ radarCaptionSentinel:
     leadEarly: 'البداية قبل {{n}} يومًا من الحدث المسجّل.',
     agreeLine: 'تتفق طريقتا بيزي والتقسيم الثنائي على نقطة التغير.',
     disagreeLine: 'تختلف الطريقتان — تعامل مع التاريخ بحذر.',
+    consensusLine: 'توافق: {{n}}/{{total}} من خوارزميات كشف التغير تتفق على نقطة التغير.',
+    consensusNo: 'توافق: {{n}}/{{total}} فقط تتفق — ثقة منخفضة.',
     insufficientTitle: 'غير كافٍ',
     insufficientBody:
       'خطوة الارتداد داخل ضوضاء الممرات، لذا فإن تاريخ التغير سيكون تخمينًا. تُعرض السلسلة المقاسة بدلًا من ذلك.',
@@ -1374,6 +1400,27 @@ radarCaptionSentinel:
     insufficientShort: 'غير كافٍ',
     matrixFootnote:
       'الفارق هو البداية ناقص تاريخ الحدث المسجّل (سالب = متأخر). المواقع المعلّمة «غير كافٍ» تُعرض بصدق بدلًا من إسناد تاريخ لها.',
+  },
+  impact: {
+    title: 'الأثر والطريق إلى التطبيق الحقيقي',
+    subtitle:
+      'لماذا هذا، ولمن يفيد، وأين يعمل — وما الذي يتطلبه ليصبح تشغيليًا. الإجابة الصادقة، لا عرضًا ترويجيًا.',
+    problemTitle: 'المشكلة',
+    problemBody:
+      'الكوارث المناخية تتزايد، والضرر يحدث غالبًا تحت السحب أو الدخان أو الظلام — بالضبط عندما لا تستطيع الأقمار البصرية الرؤية. الرادار (نيسار) يستطيع، ليلًا ونهارًا. لكن تحويل ملاحظات الرادار المعقدة إلى شيء يمكن للإنسان التصرف بناءً عليه أمر صعب.',
+    whoTitle: 'لمن هذا',
+    whoBody:
+      'لإدارة الطوارئ والمستجيبين الأوائل، والمعلمين والطلاب، والمجتمعات المحلية في المناطق عالية الخطر، وللأشخاص المكفوفين وضعاف البصر (عبر السونيفكيشن). ثنائي اللغة (إنجليزي/عربي) ويدعم الكتابة من اليمين إلى اليسار.',
+    worksTitle: 'أين يعمل — وأين لا يعمل',
+    worksBody:
+      'لموقع {{site}}، طريقة توقيت التغير واثقة فقط عندما تكون خطوة الرادار أعلى بوضوح من الضوضاء؛ وإلا تُبلّغ بصدق «غير كافٍ». مصفوفة القابلية عبر المواقع تُظهر، لكل خطر، أين يمكن لنيسار على L أن يوقّت التغير وأين لا — دون تواريخ مُختلقة.',
+    pathTitle: 'ما الذي يتطلبه ليصبح حقيقيًا',
+    pathBody:
+      'استيعاب تشغيلي لكل مرور نيسار جديد لتحديث إنذار توقيت التغير تلقائيًا؛ تداخل قياس GUNW المُتحقَّق للسنتيمتر؛ وتوسّع محلي/شركاء محليين. البنية بالفعل مدفوعة بالبيانات ومفتوحة المصدر، فهذا طريق لا إعادة كتابة.',
+    accessTitle: 'مصمّم للوصول للجميع',
+    accessSonify: 'السونيفكيشن — اسمع التغيير لا تره فقط (للمكفوفين وضعاف البصر).',
+    accessBilingual: 'ثنائي اللغة إنجليزي/عربي مع دعم كامل للكتابة من اليمين إلى اليسار.',
+    accessHonest: 'حالات «غير كافٍ» صادقة — الأداة تقول متى لا تعرف.',
   },
   validation: {
     title: 'كيف تحققنا من هذا',
@@ -1434,6 +1481,7 @@ radarCaptionSentinel:
       lenses: 'العدسات الثلاث',
       recovery: 'التعافي',
       alert: 'إنذار الصدى',
+      impact: 'الأثر والوصول',
       timeseries: 'السلسلة الزمنية',
       respond: 'الاستجابة السريعة',
       sound: 'السونفيكيشن',

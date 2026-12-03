@@ -18,6 +18,9 @@ export const echoAlerts = {
     "withinRevisit": false,
     "timingErrorDays": 81,
     "methodsAgree": true,
+    "methodsAgreeCount": 4,
+    "methodsTotal": 4,
+    "consensus": true,
     "series": [
       {
         "date": "2026-08-10",
@@ -83,6 +86,9 @@ export const echoAlerts = {
     "withinRevisit": false,
     "timingErrorDays": 14,
     "methodsAgree": true,
+    "methodsAgreeCount": 4,
+    "methodsTotal": 4,
+    "consensus": true,
     "series": [
       {
         "date": "2026-07-05",
@@ -129,6 +135,9 @@ export const echoAlerts = {
     "withinRevisit": true,
     "timingErrorDays": 8,
     "methodsAgree": true,
+    "methodsAgreeCount": 4,
+    "methodsTotal": 4,
+    "consensus": true,
     "series": [
       {
         "date": "2026-01-09",
@@ -195,6 +204,9 @@ export const echoAlerts = {
     "withinRevisit": true,
     "timingErrorDays": 4,
     "methodsAgree": true,
+    "methodsAgreeCount": 4,
+    "methodsTotal": 4,
+    "consensus": true,
     "series": [
       {
         "date": "2026-01-07",
@@ -257,6 +269,9 @@ export const echoAlerts = {
     "withinRevisit": false,
     "timingErrorDays": 17,
     "methodsAgree": true,
+    "methodsAgreeCount": 4,
+    "methodsTotal": 4,
+    "consensus": true,
     "series": [
       {
         "date": "2026-01-12",
@@ -319,6 +334,9 @@ export const echoAlerts = {
     "withinRevisit": false,
     "timingErrorDays": 60,
     "methodsAgree": true,
+    "methodsAgreeCount": 4,
+    "methodsTotal": 4,
+    "consensus": true,
     "series": [
       {
         "date": "2026-01-05",
@@ -385,6 +403,9 @@ export const echoAlerts = {
     "withinRevisit": false,
     "timingErrorDays": 16,
     "methodsAgree": true,
+    "methodsAgreeCount": 4,
+    "methodsTotal": 4,
+    "consensus": true,
     "series": [
       {
         "date": "2026-08-16",

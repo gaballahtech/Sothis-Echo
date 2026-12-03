@@ -18,6 +18,7 @@ export const CASE_SECTIONS = [
   { id: 'lenses', key: 'casefile.section.lenses' },
   { id: 'recovery', key: 'casefile.section.recovery' },
   { id: 'alert', key: 'casefile.section.alert' },
+  { id: 'impact', key: 'casefile.section.impact' },
   { id: 'timeseries', key: 'casefile.section.timeseries' },
   { id: 'respond', key: 'casefile.section.respond' },
   { id: 'sound', key: 'casefile.section.sound' },

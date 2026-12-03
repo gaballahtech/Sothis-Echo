@@ -189,9 +189,12 @@ export default function EchoAlert({ embedded = false, siteId: forcedSiteId }) {
             />
           </div>
 
-          {!insufficient && echo.methodsAgree != null ? (
+          {!insufficient && echo.methodsTotal ? (
             <p className="micro" style={{ marginTop: 10, marginBottom: 0, opacity: 0.85 }}>
-              {t(echo.methodsAgree ? 'echo.agreeLine' : 'echo.disagreeLine')}
+              {t(echo.consensus ? 'echo.consensusLine' : 'echo.consensusNo', {
+                n: echo.methodsAgreeCount ?? 0,
+                total: echo.methodsTotal ?? 0,
+              })}
             </p>
           ) : null}
 

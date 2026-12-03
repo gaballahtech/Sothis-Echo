@@ -17,6 +17,9 @@ export const limpopoEcho = {
   "withinRevisit": false,
   "timingErrorDays": 17,
   "methodsAgree": true,
+  "methodsAgreeCount": 4,
+  "methodsTotal": 4,
+  "consensus": true,
   "series": [
     {
       "date": "2026-01-12",

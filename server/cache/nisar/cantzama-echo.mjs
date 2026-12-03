@@ -17,6 +17,9 @@ export const cantzamaEcho = {
   "withinRevisit": true,
   "timingErrorDays": 8,
   "methodsAgree": true,
+  "methodsAgreeCount": 4,
+  "methodsTotal": 4,
+  "consensus": true,
   "series": [
     {
       "date": "2026-01-09",

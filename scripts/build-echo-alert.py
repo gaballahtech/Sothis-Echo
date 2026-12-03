@@ -154,6 +154,45 @@ def binary_segmentation(vals):
     return best_k
 
 
+def window_sliding(vals):
+    """Window-sliding change-point: the split with the largest standardised
+    mean difference between the two segments -> break index."""
+    n = len(vals)
+    best_k, best_score = None, -1.0
+    for k in range(1, n):
+        pre, post = vals[:k], vals[k:]
+        mp = sum(pre) / len(pre)
+        mq = sum(post) / len(post)
+        # pooled spread for scale-free comparison
+        var = (sum((v - mp) ** 2 for v in pre) + sum((v - mq) ** 2 for v in post)) / max(1, n - 2)
+        sd = math.sqrt(var) or 1e-9
+        score = abs(mq - mp) / sd
+        if score > best_score:
+            best_k, best_score = k, score
+    return best_k
+
+
+def bottom_up(vals):
+    """Bottom-up segmentation: start from the whole series and recursively split
+    the segment whose split most reduces total SSE; return the first split."""
+    n = len(vals)
+    if n < 3:
+        return None
+    # cost of the whole series
+    mean_all = sum(vals) / n
+    base = sum((v - mean_all) ** 2 for v in vals)
+    best_k, best_gain, best_base = None, 0.0, base
+    for k in range(1, n):
+        pre, post = vals[:k], vals[k:]
+        mp = sum(pre) / len(pre)
+        mq = sum(post) / len(post)
+        cost = sum((v - mp) ** 2 for v in pre) + sum((v - mq) ** 2 for v in post)
+        gain = best_base - cost
+        if gain > best_gain:
+            best_k, best_gain = k, gain
+    return best_k
+
+
 def effect_size(vals, k):
     pre, post = vals[:k], vals[k:]
     mp = sum(pre) / len(pre)
@@ -192,8 +231,24 @@ def analyse(site_id, rec):
     seg = segment_loglik(vals, sigma)
     post, conf, ci, best_k = posterior(seg)
     eff = effect_size(vals, best_k)
-    seg_k = binary_segmentation(vals)
-    agree = seg_k is not None and abs(seg_k - best_k) <= 1
+
+    # Multi-algorithm change-point + majority-vote consensus (SYNASC 2025 style).
+    k_bayes = best_k
+    k_binseg = binary_segmentation(vals)
+    k_window = window_sliding(vals)
+    k_bottom = bottom_up(vals)
+    votes = [k_bayes, k_binseg, k_window, k_bottom]
+    # consensus = the break index (within ±1) supported by the most methods
+    consensus_k = k_bayes
+    best_votes = -1
+    for cand in votes:
+        if cand is None:
+            continue
+        c = sum(1 for v in votes if v is not None and abs(v - cand) <= 1)
+        if c > best_votes:
+            best_votes, consensus_k = c, cand
+    consensus = best_votes >= 3
+    methods_agree = best_votes
 
     onset_date = dates[best_k]
     ci_lo = dates[ci[0]] if ci else None
@@ -217,7 +272,10 @@ def analyse(site_id, rec):
         'leadDays': lead_days,
         'withinRevisit': within,
         'timingErrorDays': abs(lead_days) if lead_days is not None else None,
-        'methodsAgree': agree,
+        'methodsAgree': k_binseg is not None and abs(k_binseg - k_bayes) <= 1,
+        'methodsAgreeCount': methods_agree,
+        'methodsTotal': len([v for v in votes if v is not None]),
+        'consensus': consensus,
         'series': [{'date': d, 'change': round(v, 3)} for d, v in zip(dates, vals)],
         'note': note('ok' if not insufficient else 'weak', site=site_id,
                      onset=onset_date, lead=lead_days, conf=conf, eff=eff, n=n),

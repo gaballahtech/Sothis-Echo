@@ -17,6 +17,9 @@ export const brazilEcho = {
   "withinRevisit": false,
   "timingErrorDays": 14,
   "methodsAgree": true,
+  "methodsAgreeCount": 4,
+  "methodsTotal": 4,
+  "consensus": true,
   "series": [
     {
       "date": "2026-07-05",

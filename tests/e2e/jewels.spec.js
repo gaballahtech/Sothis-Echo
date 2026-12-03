@@ -302,3 +302,26 @@ test('Mobile coachmark "Got it" is tappable', async ({ page }) => {
 
   expect(errors).toEqual([]);
 });
+
+test('Impact & access facet renders in the case file', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+  await openCaseFile(page, 'bigsur');
+  await caseSection(page, /Impact & access|الأثر والوصول/);
+  await expect(page.locator('.impact-grid')).toBeVisible();
+  await expect(
+    page.getByText(/What it would take to make it real|ما الذي يتطلبه ليصبح حقيقيًا/),
+  ).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('Echo Alert shows the multi-method consensus', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+  await openCaseFile(page, 'bigsur');
+  await caseSection(page, /Echo Alert|إنذار الصدى/);
+  await expect(page.locator('.casefile-single-body')).toContainText(/Consensus:|توافق:/);
+  expect(errors).toEqual([]);
+});

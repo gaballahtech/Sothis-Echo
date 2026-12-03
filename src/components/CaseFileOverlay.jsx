@@ -8,6 +8,7 @@ import StudyAreas from './StudyAreas';
 import Lenses from './Lenses';
 import Recovery from './Recovery';
 import EchoAlert from './EchoAlert';
+import ImpactFacet from './ImpactFacet';
 import TimeSeries from './TimeSeries';
 import RapidResponse from './RapidResponse';
 import Sonification from './Sonification';
@@ -25,6 +26,8 @@ function Facet({ section, site }) {
       return <Recovery embedded siteId={site.id} />;
     case 'alert':
       return <EchoAlert embedded siteId={site.id} />;
+    case 'impact':
+      return <ImpactFacet embedded siteId={site.id} />;
     case 'timeseries':
       return <TimeSeries embedded siteId={site.id} />;
     case 'respond':

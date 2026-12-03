@@ -2229,6 +2229,24 @@ table.bp6-html-table.bp6-html-table-striped tbody tr:nth-child(odd) td {
   border-top: 1px solid var(--te-border);
 }
 
+/* ---------- Impact & access facet ---------- */
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.impact-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.impact-access {
+  border-inline-start: 3px solid var(--bp-intent-primary-color, #2d72d2);
+}
+
 /* ---------- Echo Alert detectability matrix ---------- */
 .echo-matrix {
   width: 100%;

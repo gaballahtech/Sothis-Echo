@@ -17,6 +17,9 @@ export const bigsurEcho = {
   "withinRevisit": false,
   "timingErrorDays": 81,
   "methodsAgree": true,
+  "methodsAgreeCount": 4,
+  "methodsTotal": 4,
+  "consensus": true,
   "series": [
     {
       "date": "2026-08-10",

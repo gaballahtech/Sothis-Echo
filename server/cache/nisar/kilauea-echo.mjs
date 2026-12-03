@@ -17,6 +17,9 @@ export const kilaueaEcho = {
   "withinRevisit": true,
   "timingErrorDays": 4,
   "methodsAgree": true,
+  "methodsAgreeCount": 4,
+  "methodsTotal": 4,
+  "consensus": true,
   "series": [
     {
       "date": "2026-01-07",
