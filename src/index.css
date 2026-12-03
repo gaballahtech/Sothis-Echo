@@ -2265,6 +2265,43 @@ table.bp6-html-table.bp6-html-table-striped tbody tr:nth-child(odd) td {
   font-weight: 600;
 }
 
+/* ---------- Submission facet ---------- */
+.submission-why {
+  border-inline-start: 3px solid var(--bp-intent-primary-color, #2d72d2);
+}
+
+.submission-lead {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.submission-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.submission-table th,
+.submission-table td {
+  text-align: start;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--te-border, var(--bp-surface-border-color-default, #e1e1e1));
+  vertical-align: top;
+}
+
+.submission-table th {
+  color: var(--te-muted, var(--bp-typography-color-muted));
+  font-weight: 600;
+  white-space: nowrap;
+  width: 120px;
+}
+
+.submission-live {
+  margin-top: 12px;
+  opacity: 0.8;
+}
+
 /* ---------- Impact & access facet ---------- */
 .impact-grid {
   display: grid;

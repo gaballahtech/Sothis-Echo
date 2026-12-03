@@ -20,6 +20,7 @@ export const CASE_SECTIONS = [
   { id: 'alert', key: 'casefile.section.alert' },
   { id: 'impact', key: 'casefile.section.impact' },
   { id: 'sources', key: 'casefile.section.sources' },
+  { id: 'submission', key: 'casefile.section.submission' },
   { id: 'timeseries', key: 'casefile.section.timeseries' },
   { id: 'respond', key: 'casefile.section.respond' },
   { id: 'sound', key: 'casefile.section.sound' },

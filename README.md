@@ -280,3 +280,12 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 3. **Idea (12–18 s):** the accessible, honest NISAR atlas + change-confidence index.
 4. **Demo (18–26 s):** open a measured site → Echo Index + detectability matrix + baseline comparison.
 5. **Impact (26–30 s):** who it helps + what it would take to make it real. Live: sothisecho.vercel.app.
+
+## Submission checklist (eligibility)
+
+- [ ] Respond to the official challenge (Dancing with the SARs).
+- [ ] All team members registered for the same Local/Universal Event; ≤6 members.
+- [ ] All required Project Submission fields completed.
+- [ ] English on the submission page and linked materials (video may be another language **with English subtitles**).
+- [ ] Demo: 7-slide deck **or** a 30-second video.
+- [ ] Live URL: sothisecho.vercel.app · Open source (MIT).
