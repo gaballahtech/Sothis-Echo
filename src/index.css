@@ -4455,3 +4455,19 @@ button, a, .term, .bp6-button, input { touch-action: manipulation; }
   color: var(--bp-intent-primary-color, #2d72d2);
   border-color: color-mix(in srgb, var(--bp-intent-primary-color, #2d72d2) 40%, transparent);
 }
+
+/* ---------- Phones: use the poster image instead of the video (no black) ---------- */
+@media (max-width: 480px) {
+  .hero-video {
+    display: none;
+  }
+  .hero-media {
+    background-image: url('/Video-poster.jpg');
+    background-size: cover;
+    background-position: 64% top;
+    background-color: var(--te-bg);
+  }
+  [dir='rtl'] .hero-media {
+    background-position: 36% top;
+  }
+}
