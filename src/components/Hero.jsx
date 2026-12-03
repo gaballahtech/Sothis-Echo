@@ -55,17 +55,7 @@ export default function Hero() {
   return (
     <section id="home" className="content-section hero-section" aria-labelledby="home-title">
       <div className="hero-media" aria-hidden="true">
-        <video
-          className="hero-video"
-          src="/Video.mp4"
-          poster="/Video-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          tabIndex={-1}
-        />
+        <img className="hero-video" src="/Video-poster.jpg" alt="" tabIndex={-1} />
       </div>
 
       <div className="section-inner hero-grid">

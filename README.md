@@ -274,7 +274,7 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 > The design is intentionally evidence-led: clarity, honesty, and cognitive load are treated as requirements with sources, not stylistic preferences.
 ## For the judges — the five questions, answered
 
-1. **What problem does it solve, and why?** Disasters increasingly happen under cloud, smoke and darkness, when optical satellites fail. In 2026 NISAR recorded a Nepal slope moving weeks before a flood that killed 1,451 people — but no one read the signal in time. Sothis Echo reads it.
+1. **What problem does it solve, and why?** Disasters increasingly happen under cloud, smoke and darkness, when optical satellites fail. In 2026 NISAR recorded a Nepal slope moving weeks before a flood that killed at least 1,451 people — but no one read the signal in time (ISRO NRSC study, *J. Indian Soc. Remote Sens.*, 2026; ICIMOD synthesis, 13 Oct 2026). Sothis Echo reads it.
 2. **Which NASA data, and how processed?** NISAR L-band GCOV (HH/HV) + GSLC coherence via the Alaska Satellite Facility, per site with exact granules and calibration (10·log10 gamma-0). Change timing = training-free Bayesian change-point + multi-algorithm consensus; baselines and 95% intervals reported.
 3. **How is it different?** Bilingual (EN/AR + RTL), sonification, a single decision index (Echo Index + lead time), and explicit *insufficient* states — an accessible, honest NISAR tool, not just an atlas.
 4. **How tested, with what results?** Reproducible from the committed cache (`scripts/build-*.py`); 34 Playwright e2e tests green; every number traceable to a granule. Where the record is too short, it says *insufficient* rather than guessing.
