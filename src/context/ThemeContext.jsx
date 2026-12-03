@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
  * greeted with a white page.
  */
 const STORAGE_KEY = 'sothis-echo-theme';
+const PALETTE_KEY = 'sothis-echo-palette';
 const ThemeContext = createContext(null);
 
 function readStored() {
@@ -17,6 +18,14 @@ function readStored() {
   }
 }
 
+function readStoredPalette() {
+  try {
+    return localStorage.getItem(PALETTE_KEY) === 'cvd' ? 'cvd' : 'default';
+  } catch {
+    return 'default';
+  }
+}
+
 export function initialTheme() {
   const stored = readStored();
   if (stored) return stored;
@@ -25,6 +34,7 @@ export function initialTheme() {
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(initialTheme);
+  const [palette, setPalette] = useState(readStoredPalette);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -43,9 +53,25 @@ export function ThemeProvider({ children }) {
     }
   }, [theme]);
 
-  const toggle = useCallback(() => setTheme((current) => (current === 'dark' ? 'light' : 'dark')), []);
+  useEffect(() => {
+    document.documentElement.dataset.palette = palette;
+    try {
+      localStorage.setItem(PALETTE_KEY, palette);
+    } catch {
+      /* storage is optional */
+    }
+  }, [palette]);
 
-  const value = useMemo(() => ({ theme, isDark: theme === 'dark', toggle }), [theme, toggle]);
+  const toggle = useCallback(() => setTheme((current) => (current === 'dark' ? 'light' : 'dark')), []);
+  const togglePalette = useCallback(
+    () => setPalette((current) => (current === 'cvd' ? 'default' : 'cvd')),
+    [],
+  );
+
+  const value = useMemo(
+    () => ({ theme, isDark: theme === 'dark', toggle, palette, isCvd: palette === 'cvd', togglePalette }),
+    [theme, toggle, palette, togglePalette],
+  );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

@@ -17,7 +17,7 @@ import { NavigationMenu } from './NavigationMenu';
 export default function Navbar() {
   const { t } = useTranslation();
   const { language, toggleLanguage } = useLanguage();
-  const { isDark, toggle: toggleTheme } = useTheme();
+  const { isDark, toggle: toggleTheme, isCvd, togglePalette } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection(NAV_ITEMS.map((item) => item.id));
 
@@ -45,6 +45,18 @@ export default function Navbar() {
         </NavbarGroup>
 
         <NavbarGroup align={Alignment.END} className="navbar-end">
+          <Button
+            className="palette-toggle"
+            variant="outlined"
+            small
+            icon="eye-open"
+            active={isCvd}
+            text={isCvd ? t('navbar.cvdOn') : t('navbar.cvd')}
+            onClick={togglePalette}
+            title={t('navbar.cvd')}
+            aria-label={t('navbar.cvd')}
+            data-testid="palette-toggle"
+          />
           {/* An arrow rather than an icon-only square: it points the way the
               switch goes (forward to night, back to day) and mirrors in RTL. */}
           <Button

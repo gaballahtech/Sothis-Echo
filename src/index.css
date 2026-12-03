@@ -4348,3 +4348,14 @@ button, a, .term, .bp6-button, input { touch-action: manipulation; }
   .sari-guide .sari-avatar { width: 52px !important; height: 52px !important; }
   .sari-bubble { font-size: 14px; padding: 8px 12px; min-height: 40px; }
 }
+
+/* ---------- Color-vision-deficient-safe palette (Okabe–Ito) ---------- */
+:root[data-palette='cvd'],
+:root[data-palette='cvd'] body.bp6-dark,
+:root[data-palette='cvd'] body.bp6-light {
+  --te-accent: #0072B2;
+  --bp-intent-primary-color: #0072B2;
+  --bp-intent-success-color: #009E73;
+  --bp-intent-warning-color: #E69F00;
+  --bp-intent-danger-color: #D55E00;
+}

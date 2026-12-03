@@ -349,3 +349,23 @@ test('Sources & methods facet renders with references', async ({ page }) => {
   await expect(page.locator('.sources-list')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('Palette toggle switches to CVD-safe colors', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+  const pal = page.getByTestId('palette-toggle');
+  await expect(pal).toBeVisible();
+  await pal.click();
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'cvd');
+  expect(errors).toEqual([]);
+});
+
+test('SARI discloses AI use', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+  await page.locator('.ai-chat-toggle').click();
+  await expect(page.locator('.ai-chat-disclosure')).toBeVisible();
+  expect(errors).toEqual([]);
+});

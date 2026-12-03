@@ -265,3 +265,18 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 | **Honest “unavailable / insufficient” states (no fabricated numbers)** | NASA data‑honesty practice + the project’s own contract: where a lens or recovery curve is not measured, the UI says so. |
 
 > The design is intentionally evidence-led: clarity, honesty, and cognitive load are treated as requirements with sources, not stylistic preferences.
+## For the judges — the five questions, answered
+
+1. **What problem does it solve, and why?** Disasters increasingly happen under cloud, smoke and darkness, when optical satellites fail. In 2026 NISAR recorded a Nepal slope moving weeks before a flood that killed 1,451 people — but no one read the signal in time. Sothis Echo reads it.
+2. **Which NASA data, and how processed?** NISAR L-band GCOV (HH/HV) + GSLC coherence via the Alaska Satellite Facility, per site with exact granules and calibration (10·log10 gamma-0). Change timing = training-free Bayesian change-point + multi-algorithm consensus; baselines and 95% intervals reported.
+3. **How is it different?** Bilingual (EN/AR + RTL), sonification, a single decision index (Echo Index + lead time), and explicit *insufficient* states — an accessible, honest NISAR tool, not just an atlas.
+4. **How tested, with what results?** Reproducible from the committed cache (`scripts/build-*.py`); 29 Playwright e2e tests green; every number traceable to a granule. Where the record is too short, it says *insufficient* rather than guessing.
+5. **Next steps?** Operational ingest of each new NISAR granule to auto-update the alert; validated GUNW interferometry for cm displacement; local-language / local-partner expansion. Open-source (MIT) and data-driven, so this is a path, not a rewrite.
+
+## Demo outline (30 seconds / 7 slides)
+
+1. **Attention (0–5 s):** “A camera stops at cloud. Radar doesn’t.”
+2. **Problem (5–12 s):** Nepal 2026 — the signal was there weeks before; no one read it.
+3. **Idea (12–18 s):** the accessible, honest NISAR atlas + change-confidence index.
+4. **Demo (18–26 s):** open a measured site → Echo Index + detectability matrix + baseline comparison.
+5. **Impact (26–30 s):** who it helps + what it would take to make it real. Live: sothisecho.vercel.app.

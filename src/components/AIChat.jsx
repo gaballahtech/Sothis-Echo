@@ -343,6 +343,7 @@ export default function AIChat() {
               </svg>
             </button>
           </div>
+          <p className="ai-chat-disclosure">{t('aiChat.disclosure')}</p>
           <div className="sr-only" role="status" aria-live="polite">
             {isTyping ? t('aiChat.responding') : ''}
           </div>

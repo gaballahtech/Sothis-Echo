@@ -24,6 +24,8 @@ const en = {
     toLight: 'Switch to day mode',
     night: 'Night',
     day: 'Day',
+    cvd: 'CVD colors',
+    cvdOn: 'CVD on',
   },
   hero: {
     title: 'Radar sees what a camera can\'t.',
@@ -582,6 +584,7 @@ subtitle:
     responding: 'Assistant is responding',
     complete: 'Response complete',
     skip: 'Skip',
+    disclosure: 'AI-assisted · answers are grounded in real NISAR data · always verify the cited sources.',
   },
   atlas: {
     title: 'Global atlas',
@@ -796,6 +799,8 @@ const ar = {
     toLight: 'التبديل إلى الوضع النهاري',
     night: 'ليل',
     day: 'نهار',
+    cvd: 'ألوان متاحة',
+    cvdOn: 'مفعّلة',
   },
   hero: {
     title: 'الرادار يرى ما لا تراه الكاميرا.',
@@ -1350,6 +1355,7 @@ radarCaptionSentinel:
     responding: 'المساعد يرد',
     complete: 'اكتمل الرد',
     skip: 'تخطّي',
+    disclosure: 'بمساعدة الذكاء الاصطناعي · الإجابات مؤرضة في بيانات نيسار الحقيقية · تحقق دائمًا من المصادر المذكورة.',
   },
   atlas: {
     title: 'الأطلس العالمي',
