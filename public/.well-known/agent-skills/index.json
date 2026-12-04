@@ -1,4 +1,12 @@
 {
   "$schema": "https://agentskills.io/schema/index.json",
-  "skills": []
+  "skills": [
+    {
+      "name": "sothis-echo-nisar-atlas",
+      "type": "data-access",
+      "description": "Access the Sothis Echo NISAR L-band atlas: real change-timing (Echo Alert) for 9 sites across 7 hazards, with confidence and honest insufficient states.",
+      "url": "https://sothisecho.vercel.app/index.md",
+      "sha256": "811ea0fdea40cf8bb6d4dca53f36f4b8a431295687608212fce3eef39e039aba"
+    }
+  ]
 }

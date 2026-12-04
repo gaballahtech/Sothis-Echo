@@ -3,6 +3,7 @@
   "host": "sothisecho.vercel.app",
   "entries": [
     {
+      "identifier": "urn:air:sothisecho.vercel.app:api:health",
       "urn": "urn:air:sothisecho.vercel.app:api:health",
       "displayName": "Sothis Echo API health",
       "type": "application/json",
