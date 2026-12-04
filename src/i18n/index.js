@@ -329,7 +329,7 @@ subtitle:
   game: {
     title: 'Radar detective',
     subtitle:
-      'Two real post-launch cases plus three reasoning rounds on real change maps. Read the signal, not the caption. Evidence is revealed only after you answer.',
+      'Two real post-launch cases plus 9 reasoning rounds on real change maps. Read the signal, not the caption. Evidence is revealed only after you answer.',
     round: 'ROUND {{current}} / {{total}}',
     score: 'SCORE {{score}}',
     question: 'What changed here?',
@@ -353,7 +353,7 @@ subtitle:
     before: 'THEN',
     after: 'NOW',
     start: 'Start the case',
-    startTitle: 'Two scenes, then three reasoning rounds',
+    startTitle: 'Two scenes, then 9 reasoning rounds',
     startBody:
       'The clock starts when you press start. You get {{seconds}} seconds per round, {{total}} rounds in total. Reading the signal matters more than speed.',
     startHint: 'The timer pauses while the evidence is open.',
@@ -507,7 +507,7 @@ subtitle:
     sameWindow:
       'Every lens here and the study-area cards above are drawn from one calibrated window for this site — the same bounding box, the same before/after granules, and the same 560×370 grid, so they show the identical place.',
     dualPolNote:
-      'NISAR uses only HH and HV channels (dual-pol). This limits separation into scattering classes: surface/dihedral (red), volume/canopy (green), and low return such as water or shadow (blue). The thresholds (low ≤ {{low}} dB; volume when HV−HH > {{ratio}} dB) are applied uniformly, but HH‑HH alone cannot capture all geophysics.',
+      'NISAR uses only HH and HV channels (dual-pol). This limits separation into scattering classes: surface/dihedral (red), volume/canopy (green), and low return such as water or shadow (blue). The thresholds (low ≤ {{low}} dB; volume when HV−HH > {{ratio}} dB) are applied uniformly, but HH/HV alone cannot capture all geophysics.',
     coherenceBaselineNote:
       'InSAR coherence from the GSLC pair (granules {{before}} → {{after}}) with a 16‑day temporal baseline, water‑masked. Low values (<0.3) mark rapid decorrelation such as structural change, while stable surfaces stay high.',
   },
@@ -1160,7 +1160,7 @@ radarCaptionSentinel:
   },
   game: {
     title: 'محقق الرادار',
-    subtitle: 'حالتان حقيقيتان بعد إطلاق نيسار، وثلاث جولات استدلال على خرائط تغيّر حقيقية. اقرأ الإشارة لا العنوان. تُكشف الأدلة بعد إجابتك فقط.',
+    subtitle: 'حالتان حقيقيتان بعد إطلاق نيسار، و9 جولات استدلال على خرائط تغيّر حقيقية. اقرأ الإشارة لا العنوان. تُكشف الأدلة بعد إجابتك فقط.',
     round: 'الجولة {{current}} / {{total}}',
     score: 'النقاط {{score}}',
     question: 'ماذا تغيّر هنا؟',
@@ -1184,7 +1184,7 @@ radarCaptionSentinel:
     before: 'سابقًا',
     after: 'الآن',
     start: 'ابدأ القضية',
-    startTitle: 'مشهدان، ثم ثلاث جولات استدلال',
+    startTitle: 'مشهدان، ثم 9 جولات استدلال',
     startBody:
       'العدّاد يبدأ عند ضغطك على «ابدأ». عندك {{seconds}} ثانية لكل جولة، و{{total}} جولات إجمالًا. قراءة الإشارة أهم من السرعة.',
     startHint: 'المؤقت يتوقف أثناء عرض الأدلة.',
@@ -1205,7 +1205,7 @@ radarCaptionSentinel:
     limits1: 'التشويش والتراكب والظل جزء من هندسة الرادار. صورة واحدة ليست قياسًا للمدى.',
     limits2: 'إشارة الرادار ليست إحصاءً للأنواع. عودة السطوع مؤشر بنيوي بديل، لا تنوع حيوي.',
     limits3:
-      'جودة القيم مرتبطة بالمنتج الذي يقف خلفها: السلسلة معيارية من نيسار نطاق L (غاما-0، gamma0_power_db)، والتصحيح التضاريسي إلزامي قبل مقارنة التواريخ.',
+      'جودة القيم مرتبطة بالمنتج الذي يقف خلفها: السلسلة معيارية من نيسار نطاق L، مقاسة بوحدة غاما-0 (gamma0_power_db)، والتصحيح التضاريسي إلزامي قبل مقارنة التواريخ.',
     refsTitle: 'المصادر وقراءات إضافية',
     downloadJson: 'تنزيل هذه المجموعة (JSON)',
     downloadCsv: 'تنزيل السلسلة الزمنية (CSV)',
@@ -1339,7 +1339,7 @@ radarCaptionSentinel:
     dualPolNote:
       'نيسار يستخدم قنوات HH و HV فقط (الاستقطاب المزدوج). هذا يقيد الفصل إلى فئات التشتت: السطح/الارتداد المزدوج (أحمر)، حجم/مظلة (أخضر)، عائد منخفض مثل الماء أو الظل (أزرق). يتم تطبيق العتبات (العائد المنخفض ≤ {{low}} dB; حجم عند HV−HH > {{ratio}} dB) بالتساوي، لكن HH–HV وحده لا يستطيع التقاط كل الفيزياء.',
     coherenceBaselineNote:
-      'التماسك من زوج GSLC (قبل → بعد) مع baseline زمني 16 يومًا، وماسكة الماء. القيم المنخفضة (<0.3) تشير إلى تغير بنيوي سريع مثل الحريق أو فيضان، بينما تبقى الأسطح المستقرة عالية.',
+      'التماسك من زوج GSLC (قبل → بعد) مع خط أساس زمني 16 يومًا، وماسكة الماء. القيم المنخفضة (<0.3) تشير إلى تغير بنيوي سريع مثل الحريق أو فيضان، بينما تبقى الأسطح المستقرة عالية.',
   },
   explain: {
     title: 'اشرح الصدى',

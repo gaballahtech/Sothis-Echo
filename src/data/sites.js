@@ -233,7 +233,7 @@ export const studyAreas = [
     story: [
       {
         en: 'In late August 2026 the Timber and Plaskett fires merged into a single megafire on the Santa Lucia Range above Big Sur. Driven by offshore winds and critically dry chaparral, it ran through steep canyons of coast live oak, montane chaparral and scattered conifer, forcing evacuations along Highway 1. The two NISAR passes below bracket the run: 16 August before ignition and 9 September after the merge.',
-        ar: 'في أواخر أغسطس 2026 اندمج حريقا تيمبر وبلاكيت في حريق هائل واحد على سلسلة سانتا لوسيا فوق بيغ سور. وبدفعة رياح برية وشابارال جاف للغاية، امتد عبر أودية شديدة الانحدار من بلوط الساحل والشابارال الجبلي والصنوبريات المتناثرة، وأجبر على إخلاءات بطول الطريق السريع 1. ومرورا نيسار أدناه يحيطان بالحدث: 16 أغسطس قبل الاشتعال و28 أغسطس بعد الاندماج.',
+        ar: 'في أواخر أغسطس 2026 اندمج حريقا تيمبر وبلاكيت في حريق هائل واحد على سلسلة سانتا لوسيا فوق بيغ سور. وبدفعة رياح برية وشابارال جاف للغاية، امتد عبر أودية شديدة الانحدار من بلوط الساحل والشابارال الجبلي والصنوبريات المتناثرة، وأجبر على إخلاءات بطول الطريق السريع 1. ومرورا نيسار أدناه يحيطان بالحدث: 16 أغسطس قبل الاشتعال و9 سبتمبر بعد الاندماج.',
       },
       {
         en: 'Radar does not see flame. It sees structure. Between 16 August and 9 September 2026, about 20% of the land-masked pixels (≈10.7 km²) moved by at least 2 dB. The measurement window is centred on the densest cluster of that change — the burn-scar core — so the before/after pair reads the strongest signal instead of diluting it across unburned canyon. The scar is still patchy, so this pair is a candidate perimeter that needs field or optical validation.',

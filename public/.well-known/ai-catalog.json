@@ -1,0 +1,13 @@
+{
+  "specVersion": "0.1",
+  "host": "sothisecho.vercel.app",
+  "entries": [
+    {
+      "urn": "urn:air:sothisecho.vercel.app:api:health",
+      "displayName": "Sothis Echo API health",
+      "type": "application/json",
+      "url": "https://sothisecho.vercel.app/api/health",
+      "representativeQueries": ["NISAR surface change", "flood radar", "landslide deformation"]
+    }
+  ]
+}

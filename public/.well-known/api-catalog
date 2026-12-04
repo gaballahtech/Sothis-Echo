@@ -1,0 +1,10 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://sothisecho.vercel.app/api",
+      "service-desc": "https://sothisecho.vercel.app/api/health",
+      "service-doc": "https://sothisecho.vercel.app/",
+      "status": "https://sothisecho.vercel.app/api/health"
+    }
+  ]
+}
