@@ -204,10 +204,13 @@ export default function StudyAreas({ embedded = false, siteId }) {
               return (
                 <Button
                   key={item.id}
+                  large
+                  fill
                   role="tab"
                   aria-selected={selected}
                   active={selected}
                   variant={selected ? 'solid' : 'outlined'}
+                  intent={selected ? 'primary' : 'none'}
                   alignText="start"
                   onClick={() => setActiveId(item.id)}
                   data-testid={`site-tab-${item.id}`}
@@ -259,25 +262,31 @@ export default function StudyAreas({ embedded = false, siteId }) {
               </dl>
             ) : null}
             <div>
-              <Button variant="outlined" small icon="download" text={t('sites.downloadCsv')} onClick={downloadCsv} />
+              <Button large outlined icon="download" text={t('sites.downloadCsv')} onClick={downloadCsv} />
             </div>
           </div>
 
           {showCardToggle ? (
             <div className="row-between card-view-toggle" data-testid="card-view-toggle">
               <span className="micro">{t('sites.cardViewAria')}</span>
-              <ButtonGroup minimal>
+              <ButtonGroup fill className="card-view-group">
                 <Button
-                  small
+                  large
+                  fill
                   active={cardView === 'hh' || (cardView === 'swipe' && swipeMode === 'hh')}
+                  variant={cardView === 'hh' || (cardView === 'swipe' && swipeMode === 'hh') ? 'solid' : 'outlined'}
+                  intent={cardView === 'hh' || (cardView === 'swipe' && swipeMode === 'hh') ? 'primary' : 'none'}
                   text={t('sites.cardViewHh')}
                   onClick={() => (cardView === 'swipe' ? setSwipeMode('hh') : setCardView('hh'))}
                   data-testid="card-view-hh"
                 />
                 {rgbAvailable ? (
                   <Button
-                    small
+                    large
+                    fill
                     active={cardView === 'rgb' || (cardView === 'swipe' && swipeMode === 'rgb')}
+                    variant={cardView === 'rgb' || (cardView === 'swipe' && swipeMode === 'rgb') ? 'solid' : 'outlined'}
+                    intent={cardView === 'rgb' || (cardView === 'swipe' && swipeMode === 'rgb') ? 'primary' : 'none'}
                     text={t('sites.cardViewRgb')}
                     onClick={() => (cardView === 'swipe' ? setSwipeMode('rgb') : setCardView('rgb'))}
                     data-testid="card-view-rgb"
@@ -285,8 +294,11 @@ export default function StudyAreas({ embedded = false, siteId }) {
                 ) : null}
                 {swipeAvailable ? (
                   <Button
-                    small
+                    large
+                    fill
                     active={cardView === 'swipe'}
+                    variant={cardView === 'swipe' ? 'solid' : 'outlined'}
+                    intent={cardView === 'swipe' ? 'primary' : 'none'}
                     text={t('sites.cardViewSwipe')}
                     onClick={() => {
                       if (cardView !== 'swipe') setSwipeMode(cardView === 'rgb' ? 'rgb' : 'hh');

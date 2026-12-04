@@ -1267,6 +1267,28 @@ li,
   vertical-align: -1px;
 }
 
+/* Big, obvious choice/toggle buttons (judges must notice them) */
+.lens-tabs-group .bp6-button,
+.card-view-group .bp6-button,
+.site-tabs .bp6-button {
+  min-height: 44px;
+  font-size: 14px;
+  padding-inline: 16px;
+}
+
+.card-view-toggle {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-view-group {
+  flex-wrap: wrap;
+}
+
+.lens-legend {
+  font-size: 13px;
+}
+
 .lens-loading {
   display: grid;
   place-items: center;

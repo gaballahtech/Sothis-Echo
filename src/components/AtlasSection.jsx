@@ -154,6 +154,7 @@ export default function AtlasSection() {
             <span className="micro">{t('atlas.mapLabel')}</span>
             {selectedMeasured ? (
               <Button
+                large
                 intent={timeMode ? 'none' : 'primary'}
                 variant={timeMode ? 'outlined' : 'solid'}
                 active={timeMode}

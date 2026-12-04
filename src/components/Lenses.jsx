@@ -22,10 +22,10 @@ import GlossaryText from './GlossaryText';
  */
 
 const TABS = [
-  { id: 'amplitude', key: 'lenses.tabAmplitude' },
-  { id: 'coherence', key: 'lenses.tabCoherence' },
-  { id: 'mechanism', key: 'lenses.tabMechanism' },
-  { id: 'change', key: 'lenses.tabChange' },
+  { id: 'amplitude', key: 'lenses.tabAmplitude', icon: 'pulse' },
+  { id: 'coherence', key: 'lenses.tabCoherence', icon: 'link' },
+  { id: 'mechanism', key: 'lenses.tabMechanism', icon: 'layers' },
+  { id: 'change', key: 'lenses.tabChange', icon: 'change' },
 ];
 
 function dataUrl(base64) {
@@ -158,10 +158,13 @@ export default function Lenses({ embedded = false, siteId }) {
               return (
                 <Button
                   key={item.id}
+                  large
+                  fill
                   role="tab"
                   aria-selected={selected}
                   active={selected}
                   variant={selected ? 'solid' : 'outlined'}
+                  intent={selected ? 'primary' : 'none'}
                   onClick={() => setActiveId(item.id)}
                   data-testid={`lens-site-tab-${item.id}`}
                 >
@@ -174,12 +177,16 @@ export default function Lenses({ embedded = false, siteId }) {
       </div>
 
         <div className="lens-tabs" style={{ marginTop: 14 }}>
-          <ButtonGroup minimal>
+          <ButtonGroup fill className="lens-tabs-group">
             {TABS.filter((item) => availableTabs.includes(item.id)).map((item) => (
               <Button
                 key={item.id}
-                small
+                large
+                fill
                 active={tab === item.id}
+                variant={tab === item.id ? 'solid' : 'outlined'}
+                intent={tab === item.id ? 'primary' : 'none'}
+                icon={item.icon}
                 text={t(item.key)}
                 onClick={() => setTab(item.id)}
                 data-testid={`lens-tab-${item.id}`}
