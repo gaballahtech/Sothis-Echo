@@ -3,6 +3,7 @@ import { Button, Card } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
 import SariAvatar from './SariAvatar';
 import { useTypewriter } from '../utils/useTypewriter';
+import { useCaseFile } from '../context/CaseFileContext';
 
 const STORAGE_KEY = 'sothis-guide:v1';
 
@@ -85,6 +86,7 @@ export function CoachmarkTriggers() {
 export function Coachmark() {
   const { t } = useTranslation();
   const { active, dismiss } = useGuide();
+  const { isOpen } = useCaseFile();
   const [rect, setRect] = useState(null);
   const tip = TIPS.find((x) => x.id === active);
   const bodyText = tip ? t(tip.body) : '';
@@ -109,6 +111,8 @@ export function Coachmark() {
   }, [tip]);
 
   if (!tip || !rect) return null;
+  // Never overlay an open case file (the dossier is z900; the coachmark is z2000).
+  if (isOpen) return null;
   // Keep the whole card on-screen: clamp the top so the actions row (Got it)
   // never falls below the viewport on short/phone screens.
   const cardTop = Math.max(12, Math.min(rect.bottom + 12, window.innerHeight - 240 - 12));
@@ -138,6 +142,8 @@ export function Coachmark() {
 export function TourBeacon() {
   const { t } = useTranslation();
   const { replay } = useGuide();
+  const { isOpen } = useCaseFile();
+  if (isOpen) return null;
   return (
     <button type="button" className="tour-beacon" onClick={replay} aria-label={t('guide.tour')} title={t('guide.tour')} data-testid="tour-beacon">
       ?

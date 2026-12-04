@@ -3384,6 +3384,28 @@ button,
   border: 1px solid var(--te-border);
 }
 
+/* Image loading skeleton (replaces the "backend unavailable" flash) */
+.scene-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--te-wash, rgba(0, 0, 0, 0.12));
+}
+
+.scene-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid color-mix(in srgb, var(--bp-intent-primary-color, #2d72d2) 30%, transparent);
+  border-top-color: var(--bp-intent-primary-color, #2d72d2);
+  border-radius: 50%;
+  animation: scene-spin 0.8s linear infinite;
+}
+
+@keyframes scene-spin {
+  to { transform: rotate(360deg); }
+}
+
 .demo-banner {
   padding: 7px 16px;
   background: color-mix(in srgb, #b8860b 14%, var(--te-surface));

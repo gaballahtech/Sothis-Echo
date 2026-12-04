@@ -6,9 +6,14 @@ import { useCompareDivider } from './useCompareDivider';
 export function SceneCanvas({ alt, className = '', imageUrl, fit = 'cover', crop = null, eager = false }) {
   const { t } = useTranslation();
   // A 409/503 composite (or any dead image URL) should read as unavailable
-  // rather than a broken-image icon.
+  // rather than a broken-image icon. While a (large) PNG is loading we show a
+  // skeleton instead of the "backend unavailable" message.
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [imageUrl]);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    setFailed(false);
+    setLoading(true);
+  }, [imageUrl]);
 
   if (!imageUrl || failed) {
     return (
@@ -43,8 +48,17 @@ export function SceneCanvas({ alt, className = '', imageUrl, fit = 'cover', crop
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         style={cropStyle}
-        onError={() => setFailed(true)}
+        onLoad={() => setLoading(false)}
+        onError={() => {
+          setFailed(true);
+          setLoading(false);
+        }}
       />
+      {loading ? (
+        <div className="scene-loading" role="status" aria-label={t('common.loading')}>
+          <span className="scene-spinner" aria-hidden="true" />
+        </div>
+      ) : null}
     </div>
   );
 }
