@@ -200,7 +200,70 @@ const DAY = 86_400_000;
  */
 let lastBuild = null;
 
+/**
+ * Cheap enrichment: bolt the precomputed NISAR L-band recovery (bundled
+ * snapshots) onto a fixture so a cold serverless invocation never has to run
+ * the heavy STAC/COG build. Numbers, series, recovery and lenses all come
+ * from committed cache/nisar/* snapshots — no network, no CPU spike.
+ */
+function enrichWithNisar(merged) {
+  const nisarRecovery = nisarRecoverySnapshot(merged.id);
+  if (nisarRecovery?.points?.length >= 2) {
+    merged.recovery = {
+      thresholdDefault: nisarRecovery.thresholdDefault ?? 80,
+      points: nisarRecovery.points,
+      fromApi: true,
+      source: nisarRecovery.source,
+      calibrated: nisarRecovery.calibrated,
+      note: nisarRecovery.note,
+    };
+    if (nisarRecovery.measurements) merged.measurements = nisarRecovery.measurements;
+    if (Array.isArray(nisarRecovery.series)) merged.series = nisarRecovery.series;
+    if (Array.isArray(nisarRecovery.pulse)) merged.pulse = nisarRecovery.pulse;
+    if (Array.isArray(nisarRecovery.stablePulse)) merged.stablePulse = nisarRecovery.stablePulse;
+    merged._meta = {
+      scenes: nisarRecovery.series?.length ?? nisarRecovery.passes?.length ?? merged._meta?.scenes,
+      window: '2.5 km',
+      note: 'Calibrated gamma-0 power from NISAR GCOV HHHH/HVHV (gamma0_power_db).',
+    };
+    const caps = nisarSnapshotCapabilities(merged.id);
+    merged.provenance = {
+      cards: {
+        sensor: 'NISAR', mission: 'NASA / ISRO', band: 'L', polarizations: ['HH'],
+        product: 'GCOV HH browse (PNG)', calibrated: false,
+        rgbComposite: Boolean(caps.rgb?.after || caps.rgb?.before),
+        rgbSides: caps.rgb, changeStats: Boolean(caps.changeStats),
+        calibrationSnapshot: caps.computedAt,
+        granules: { before: null, after: null },
+      },
+      numbers: {
+        sensor: 'NISAR', mission: 'NASA / ISRO', band: 'L', polarizations: ['HH', 'HV'],
+        product: 'GCOV HHHH/HVHV subset (gamma-0)', unit: 'gamma0_power_db',
+        calibration: '10·log10(gamma-0 power) — calibrated gamma-0',
+        calibrated: true, source: 'nisar-gcov-asf-h5',
+      },
+    };
+    delete merged.degraded;
+    delete merged.degradedReason;
+  }
+  merged.hasLenses = Boolean(nisarLenses(merged.id));
+  const nisarEcho = nisarEchoSnapshot(merged.id);
+  if (nisarEcho) merged.echo = nisarEcho;
+  merged.source = 'nisar-l-band-browse';
+  return merged;
+}
+
 async function getSites() {
+  // On Vercel (serverless) or when REAL_DATA is off, never run the heavy
+  // STAC/COG build on the request path — it spikes Fluid Active CPU and takes
+  // ~40s per cold start. Serve bundled fixtures enriched with the precomputed
+  // NISAR L-band recovery instead (cheap, no network).
+  const lightweight = Boolean(process.env.VERCEL || process.env.VERCEL_ENV || process.env.VERCEL_URL) || process.env.REAL_DATA === '0';
+  if (lightweight) {
+    const sites = fixtures.map((fixture) => enrichWithNisar({ ...fixture }));
+    lastBuild = { at: Date.now(), sites, degraded: false };
+    return sites;
+  }
   if (!REAL_DATA) {
     lastBuild = { at: Date.now(), sites: fixtures, degraded: true };
     return fixtures;
