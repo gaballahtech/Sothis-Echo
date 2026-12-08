@@ -180,7 +180,7 @@ ASF DAAC (NISAR GCOV + GSLC)
    → scripts/build-lenses.py            → <site>-lenses.mjs  (amplitude · coherence · mechanism)
    → scripts/build-nisar-recovery.py    → <site>-recovery.mjs (parametric fit + CI + validation)
    → scripts/build-echo-alert.py        → <site>-echo.mjs (training-free change-point + consensus)
-   → scripts/build-static-images.py     → public/nisar/<site>-*.png (offline image fallback)
+   → scripts/build-static-images.py     → public/nisar/<site>-rgb.webp (offline image fallback)
    → scripts/build-nisar-manifest.py    → server/cache/nisar/manifest.mjs (auto site registry)
 ```
 

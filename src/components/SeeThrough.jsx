@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { localized } from '../data/localized';
 import { CompareSlider } from './SceneCanvas';
+import { fallbackImageUrl } from '../services/sarApi';
 import { Panel, FacetShell, SectionHead } from './ui';
 
 const LEGEND = [
@@ -93,7 +94,10 @@ export default function SeeThrough({ embedded = false, siteId }) {
   // Toggle between the full NISAR browse (purple) and the calibrated site window
   // (gray). When no browse exists, both fall back to the calibrated crop.
   const hasBrowse = Boolean(state.nisarImageUrl);
-  const radarUrl = radarView === 'window' || !hasBrowse ? state.imageUrl : state.nisarImageUrl;
+  // Offline (or a cold/dead API) still has to show radar, so fall back to the
+  // committed RGB composite the Study Areas cards already use.
+  const sceneUrl = state.imageUrl || fallbackImageUrl(site.id);
+  const radarUrl = radarView === 'window' || !hasBrowse ? sceneUrl : state.nisarImageUrl;
   const radarIsScene = radarView === 'window' || !hasBrowse;
   const radarDate = state.nisarDate || state.date;
   // Every scene in this app is a NISAR L-band HH browse image, so the radar
