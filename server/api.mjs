@@ -547,7 +547,9 @@ function buildGrounding(siteId, lang) {
   }
   const lenses = nisarLenses(siteId);
   const snapshot = nisarSnapshot(siteId);
-  if (!lenses && !snapshot) {
+  const recovery = nisarRecoverySnapshot(siteId);
+  const echo = nisarEchoSnapshot(siteId);
+  if (!lenses && !snapshot && !recovery) {
     return ar
       ? 'لا توجد قياسات عدسات محسوبة لهذا الموقع بعد. أجب عن المفاهيم العامة فقط.'
       : 'No computed lens measurements for this site yet. Answer general concepts only.';
@@ -588,6 +590,48 @@ function buildGrounding(siteId, lang) {
   }
   if (pair?.before && pair?.after) {
     lines.push(`- ${ar ? 'الجرين' : 'Granules'}: ${pair.before} (before), ${pair.after} (after)`);
+  }
+  // Recovery curve (fitted to NISAR passes when available).
+  if (recovery) {
+    const pts = Array.isArray(recovery.points) ? recovery.points : [];
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    const series = Array.isArray(recovery.series) ? recovery.series : [];
+    const v0 = series[0];
+    const v1 = series[series.length - 1];
+    if (recovery.insufficient) {
+      lines.push(
+        `- ${ar ? 'التعافي' : 'Recovery'}: ${ar ? 'غير كافٍ' : 'insufficient'} (eventStep ${recovery.eventStep ?? '—'}, scatter ${recovery.scatter ?? '—'}, gapDays ${recovery.gapDays ?? '—'})`,
+      );
+    } else if (pts.length >= 2) {
+      lines.push(
+        `- ${ar ? 'منحنى التعافي' : 'Recovery curve'}: ${pts.length} ${ar ? 'نقاط' : 'points'}, ${ar ? 'عتبة' : 'threshold'} ${recovery.thresholdDefault ?? 80}%, ${ar ? 'من' : 'from'} ${first?.pct ?? '—'}% ${ar ? 'إلى' : 'to'} ${last?.pct ?? '—'}% (${first?.month ?? '—'} → ${last?.month ?? '—'} ${ar ? 'أشهر' : 'months'})`,
+      );
+      if (Number.isFinite(recovery.eventChange)) {
+        lines.push(`- ${ar ? 'تغيير الحدث' : 'Event change'}: ${recovery.eventChange} dB, ${ar ? 'تشتت' : 'scatter'} ${recovery.noise ?? '—'}, gapDays ${recovery.gapDays ?? '—'}`);
+      }
+    }
+    if (series.length >= 2) {
+      lines.push(
+        `- ${ar ? 'السلسلة الزمنية' : 'Time series'}: ${series.length} ${ar ? 'مرور' : 'passes'}, ${v0?.date ?? '—'} → ${v1?.date ?? '—'}, HH ${v0?.vv ?? '—'} → ${v1?.vv ?? '—'} dB, HV ${v0?.vh ?? '—'} → ${v1?.vh ?? '—'} dB, ${ar ? 'أقصى تغيير' : 'max change'} ${Math.max(...series.map((p) => Number(p.change) || 0)).toFixed(2)}`,
+      );
+    }
+    if (recovery.measurements) {
+      const m = recovery.measurements;
+      if (m.vv?.before != null && m.vv?.after != null) {
+        lines.push(`- ${ar ? 'قياسات' : 'Measurements'}: HH ${m.vv.before} → ${m.vv.after} dB, HV ${m.vh?.before ?? '—'} → ${m.vh?.after ?? '—'} dB`);
+      }
+    }
+  }
+  // Echo Alert (change-point).
+  if (echo) {
+    if (echo.insufficient) {
+      lines.push(`- ${ar ? 'تنبيه الصدى' : 'Echo Alert'}: ${ar ? 'غير كافٍ' : 'insufficient'} (confidence ${echo.confidence ?? '—'})`);
+    } else if (echo.echoIndex != null) {
+      lines.push(
+        `- ${ar ? 'تنبيه الصدى' : 'Echo Alert'}: index ${echo.echoIndex}, ${ar ? 'بداية' : 'onset'} ${echo.onsetDate ?? '—'}, ${ar ? 'ثقة' : 'confidence'} ${echo.confidence ?? '—'}`,
+      );
+    }
   }
   if (lines.length === 0) {
     return ar ? 'لا توجد قياسات كافية لهذا الموقع.' : 'Not enough measurements for this site.';
