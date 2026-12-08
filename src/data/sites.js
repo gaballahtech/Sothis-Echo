@@ -208,6 +208,7 @@ export const studyAreas = [
     // sat on unburned canyon and diluted the signal to ~0.3 dB; the scar core
     // gives a ~1.6 dB HH drop over the 5.5 km measurement window.
     coords: { lat: 35.9774, lng: -121.4994 },
+    window: 'bbox',
     wkt: 'POLYGON ((-121.58 35.97, -121.46 35.97, -121.46 36.07, -121.58 36.07, -121.58 35.97))',
     eventDate: '2026-08-25',
     headline: {

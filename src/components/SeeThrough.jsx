@@ -6,6 +6,7 @@ import { useSiteData } from '../context/SiteDataContext';
 import { localized } from '../data/localized';
 import { CompareSlider } from './SceneCanvas';
 import { fallbackImageUrl } from '../services/sarApi';
+import { studyAreas } from '../data/sites.js';
 import { Panel, FacetShell, SectionHead } from './ui';
 
 const LEGEND = [
@@ -83,6 +84,11 @@ export default function SeeThrough({ embedded = false, siteId }) {
     sites.find((item) => item.hasLenses === true) ??
     sites[0];
   const state = site?.states?.after;
+  // The radar image covers the site's measurement window (bbox for Big Sur,
+  // a ~5.5 km calibration window otherwise). Match the optical basemap to that
+  // same window so the two sides show the exact same ground.
+  const localSite = studyAreas.find((item) => item.id === site?.id);
+  const useCalibrationWindow = localSite?.window !== 'bbox';
 
   if (!site || !state) return null;
 
@@ -115,7 +121,7 @@ export default function SeeThrough({ embedded = false, siteId }) {
   // the aspect-adjusted comparisonWindow, while the gray HH uses the ~5.5 km
   // calibrationWindow — so both sides always show the exact same area.
   const opticalBbox = esriOptical
-    ? (radarView === 'window' && site.coords ? calibrationWindow(site.coords) : comparisonWindow(wktBbox))
+    ? (useCalibrationWindow && site.coords ? calibrationWindow(site.coords) : (wktBbox ? comparisonWindow(wktBbox) : null))
     : null;
   const opticalUrl = opticalBbox ? esriOpticalURL(opticalBbox) : null;
   const opticalPlatform = t('seeThrough.opticalPlatform');
