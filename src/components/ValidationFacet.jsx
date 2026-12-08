@@ -34,7 +34,13 @@ export default function ValidationFacet({ site, embedded = true }) {
           <Panel title={t('validation.sources')} bodyClassName="card-pad">
             <ul className="body-copy-muted" style={{ margin: 0, paddingInlineStart: 18 }}>
               {sources.map((s, i) => (
-                <li key={i}>{L(s)}</li>
+                <li key={i}>
+                  {s.href ? (
+                    <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label ?? L(s)}</a>
+                  ) : (
+                    s.label ?? L(s)
+                  )}
+                </li>
               ))}
             </ul>
           </Panel>
