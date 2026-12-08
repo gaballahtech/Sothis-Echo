@@ -23,7 +23,7 @@ export default function SariAvatar({ talking = false, size = 48, className = '' 
     <img
       src={source}
       className={`sari-avatar ${className}`.trim()}
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, objectFit: 'contain' }}
       alt=""
       aria-hidden="true"
       draggable="false"
