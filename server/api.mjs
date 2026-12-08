@@ -249,6 +249,31 @@ function enrichWithNisar(merged) {
   merged.hasLenses = Boolean(nisarLenses(merged.id));
   const nisarEcho = nisarEchoSnapshot(merged.id);
   if (nisarEcho) merged.echo = nisarEcho;
+  // Restore the image fields that the full STAC/COG build would have attached
+  // to states.before/after, so SeeThrough, StudyAreas swipe and Detective keep
+  // working on the lightweight (serverless) path. The bundled NISAR snapshots
+  // answer these from committed data — no network, no CPU spike.
+  const snap = nisarSnapshot(merged.id);
+  for (const side of ['before', 'after']) {
+    const state = merged.states?.[side];
+    if (!state) continue;
+    const rgb = snap?.rgb?.[side];
+    const hhUrl = `/api/scene-image?site=${merged.id}&side=${side}&source=nisar&v=20261122a`;
+    const rgbUrl = `/api/scene-image?site=${merged.id}&side=${side}&source=nisar&view=rgb&v=20261122a`;
+    Object.assign(state, {
+      imageUrl: hhUrl,
+      attribution: 'NASA NISAR L-band GCOV (HH) browse image — ASF DAAC.',
+      product: 'NISAR L-band GCOV HH',
+      notSimulated: true,
+      nisarImageUrl: rgbUrl,
+      nisarCrop: null,
+      nisarDate: rgb?.date || state.date,
+      nisarAttribution: 'NASA NISAR L-band GCOV (HH) browse image — ASF DAAC.',
+      nisarAcquiredAt: rgb?.date || null,
+      nisarProduct: 'NISAR L-band GCOV HH',
+      nisarGranule: rgb?.granule || null,
+    });
+  }
   merged.source = 'nisar-l-band-browse';
   return merged;
 }
