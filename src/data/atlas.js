@@ -19,7 +19,7 @@ export const atlasSites = [
     changeType: 'wildfire',
     coords: { lat: 36.02, lng: -121.52 },
     bbox: [-121.58, 35.97, -121.46, 36.07],
-    eventDate: '2026-08-16',
+    eventDate: '2026-08-25',
     continent: 'north-america',
     maturity: 'lens',
     summary: {

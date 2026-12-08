@@ -22,13 +22,13 @@
 
 ---
 
-**Sothis Echo** turns raw **NISAR L-band** data into a story you can see, hear and question. It follows nine measured 2026 events on six continents — the **Big Sur megafire** (California), the **Attica megafire** (Greece), the **Central Vietnam flood**, the **Limpopo floods** (Southern Africa), the **Kilauea volcano** (Hawaii), the **Cantzama landslide** (Ecuador), **Mexico City subsidence**, **Amazon deforestation** (Brazil) and the **Alpine glacier** (Switzerland) — across seven hazard types (fire, flood, volcano, landslide, subsidence, deforestation, glacier), and lets you open any of them as a full-screen **case file**, then **compare two places side by side** with a single click.
+**Sothis Echo** turns raw **NISAR L-band** data into a story you can see, hear and question. It follows nine measured 2026 events on five continents — the **Big Sur megafire** (California), the **Attica megafire** (Greece), the **Central Vietnam flood**, the **Limpopo floods** (Southern Africa), the **Kilauea volcano** (Hawaii), the **Cantzama landslide** (Ecuador), **Mexico City subsidence**, **Amazon deforestation** (Brazil) and the **Alpine glacier** (Switzerland) — across seven hazard types (fire, flood, volcano, landslide, subsidence, deforestation, glacier), and lets you open any of them as a full-screen **case file**, then **compare two places side by side** with a single click.
 
 > **Live:** <https://sothisecho.vercel.app> · Built for the **NASA Space Apps Challenge**.
 
 > **Reproducible & honest:** every number is computed from public NISAR granules (committed scripts + `manifest.mjs`); where data is missing the site says *unavailable* — never a fabricated value.
 
-> **Uncertainty-aware, data-first:** Sothis Echo is the only site that says *insufficient* when the data doesn't support a number — and adding a new place is **data-only** (no code), so the platform scales with the data, not with developers.
+> **Uncertainty-aware, data-first:** a change date is published only when the step clears the pass-to-pass noise floor and four independent methods agree; otherwise the row says *insufficient*. Adding a new place is **data-only** (no code), so the platform scales with the data, not with developers.
 
 <details open>
 <summary><strong>Table of contents</strong></summary>

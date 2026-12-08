@@ -109,11 +109,11 @@ export function getApiConfig() {
 
 /**
  * Static, always-on image fallback (offline + online): the committed NISAR
- * RGB composite served from /public/nisar/<site>-rgb.png. Used when the API
- * hasn't provided a state imageUrl yet.
+ * RGB composite served from /public/nisar/<site>-rgb.webp (WebP, ~74% smaller
+ * than the source PNG). Used when the API has not provided a state imageUrl yet.
  */
 export function fallbackImageUrl(siteId, side = 'after') {
-  return `/nisar/${siteId}-rgb.png`;
+  return `/nisar/${siteId}-rgb.webp`;
 }
 
 async function request(path) {

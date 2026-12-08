@@ -182,7 +182,7 @@ function Workspace() {
         </div>
 
         <nav className="casefile-nav" aria-label={t('casefile.selectSite')}>
-          {CASE_SECTIONS.map((section) => {
+          {CASE_SECTIONS.filter((section) => !section.secondary).map((section) => {
             const active = section.id === activeSection;
             return (
               <Button
@@ -194,6 +194,22 @@ function Workspace() {
                 text={t(section.key)}
                 onClick={() => setActiveSection(section.id)}
                 className="casefile-nav-item"
+              />
+            );
+          })}
+          <span className="casefile-nav-more micro" style={{ margin: '14px 8px 4px', opacity: 0.65 }}>{t('casefile.moreTools')}</span>
+          {CASE_SECTIONS.filter((section) => section.secondary).map((section) => {
+            const active = section.id === activeSection;
+            return (
+              <Button
+                key={section.id}
+                minimal
+                alignText="start"
+                active={active}
+                aria-current={active ? 'page' : undefined}
+                text={t(section.key)}
+                onClick={() => setActiveSection(section.id)}
+                className="casefile-nav-item casefile-nav-item--secondary"
               />
             );
           })}

@@ -15,18 +15,17 @@ const CaseFileContext = createContext(null);
 
 export const CASE_SECTIONS = [
   { id: 'overview', key: 'casefile.section.overview' },
+  { id: 'alert', key: 'casefile.section.alert' },
   { id: 'lenses', key: 'casefile.section.lenses' },
   { id: 'recovery', key: 'casefile.section.recovery' },
-  { id: 'alert', key: 'casefile.section.alert' },
-  { id: 'impact', key: 'casefile.section.impact' },
-  { id: 'sources', key: 'casefile.section.sources' },
-  { id: 'submission', key: 'casefile.section.submission' },
-  { id: 'timeseries', key: 'casefile.section.timeseries' },
-  { id: 'respond', key: 'casefile.section.respond' },
-  { id: 'sound', key: 'casefile.section.sound' },
-  { id: 'see', key: 'casefile.section.see' },
-  { id: 'explain', key: 'casefile.section.explain' },
   { id: 'validation', key: 'casefile.section.validation' },
+  { id: 'impact', key: 'casefile.section.impact', secondary: true },
+  { id: 'sources', key: 'casefile.section.sources' },
+  { id: 'timeseries', key: 'casefile.section.timeseries', secondary: true },
+  { id: 'respond', key: 'casefile.section.respond', secondary: true },
+  { id: 'sound', key: 'casefile.section.sound', secondary: true },
+  { id: 'see', key: 'casefile.section.see', secondary: true },
+  { id: 'explain', key: 'casefile.section.explain', secondary: true },
 ];
 
 const SECTION_IDS = new Set(CASE_SECTIONS.map((section) => section.id));

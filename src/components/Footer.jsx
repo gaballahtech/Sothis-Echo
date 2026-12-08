@@ -22,6 +22,7 @@ export default function Footer() {
     {
       title: t('footer.columns.community'),
       links: [
+        { label: t('navbar.judges'), href: '#submission' },
         { label: t('footer.communityLinks.github'), href: GITHUB, external: true },
         { label: t('footer.communityLinks.issues'), href: `${GITHUB}/issues`, external: true },
         { label: t('footer.communityLinks.contribute'), href: `${GITHUB}/pulls`, external: true },

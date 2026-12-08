@@ -25,7 +25,7 @@ const TABS = [
   { id: 'amplitude', key: 'lenses.tabAmplitude', icon: 'pulse' },
   { id: 'coherence', key: 'lenses.tabCoherence', icon: 'link' },
   { id: 'mechanism', key: 'lenses.tabMechanism', icon: 'layers' },
-  { id: 'change', key: 'lenses.tabChange', icon: 'change' },
+  { id: 'change', key: 'lenses.tabChange', icon: 'comparison' },
 ];
 
 function dataUrl(base64) {

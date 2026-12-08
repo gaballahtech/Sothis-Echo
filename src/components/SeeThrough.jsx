@@ -160,7 +160,6 @@ export default function SeeThrough({ embedded = false, siteId }) {
               radarCrop={radarIsScene ? null : (state.nisarCrop ?? null)}
               radarFit={radarIsScene ? 'cover' : (state.nisarImageUrl ? 'contain' : 'cover')}
               radarClassName={radarIsScene ? '' : (state.nisarImageUrl ? 'compare-layer--nisar' : '')}
-              radarEager
             />
             {state.nisarImageUrl && !radarIsScene ? (
               <p className="micro" style={{ margin: '6px 0 0' }}>

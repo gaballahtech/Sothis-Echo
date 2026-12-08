@@ -49,6 +49,11 @@ export default function EchoMatrix() {
               {rows.map(({ site, echo }) => {
                 const insufficient = echo.insufficient === true;
                 const lead = Number(echo.leadDays);
+                const error = Number.isFinite(lead) ? Math.abs(lead) : null;
+                const conf = Number(echo.confidence);
+                const agree = Number(echo.methodsAgreeCount);
+                const totalMethods = Number(echo.methodsTotal);
+                const passes = Number(echo.nPasses) || (echo.series || []).length;
                 return (
                   <tr key={site.id} data-testid={`echo-row-${site.id}`}>
                     <td>{L(site.name)}</td>
@@ -59,8 +64,20 @@ export default function EchoMatrix() {
                       </span>
                     </td>
                     <td dir="ltr">{insufficient ? '—' : String(echo.onsetDate ?? '—').slice(0, 10)}</td>
-                    <td dir="ltr">{insufficient || !Number.isFinite(lead) ? '—' : `${lead > 0 ? '+' : ''}${lead} d`}</td>
-                    <td dir="ltr">{insufficient || echo.confidence == null ? '—' : `${Math.round(Number(echo.confidence) * 100)}%`}</td>
+                    <td dir="ltr">{insufficient || error == null ? '—' : `${error} d`}</td>
+                    <td dir="ltr">
+                      {insufficient || !Number.isFinite(conf) ? '—' : `${Math.round(conf * 100)}%`}
+                      {!insufficient && Number.isFinite(conf) ? (
+                        <span className="micro" style={{ display: 'block', opacity: 0.75 }}>
+                          {t('echo.rowEvidence', {
+                            c: Math.round(conf * 100),
+                            n: Number.isFinite(agree) ? agree : 0,
+                            m: Number.isFinite(totalMethods) ? totalMethods : 0,
+                            p: passes,
+                          })}
+                        </span>
+                      ) : null}
+                    </td>
                   </tr>
                 );
               })}

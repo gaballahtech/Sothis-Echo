@@ -9,5 +9,6 @@ export const NAV_ITEMS = [
   { id: 'atlas', key: 'navbar.atlas', icon: 'map' },
   { id: 'game', key: 'navbar.game', icon: 'search' },
   { id: 'data', key: 'navbar.data', icon: 'database' },
+  { id: 'submission', key: 'navbar.judges', icon: 'clipboard' },
   { id: 'team', key: 'navbar.team', icon: 'people' },
 ];

@@ -18,6 +18,7 @@ import AtlasSection from './components/AtlasSection';
 import CaseFileOverlay from './components/CaseFileOverlay';
 import Detective from './components/Detective';
 import Method from './components/Method';
+import SubmissionFacet from './components/SubmissionFacet';
 import Team from './components/Team';
 import Footer from './components/Footer';
 import GuidedTour from './components/GuidedTour';
@@ -56,6 +57,7 @@ function AppContent() {
           <AtlasSection />
           <Detective />
           <Method />
+          <SubmissionFacet />
           <Team />
         </main>
       </div>
