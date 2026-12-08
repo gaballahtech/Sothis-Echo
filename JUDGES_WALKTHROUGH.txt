@@ -22,7 +22,7 @@ TABLE OF CONTENTS
  6. The backend API (every endpoint, in detail)
  7. The AI assistant (Sothis AI) — full mechanics
  8. Build & data-generation scripts (Python pipelines)
- 9. Internationalization (English + Arabic, 379 keys, RTL)
+ 9. Internationalization (English + Arabic, 546 keys, RTL)
 10. Design system (the terminal / phosphor aesthetic)
 11. Testing & quality gates
 12. Deployment (Vercel serverless)
@@ -37,9 +37,12 @@ TABLE OF CONTENTS
 WHAT IT IS
 Sothis Echo is a web application that teaches visitors how Synthetic Aperture
 Radar (SAR) — specifically NASA's NISAR mission — sees changes on Earth's surface
-that an optical camera cannot. It follows two real 2026 events (a flood in
-Central Vietnam and a megafire in Big Sur, California) and lets the user explore
-the radar data behind them interactively.
+that an optical camera cannot. It follows nine measured 2026 events across five continents — the Big Sur
+megafire (California), the Attica megafire (Greece), the Central Vietnam flood,
+the Limpopo floods (Southern Africa), the Kilauea volcano (Hawaii), the
+Cantzama landslide (Ecuador), Mexico City subsidence, Amazon deforestation
+(Brazil) and the Alpine glacier (Switzerland) — across seven hazard types, and
+lets the user explore the radar data behind them interactively.
 
 WHY IT EXISTS (the problem)
 - An optical camera (like the human eye or a phone) records reflected sunlight.
@@ -108,7 +111,7 @@ QUALITY
 - Playwright          — end-to-end browser tests (18 scenarios) that drive the real
                         built app and assert behaviour.
 - A custom Node script (scripts/i18n-parity.mjs) — fails the build if English and
-                        Arabic key sets diverge (they currently match at 379 keys).
+                        Arabic key sets diverge (they currently match at 546 keys).
 
 ================================================================================
 3. HIGH-LEVEL ARCHITECTURE (how data flows)
@@ -663,7 +666,7 @@ scripts/find-scar-center.py
   - Utility to locate the burn-scar centre used when cropping.
 
 scripts/i18n-parity.mjs
-  - Node script that fails if English and Arabic key sets diverge (currently 379
+  - Node script that fails if English and Arabic key sets diverge (currently 546
     keys each).
 
 Environment: these scripts use a Python virtualenv (.venv-nisar) with rasterio /
@@ -671,11 +674,11 @@ numpy and the NASA Earthdata token (EARTHDATA_TOKEN in .env.local) to download
 granules.
 
 ================================================================================
-9. INTERNATIONALIZATION (English + Arabic, 379 keys, RTL)
+9. INTERNATIONALIZATION (English + Arabic, 546 keys, RTL)
 ================================================================================
 
 - i18next + react-i18next with two resources: en and ar.
-- 379 keys per language, verified identical by scripts/i18n-parity.mjs.
+- 546 keys per language, verified identical by scripts/i18n-parity.mjs.
 - The whole layout mirrors for Arabic (dir="rtl"): the layout, the chat bubbles,
   the site-choice rows and the tables all flip correctly (covered by an e2e test).
 - Numbers use Western digits in both languages for scientific consistency; dates
@@ -714,7 +717,7 @@ granules.
   pins and list; Lenses/Explain/Rapid-response show honest offline notices; the
   atlas switches the study area everywhere; the atlas renders in Arabic without
   errors; Arabic flips the ledger columns and right-aligns headers/cells.
-- i18n parity check (scripts/i18n-parity.mjs): 379 keys match between EN and AR.
+- i18n parity check (scripts/i18n-parity.mjs): 546 keys match between EN and AR.
 - Production build (vite build) must pass.
 - All of the above run before/at deploy.
 
