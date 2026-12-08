@@ -48,7 +48,7 @@ const teamMembers = [
     roleKey: 'researcher',
     icon: 'book',
     links: [
-      { icon: 'briefcase', href: 'https://www.linkedin.com/in/noran-ahmed-a05162373?utm_source=share_via&utm_content=profile&utm_medium=member_android', labelKey: 'linkedin' },
+      { icon: 'briefcase', href: 'https://www.linkedin.com/in/nouran-ahmed-a05162373/', labelKey: 'linkedin' },
     ],
   },
   {
