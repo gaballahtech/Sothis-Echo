@@ -67,7 +67,7 @@ function spotRect(el) {
 
 export default function GuidedTour() {
   const { t } = useTranslation();
-  const { request } = useTour();
+  const { request, setTourOpen } = useTour();
   const [active, setActive] = useState(false);
   const [prompt, setPrompt] = useState(false);
   const [step, setStep] = useState(0);
@@ -82,33 +82,40 @@ export default function GuidedTour() {
     setPrompt(false);
     setStep(0);
     setActive(true);
-  }, []);
+    setTourOpen(true);
+  }, [setTourOpen]);
 
   const close = useCallback(() => {
     markSeen();
     setActive(false);
     setPrompt(false);
-  }, []);
+    setTourOpen(false);
+  }, [setTourOpen]);
 
   const next = useCallback(() => {
     if (step >= STEPS.length - 1) {
       markSeen();
       setActive(false);
+      setTourOpen(false);
       return;
     }
     setStep(step + 1);
-  }, [step]);
+  }, [step, setTourOpen]);
 
   const back = useCallback(() => setStep((current) => Math.max(0, current - 1)), []);
 
   useEffect(() => {
     if (active || readSeen()) {
       setPrompt(false);
+      setTourOpen(false);
       return undefined;
     }
-    const timer = setTimeout(() => setPrompt(true), 1600);
+    const timer = setTimeout(() => {
+      setPrompt(true);
+      setTourOpen(true);
+    }, 1600);
     return () => clearTimeout(timer);
-  }, [active]);
+  }, [active, setTourOpen]);
 
   useEffect(() => {
     if (request === firstRequest.current) return;

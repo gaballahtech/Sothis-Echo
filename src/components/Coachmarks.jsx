@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import SariAvatar from './SariAvatar';
 import { useTypewriter } from '../utils/useTypewriter';
 import { useCaseFile } from '../context/CaseFileContext';
+import { useTour } from '../context/TourContext';
 
 const STORAGE_KEY = 'sothis-guide:v1';
 
@@ -101,6 +102,12 @@ export function Coachmark() {
   const { t } = useTranslation();
   const { active, dismiss } = useGuide();
   const { isOpen } = useCaseFile();
+  const { tourOpen } = useTour();
+  // Keep the contextual Sari tips from stacking on top of the guided tour.
+  const tourSeen = (() => {
+    try { return localStorage.getItem('sothis-echo-tour-seen') === '1'; }
+    catch { return true; }
+  })();
   const [rect, setRect] = useState(null);
   const tip = TIPS.find((x) => x.id === active);
   const bodyText = tip ? t(tip.body) : '';
@@ -145,6 +152,10 @@ export function Coachmark() {
   if (!tip || !rect) return null;
   // Never overlay an open case file (the dossier is z900; the coachmark is z2000).
   if (isOpen) return null;
+  // Step aside while the guided tour (or its prompt) is on screen, and on a
+  // first visit before the visitor has finished/dismissed the tour.
+  if (tourOpen) return null;
+  if (!tourSeen) return null;
   // Keep the whole card on-screen: clamp the top so the actions row (Got it)
   // never falls below the viewport on short/phone screens.
   const cardTop = Math.max(12, Math.min(rect.bottom + 12, window.innerHeight - 240 - 12));

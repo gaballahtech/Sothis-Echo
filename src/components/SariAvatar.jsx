@@ -17,7 +17,7 @@ export default function SariAvatar({ talking = false, size = 48, className = '' 
     return () => clearInterval(id);
   }, [talking]);
 
-  const source = talking && open ? '/sari/T.svg' : '/sari/S.svg';
+  const source = talking && open ? '/sari/T.webp' : '/sari/S.webp';
 
   return (
     <img

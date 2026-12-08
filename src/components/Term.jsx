@@ -2,6 +2,7 @@ import { Popover, Position } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../context/LanguageContext';
 import { GLOSSARY } from '../data/glossary';
+import SariAvatar from './SariAvatar';
 
 /**
  * Inline technical term. Renders a dotted-underlined button; clicking opens a
@@ -27,7 +28,10 @@ export default function Term({ id, children }) {
 
   const content = (
     <div className="term-pop" dir={language === 'ar' ? 'rtl' : 'ltr'} onClick={(e) => e.stopPropagation()}>
-      <div className="term-pop-name">{name}</div>
+      <div className="term-pop-head">
+        <SariAvatar size={40} />
+        <div className="term-pop-name">{name}</div>
+      </div>
       <p className="term-pop-def">{def}</p>
       {language !== 'en' ? <div className="term-pop-original">EN: {entry.en}</div> : null}
       <div className="term-pop-links">

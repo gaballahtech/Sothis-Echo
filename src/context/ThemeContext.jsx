@@ -39,13 +39,21 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     const root = document.documentElement;
     root.dataset.theme = theme;
+    const isDark = theme === 'dark';
+    const bg = isDark ? '#151513' : '#f7f6f2';
+    // Force the colour scheme and background on the root element itself, so the
+    // choice survives mobile browsers that lean on the OS preference or apply
+    // their own darkening on top of the page.
+    root.style.colorScheme = isDark ? 'dark' : 'light';
+    root.style.backgroundColor = bg;
+    document.body.style.backgroundColor = bg;
     // Blueprint reads its palette from a theme class on a container, and its
     // portals mount on <body> — so both the shell and body carry it.
-    document.body.classList.toggle('bp6-dark', theme === 'dark');
-    document.body.classList.toggle('bp6-light', theme !== 'dark');
+    document.body.classList.toggle('bp6-dark', isDark);
+    document.body.classList.toggle('bp6-light', !isDark);
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#151513' : '#f7f6f2');
+      ?.setAttribute('content', bg);
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {

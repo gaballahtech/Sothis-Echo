@@ -4233,6 +4233,8 @@ html[data-theme='dark'] .ai-chat-panel {
 }
 .term:hover { color: var(--te-accent, #2b6cb0); }
 .term-pop { max-width: 300px; padding: 4px 2px; }
+.term-pop-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.term-pop-head .term-pop-name { margin-bottom: 0; }
 .term-pop-name { font-weight: 700; margin-bottom: 4px; }
 .term-pop-def { margin: 0 0 8px; font-size: 12.5px; line-height: 1.5; }
 .term-pop-google { font-size: 12px; text-decoration: none; color: var(--te-accent, #2b6cb0); white-space: nowrap; }
