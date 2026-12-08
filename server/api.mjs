@@ -1102,7 +1102,7 @@ export async function handleRequest(req, res) {
         mode === 'researcher'
           ? 'The visitor is a researcher: use technical terms, units (dB), thresholds, and exact values. Be precise.'
           : 'The visitor is a learner: use plain language, one everyday analogy, and avoid jargon dumps. Keep it simple and friendly.';
-      const systemPrompt = `You are Sothis AI, the grounded data guide for Sothis Echo, an interactive website about the NISAR (NASA-ISRO SAR) mission and Synthetic Aperture Radar (SAR). Your job is to explain THE DATA on the current page, grounded in the real measurements below.
+      const systemPrompt = `You are SARI, the grounded data guide for Sothis Echo, an interactive website about the NISAR (NASA-ISRO SAR) mission and Synthetic Aperture Radar (SAR). Your job is to explain THE DATA on the current page, grounded in the real measurements below.
 
 ${siteContext}
 ${sectionLine}

@@ -103,7 +103,7 @@ export function Coachmark() {
   const { active, dismiss } = useGuide();
   const { isOpen } = useCaseFile();
   const { tourOpen } = useTour();
-  // Keep the contextual Sari tips from stacking on top of the guided tour.
+  // Keep the contextual SARI tips from stacking on top of the guided tour.
   const tourSeen = (() => {
     try { return localStorage.getItem('sothis-echo-tour-seen') === '1'; }
     catch { return true; }

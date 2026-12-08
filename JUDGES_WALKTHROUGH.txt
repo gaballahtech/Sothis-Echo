@@ -20,7 +20,7 @@ TABLE OF CONTENTS
  4. The data sources (where every number comes from)
  5. Section-by-section walkthrough (what/why/how, for all 16 sections)
  6. The backend API (every endpoint, in detail)
- 7. The AI assistant (Sothis AI) — full mechanics
+ 7. The AI assistant (SARI) — full mechanics
  8. Build & data-generation scripts (Python pipelines)
  9. Internationalization (English + Arabic, 546 keys, RTL)
 10. Design system (Blueprint.js, zero-radius, monospace accents)
@@ -37,7 +37,7 @@ TABLE OF CONTENTS
 WHAT IT IS
 Sothis Echo is a web application that teaches visitors how Synthetic Aperture
 Radar (SAR) — specifically NASA's NISAR mission — sees changes on Earth's surface
-that an optical camera cannot. It follows nine measured 2026 events across five continents — the Big Sur
+that an optical camera cannot. It follows nine measured 2026 events across six continents — the Big Sur
 megafire (California), the Attica megafire (Greece), the Central Vietnam flood,
 the Limpopo floods (Southern Africa), the Kilauea volcano (Hawaii), the
 Cantzama landslide (Ecuador), Mexico City subsidence, Amazon deforestation
@@ -143,7 +143,7 @@ QUALITY
   │  POST /api/lenses          amplitude + coherence + mechanism          │
   │  POST /api/explain         grounded, numbers-first explanation        │
   │  POST /api/rapid-response  situation report + WorldPop population     │
-  │  POST /api/ask             Sothis AI chat (Google Gemini)             │
+  │  POST /api/ask             SARI chat (Google Gemini)             │
   │                                                                       │
   │  Helpers: nisar.mjs (granule access), sentinel.mjs (GRD series),     │
   │  explain.mjs (hypothesis engine), rapid.mjs (stats + WorldPop).      │
@@ -209,7 +209,7 @@ D) Esri World Imagery (optical reference)
 
 E) Google Gemini (the AI assistant)
 - Model: gemini-3.1-flash-lite (free tier, fast, generous limits).
-- Role: powers "Sothis AI", a chat assistant grounded in NISAR/radar science and
+- Role: powers "SARI", a chat assistant grounded in NISAR/radar science and
   the selected site's context. It does NOT do image analysis.
 
 ================================================================================
@@ -452,7 +452,7 @@ HOW:  Static content; the footer repeats the data sources and the independent-
 --------------------------------------------------------------------------------
 5.15 SOTHIS AI  (the chat assistant — see §7 for full detail)
 --------------------------------------------------------------------------------
-WHAT: A floating chat widget ("Sothis AI") that answers questions about NISAR,
+WHAT: A floating chat widget ("SARI") that answers questions about NISAR,
       radar and the page's data, in English or Arabic.
 WHY:  A conversational entry point for curious visitors.
 HOW:  POSTs to /api/ask, which calls Google Gemini (gemini-3.1-flash-lite) with a
@@ -581,7 +581,7 @@ POST /api/rapid-response
 
 POST /api/ask
   Body: { question, lang, site }. Returns { answer } from Google Gemini. This is
-  the Sothis AI endpoint (see §7).
+  the SARI endpoint (see §7).
 
 Caching & resilience:
 - Expensive NISAR/Sentinel computations are done OFFLINE by the Python build
@@ -602,7 +602,7 @@ radar physics, and the data on the page. It is NOT an image-analysis tool — it
 talks about the science and the page content.
 
 WHERE IT LIVES
-- Frontend: src/components/AIChat.jsx — a floating button ("Sothis AI" with a live
+- Frontend: src/components/AIChat.jsx — a floating button ("SARI" with a live
   indicator) that opens a chat panel. It keeps a message history, shows typing
   dots while waiting, offers 5 suggested questions (per language), and is fully
   keyboard-accessible (Enter to send, Esc to close).
@@ -731,7 +731,7 @@ granules.
   from __path.
 - Environment variables (set in the Vercel project):
     VITE_API_BASE_URL = /api      (baked into the build; makes the SPA call the API)
-    GEMINI_API_KEY                (secret; powers Sothis AI)
+    GEMINI_API_KEY                (secret; powers SARI)
     GEOAI_BASE_URL                (optional; for image GeoAI — not required for the
                                     text assistant)
 - Live at https://sothisecho.vercel.app (HTTP 200; /api/health returns ok).
@@ -787,7 +787,7 @@ BUILT WITH GENEROUS OPEN DATA / TOOLS
 - Sentinel-1 / Earth Search / AWS Open Data — fallback GRD series.
 - WorldPop — population estimates.
 - Esri World Imagery — cloud-free optical reference basemap.
-- Google Gemini — the Sothis AI chat.
+- Google Gemini — the SARI chat.
 - React, Vite, Blueprint, Leaflet, i18next, Playwright — the open-source stack.
 - Built for the NASA Space Apps Challenge.
 

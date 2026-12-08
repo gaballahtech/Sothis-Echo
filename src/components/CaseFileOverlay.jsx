@@ -61,7 +61,7 @@ const fmtDb = (value) => {
   return `${value >= 0 ? '+' : ''}${value.toFixed(1)}`;
 };
 
-/** Open the Sothis AI chat pre-filled with a question about this site+section. */
+/** Open the SARI chat pre-filled with a question about this site+section. */
 function askAboutSite(site, section, language, t) {
   const sectionLabel = t(`casefile.section.${section}`) || section;
   const siteName = localized(site.name, language);

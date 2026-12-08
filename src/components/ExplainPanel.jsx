@@ -9,7 +9,7 @@ import GlossaryText from './GlossaryText';
 
 /**
  * "Explain the Echo" — a grounded, numbers-first physical hypothesis for the
- * selected site. The "Ask" box is now a shortcut into Sothis AI, which answers
+ * selected site. The "Ask" box is now a shortcut into SARI, which answers
  * from the same real measurements (never invented).
  */
 export default function ExplainPanel({ embedded = false, siteId }) {

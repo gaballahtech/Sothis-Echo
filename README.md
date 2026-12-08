@@ -22,7 +22,7 @@
 
 ---
 
-**Sothis Echo** turns raw **NISAR L-band** data into a story you can see, hear and question. It follows nine measured 2026 events on five continents — the **Big Sur megafire** (California), the **Attica megafire** (Greece), the **Central Vietnam flood**, the **Limpopo floods** (Southern Africa), the **Kilauea volcano** (Hawaii), the **Cantzama landslide** (Ecuador), **Mexico City subsidence**, **Amazon deforestation** (Brazil) and the **Alpine glacier** (Switzerland) — across seven hazard types (fire, flood, volcano, landslide, subsidence, deforestation, glacier), and lets you open any of them as a full-screen **case file**, then **compare two places side by side** with a single click.
+**Sothis Echo** turns raw **NISAR L-band** data into a story you can see, hear and question. It follows nine measured 2026 events on six continents — the **Big Sur megafire** (California), the **Attica megafire** (Greece), the **Central Vietnam flood**, the **Limpopo floods** (Southern Africa), the **Kilauea volcano** (Hawaii), the **Cantzama landslide** (Ecuador), **Mexico City subsidence**, **Amazon deforestation** (Brazil) and the **Alpine glacier** (Switzerland) — across seven hazard types (fire, flood, volcano, landslide, subsidence, deforestation, glacier), and lets you open any of them as a full-screen **case file**, then **compare two places side by side** with a single click.
 
 > **Live:** <https://sothisecho.vercel.app> · Built for the **NASA Space Apps Challenge**.
 
@@ -115,8 +115,8 @@ A timed reasoning game over real change maps: choose an answer, then read the ev
 | 🔬 **Three independent lenses** | Amplitude · InSAR coherence · dual-pol scattering mechanism |
 | 📂 **Per-site case files** | A full-screen dossier for each measured site, with a dedicated sidebar |
 | ⚖️ **Strong comparison** | Pin a second site; synced sections; side-by-side or stacked; vitals diff |
-| 🌍 **Global field guide** | Change sites across five continents, nine fully measured (7 hazard types) |
-| 🤖 **Sothis AI** | Grounded, context-aware chat about NISAR, radar and the data |
+| 🌍 **Global field guide** | Change sites across six continents, nine fully measured (7 hazard types) |
+| 🤖 **SARI** | Grounded, context-aware chat about NISAR, radar and the data |
 | 🔊 **Sonification** | Hear the satellite-pass series as sound |
 | 🗣️ **Fully bilingual** | English + العربية with full RTL, persisted choice |
 | 👁️ **CVD-safe palette** | One-tap Okabe–Ito colours for colour-vision-deficient users |
@@ -125,11 +125,11 @@ A timed reasoning game over real change maps: choose an answer, then read the ev
 
 - **NISAR 101** — the mission, the two radar bands, the 12-day repeat, and why radar sees structure and moisture instead of colour.
 - **Camera vs radar slider** — drag a divider between a cloud-blinded optical basemap and the same place in radar.
-- **Nine measured study areas** — the **2026 Big Sur megafire**, **Attica megafire (Greece)**, **Central Vietnam flood**, **Limpopo floods (Southern Africa)**, **Kilauea volcano (Hawaii)**, **Cantzama landslide (Ecuador)**, **Mexico City subsidence**, **Amazon deforestation (Brazil)** and the **Alpine glacier (Switzerland)** — seven hazard types across five continents. Each has before/after scenes, "what happened / why radar saw it / read the polarization" boxes, and a swipe comparison. Scene images are committed as static WebPs (`public/nisar/`), so they render offline too.
+- **Nine measured study areas** — the **2026 Big Sur megafire**, **Attica megafire (Greece)**, **Central Vietnam flood**, **Limpopo floods (Southern Africa)**, **Kilauea volcano (Hawaii)**, **Cantzama landslide (Ecuador)**, **Mexico City subsidence**, **Amazon deforestation (Brazil)** and the **Alpine glacier (Switzerland)** — seven hazard types across six continents. Each has before/after scenes, "what happened / why radar saw it / read the polarization" boxes, and a swipe comparison. Scene images are committed as static WebPs (`public/nisar/`), so they render offline too.
 - **Case files** — open any measured site as a near-fullscreen dossier: sidebar (identity + vitals + section nav) and a main pane that shows one facet at a time.
 - **Three lenses** — amplitude, InSAR coherence and dual-pol mechanism, each computed from real NISAR granules.
 - **Compare mode** — pin a second site, synced sections, side-by-side/stacked layouts, and a vitals strip (ΔHH / ΔHV / cross-pol).
-- **Global atlas** — a world map of change sites across five continents; measured sites open case files, the rest are labelled field-guide entries. A **change-timing detectability matrix** summarises, per hazard, where NISAR L-band can and cannot time a change.
+- **Global atlas** — a world map of change sites across six continents; measured sites open case files, the rest are labelled field-guide entries. A **change-timing detectability matrix** summarises, per hazard, where NISAR L-band can and cannot time a change.
 - **Recovery clock** — parametric recovery curves with confidence intervals, or an honest *insufficient* state with the real per-pass series.
 - **Echo Alert (change-timing)** — a **training-free Bayesian change-point** method that estimates the satellite pass where the surface first changed, with a 95% interval, confidence and an *Echo Alert Index* (0–100). A **multi-algorithm consensus** (Bayesian + binary segmentation + window-sliding + bottom-up, majority vote) reports how many methods agree. Where the record is too short or the step is inside the noise, it honestly reports *insufficient* — never a fabricated date. A cross-site **detectability matrix** shows, per hazard, where NISAR L-band amplitude can and cannot time a change. Reproduce with `.venv-nisar/bin/python scripts/build-echo-alert.py`.
 - **Impact & access** — a plain-language "what it's for, who it helps, where it works, and what it would take to make it real" section, plus the accessibility choices (sonification, bilingual EN/AR + RTL, CVD-safe palette, honest *insufficient* states).
@@ -138,7 +138,7 @@ A timed reasoning game over real change maps: choose an answer, then read the ev
 - **Rapid response** — extent (km²), population exposed (WorldPop, labelled an estimate), dominant mechanism, and a shareable PNG.
 - **Sonification & time series** — hear and watch every real pass in order.
 - **Radar detective** — a timed reasoning game over real change maps (9 rounds across the sites).
-- **Sothis AI** — a bilingual, grounded chat assistant (Google Gemini with a provider fallback chain) — no image analysis, just the science.
+- **SARI** — a bilingual, grounded chat assistant (Google Gemini with a provider fallback chain) — no image analysis, just the science.
 
 ## Quick start
 
@@ -156,7 +156,7 @@ npm run api     # http://127.0.0.1:3001
 # then set VITE_API_BASE_URL=http://127.0.0.1:3001/api in .env.local
 ```
 
-To enable the **Sothis AI** chat, set `GEMINI_API_KEY` (and optionally `COHERE_KEY` / `OPENROUTER_KEY`) in the environment. Without it, the assistant shows a graceful "temporarily unavailable" message instead of failing.
+To enable the **SARI** chat, set `GEMINI_API_KEY` (and optionally `COHERE_KEY` / `OPENROUTER_KEY`) in the environment. Without it, the assistant shows a graceful "temporarily unavailable" message instead of failing.
 
 ## Data honesty
 
