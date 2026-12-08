@@ -14,9 +14,14 @@ export function SiteDataProvider({ children }) {
   const [source, setSource] = useState('local');
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(() => isApiConfigured());
+  // False until the same-origin /api/health probe has answered (or timed out).
+  // The "bundled snapshot" banner must not flash while that probe is in flight,
+  // otherwise every visitor reads "backend not connected" for the first seconds.
+  const [apiReady, setApiReady] = useState(() => isApiConfigured());
 
   const load = useCallback(async () => {
     await ensureApiBase();
+    setApiReady(true);
     if (!isApiConfigured()) {
       setSites(studyAreas);
       setSource('local');
@@ -36,6 +41,7 @@ export function SiteDataProvider({ children }) {
     let cancelled = false;
     ensureApiBase().then(() => {
       if (cancelled) return;
+      setApiReady(true);
       if (!isApiConfigured()) {
         setLoading(false);
         return;
@@ -66,7 +72,7 @@ export function SiteDataProvider({ children }) {
 
   return (
     <SiteDataContext.Provider
-      value={{ sites, source, error, loading, refresh: load, api, selectedSiteId, setSelectedSiteId }}
+      value={{ sites, source, error, loading, apiReady, refresh: load, api, selectedSiteId, setSelectedSiteId }}
     >
       {children}
     </SiteDataContext.Provider>

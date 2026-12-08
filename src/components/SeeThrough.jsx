@@ -38,7 +38,7 @@ function parseWktBbox(wkt) {
 
 function esriOpticalURL(bbox) {
   const [w, s, e, n] = bbox;
-  return `https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${w},${s},${e},${n}&bboxSR=4326&imageSR=4326&size=760,500&format=png&f=image`;
+  return `https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${w},${s},${e},${n}&bboxSR=4326&imageSR=4326&size=760,500&format=jpg&f=image`;
 }
 
 // Replicate the server-side comparisonCrops window so the optical (Esri) export

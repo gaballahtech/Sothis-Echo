@@ -40,7 +40,7 @@ export default function Navbar() {
               document.getElementById('home')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
           >
-            <img className="brand-logo" src="/logo.png" alt={t('navbar.brand')} />
+            <img className="brand-logo" src="/logo.webp" alt={t('navbar.brand')} />
           </a>
         </NavbarGroup>
 

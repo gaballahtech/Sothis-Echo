@@ -678,6 +678,12 @@ li,
   position: relative;
   padding: 68px 52px;
   border-bottom: 1px solid var(--te-border);
+  /* Skip style, layout and paint for chapters that are off-screen. Switching
+     language re-renders the whole page; without this the browser re-lays out
+     ~8,000 px of sections at once and freezes for ~0.4 s. The intrinsic size
+     keeps the scrollbar honest until a chapter is revealed. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 .content-section:last-child {

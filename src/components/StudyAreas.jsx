@@ -273,22 +273,22 @@ export default function StudyAreas({ embedded = false, siteId }) {
                 <Button
                   large
                   fill
-                  active={cardView === 'hh' || (cardView === 'swipe' && swipeMode === 'hh')}
-                  variant={cardView === 'hh' || (cardView === 'swipe' && swipeMode === 'hh') ? 'solid' : 'outlined'}
-                  intent={cardView === 'hh' || (cardView === 'swipe' && swipeMode === 'hh') ? 'primary' : 'none'}
+                  active={cardView === 'hh'}
+                  variant={cardView === 'hh' ? 'solid' : 'outlined'}
+                  intent={cardView === 'hh' ? 'primary' : 'none'}
                   text={t('sites.cardViewHh')}
-                  onClick={() => (cardView === 'swipe' ? setSwipeMode('hh') : setCardView('hh'))}
+                  onClick={() => setCardView('hh')}
                   data-testid="card-view-hh"
                 />
                 {rgbAvailable ? (
                   <Button
                     large
                     fill
-                    active={cardView === 'rgb' || (cardView === 'swipe' && swipeMode === 'rgb')}
-                    variant={cardView === 'rgb' || (cardView === 'swipe' && swipeMode === 'rgb') ? 'solid' : 'outlined'}
-                    intent={cardView === 'rgb' || (cardView === 'swipe' && swipeMode === 'rgb') ? 'primary' : 'none'}
+                    active={cardView === 'rgb'}
+                    variant={cardView === 'rgb' ? 'solid' : 'outlined'}
+                    intent={cardView === 'rgb' ? 'primary' : 'none'}
                     text={t('sites.cardViewRgb')}
-                    onClick={() => (cardView === 'swipe' ? setSwipeMode('rgb') : setCardView('rgb'))}
+                    onClick={() => setCardView('rgb')}
                     data-testid="card-view-rgb"
                   />
                 ) : null}
@@ -301,7 +301,14 @@ export default function StudyAreas({ embedded = false, siteId }) {
                     intent={cardView === 'swipe' ? 'primary' : 'none'}
                     text={t('sites.cardViewSwipe')}
                     onClick={() => {
-                      if (cardView !== 'swipe') setSwipeMode(cardView === 'rgb' ? 'rgb' : 'hh');
+                      // Toggle: pressing Swipe again leaves it and restores the
+                      // single view it was opened from. Without this the button
+                      // could only ever turn the comparison on.
+                      if (cardView === 'swipe') {
+                        setCardView(swipeMode);
+                        return;
+                      }
+                      setSwipeMode(cardView === 'rgb' ? 'rgb' : 'hh');
                       setCardView('swipe');
                     }}
                     data-testid="card-view-swipe"

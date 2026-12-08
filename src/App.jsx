@@ -30,7 +30,7 @@ function AppContent() {
   const { language } = useLanguage();
   const { isDark } = useTheme();
   const { t } = useTranslation();
-  const { loading } = useSiteData();
+  const { loading, apiReady } = useSiteData();
 
   useEffect(() => {
     document.title = `${t('footer.brand')} · ${t('app.tagline')}`;
@@ -42,7 +42,7 @@ function AppContent() {
         {t('common.skipToContent')}
       </a>
       <Navbar />
-      {!isApiConfigured() && !loading ? (
+      {apiReady && !isApiConfigured() && !loading ? (
         <div className="demo-banner" role="status">
           {t('common.demoBanner')}
         </div>

@@ -44,7 +44,7 @@ export default function Footer() {
               document.getElementById('home')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }}
           >
-            <img className="brand-logo" src="/logo.png" alt={t('footer.brand')} />
+            <img className="brand-logo" src="/logo.webp" alt={t('footer.brand')} />
           </a>
           <p className="body-copy-muted" style={{ maxWidth: 330, margin: 0 }}>{t('footer.tagline')}</p>
         </div>
