@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { OverlaysProvider } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
@@ -14,8 +14,6 @@ import Hero from './components/Hero';
 import DemoVideo from './components/DemoVideo';
 import Mission from './components/Mission';
 import SeeThrough from './components/SeeThrough';
-import AtlasSection from './components/AtlasSection';
-import CaseFileOverlay from './components/CaseFileOverlay';
 import Detective from './components/Detective';
 import Method from './components/Method';
 import SubmissionFacet from './components/SubmissionFacet';
@@ -23,8 +21,14 @@ import Team from './components/Team';
 import Footer from './components/Footer';
 import GuidedTour from './components/GuidedTour';
 import { CoachmarksProvider, Coachmark, CoachmarkTriggers, TourBeacon } from './components/Coachmarks';
-import AIChat from './components/AIChat';
 import './index.css';
+
+/* Deferred until they are actually needed: the atlas pulls Leaflet, the case
+   file pulls the Blueprint table, and the chat is only opened on demand. Each
+   one is a separate chunk, so none of them delays the first paint. */
+const AtlasSection = lazy(() => import('./components/AtlasSection'));
+const CaseFileOverlay = lazy(() => import('./components/CaseFileOverlay'));
+const AIChat = lazy(() => import('./components/AIChat'));
 
 function AppContent() {
   const { language } = useLanguage();
@@ -54,7 +58,9 @@ function AppContent() {
           <DemoVideo />
           <Mission />
           <SeeThrough />
-          <AtlasSection />
+          <Suspense fallback={null}>
+            <AtlasSection />
+          </Suspense>
           <Detective />
           <Method />
           <SubmissionFacet />
@@ -65,8 +71,11 @@ function AppContent() {
       <CoachmarkTriggers />
       <Coachmark />
       <TourBeacon />
-      <CaseFileOverlay />
-      <AIChat />
+      <GuidedTour />
+      <Suspense fallback={null}>
+        <CaseFileOverlay />
+        <AIChat />
+      </Suspense>
     </div>
   );
 }

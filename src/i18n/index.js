@@ -735,7 +735,7 @@ subtitle:
   submission: {
     title: 'Submission · how this meets the criteria',
     subtitle:
-      'An explicit map of Sothis Echo to the five equal-weighted judging criteria, plus category fit and eligibility. Judges reward projects that visibly balance all criteria.',
+      'An explicit map of Sothis Echo to the five equally weighted judging criteria, plus category fit and eligibility. Judges reward projects that visibly balance all criteria.',
     whyTitle: 'What this design guarantees',
     why: 'Nine measured 2026 events, two languages, sonification, and a change index that refuses to guess. Every figure on this site traces to a NISAR granule, and when the record cannot support a date it says so.',
     criteriaTitle: 'The five criteria',
@@ -746,7 +746,7 @@ subtitle:
     c_validity: 'Validity',
     w_validity: 'Grounded in the scientific method with baselines, 95% intervals, cited sources, and honest insufficient states; highly usable and accessible (bilingual, sonification, CVD palette).',
     c_relevance: 'Relevance',
-    w_relevance: 'Uses NISAR L-band GCOV/coherence as the core data (not a logo), with exact granules and calibration per site.',
+    w_relevance: 'Uses NISAR L-band GCOV/coherence as the core data (not just a logo), with exact granules and calibration per site.',
     c_presentation: 'Presentation',
     w_presentation: 'A one-line identity, a live 30-second demo, and a clear problem → solution → impact story.',
     categoryTitle: 'Category fit',

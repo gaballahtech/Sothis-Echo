@@ -33,6 +33,9 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Sothis Echo — radar stories of a changing Earth</title>
     <script src="/boot.js"></script>
+    <!-- The hero poster is the first thing a visitor sees; start it now so the
+         static hero below can paint before any JavaScript arrives. -->
+    <link rel="preload" as="image" href="/Video-poster.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://server.arcgisonline.com" />
     <link rel="preconnect" href="https://services.arcgisonline.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,7 +46,41 @@
     />
   </head>
   <body class="bp6-light">
-    <div id="root"></div>
+    <div id="root">
+      <!-- Static hero shell. React replaces everything inside #root at its first
+           commit, so this exists only while the bundle is still loading — it
+           paints the headline at ~0.9 s instead of leaving four seconds of
+           blank paper, and it starts the poster download at parse time. It
+           mirrors the real hero's markup so the handoff costs no layout shift. -->
+      <div class="app-shell" id="boot-shell">
+        <nav class="app-navbar" aria-hidden="true"></nav>
+        <div class="app-frame">
+          <aside class="app-rail" aria-hidden="true"></aside>
+          <main class="app-main">
+            <section id="home" class="content-section hero-section" aria-labelledby="home-title">
+              <div class="hero-media" aria-hidden="true">
+                <img
+                  class="hero-video"
+                  src="/Video-poster.webp"
+                  alt=""
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+              <div class="section-inner hero-grid">
+                <div>
+                  <h1 id="home-title" class="hero-title">Radar sees what a camera can't.</h1>
+                  <p class="hero-copy">
+                    The honest NISAR atlas: what changed, when, and how sure — 7 hazards, 2
+                    languages.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/logo.png" alt="Sothis Echo" width="150" />
+<img src="public/logo.webp" alt="Sothis Echo" width="150" />
 
 # Sothis Echo
 

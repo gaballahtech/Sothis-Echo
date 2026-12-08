@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
 import { Tag } from '@blueprintjs/core';
 import { Cell, Column, ColumnHeaderCell, SelectionModes, Table } from '@blueprintjs/table';
+// Loaded with the table rather than with the app: 46 kB of styles nobody needs
+// until a case file is open.
+import '@blueprintjs/table/lib/css/table.css';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';

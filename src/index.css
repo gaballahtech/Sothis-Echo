@@ -4291,6 +4291,7 @@ html[data-theme='dark'] .ai-chat-panel {
      light and dark (the avatar art itself is never altered). */
   background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.82) 58%, rgba(255, 255, 255, 0) 76%);
 }
+[dir='rtl'] .sari-avatar { transform: scaleX(-1); }
 .bp6-dark .sari-avatar { filter: none; }
 .sari-guide { display: flex; align-items: flex-start; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--te-rule, var(--bp-surface-border-color-default, #e1e1e1)); background: var(--te-bg, #f7f6f2); }
 .bp6-dark .sari-guide { background: #0c0e13; }
@@ -4470,7 +4471,7 @@ button, a, .term, .bp6-button, input { touch-action: manipulation; }
     display: none;
   }
   .hero-media {
-    background-image: url('/Video-poster.jpg');
+    background-image: url('/Video-poster.webp');
     background-size: cover;
     background-position: 64% top;
     background-color: var(--te-bg);

@@ -55,7 +55,14 @@ export default function Hero() {
   return (
     <section id="home" className="content-section hero-section" aria-labelledby="home-title">
       <div className="hero-media" aria-hidden="true">
-        <img className="hero-video" src="/Video-poster.jpg" alt="" tabIndex={-1} />
+        <img
+          className="hero-video"
+          src="/Video-poster.webp"
+          alt=""
+          tabIndex={-1}
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
 
       <div className="section-inner hero-grid">

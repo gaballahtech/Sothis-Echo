@@ -73,11 +73,25 @@ export function CoachmarkTriggers() {
       },
       { threshold: 0.15 },
     );
-    for (const tip of TIPS) {
-      const el = document.getElementById(tip.section);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
+    const observed = new Set();
+    const scan = () => {
+      for (const tip of TIPS) {
+        const el = document.getElementById(tip.section);
+        if (el && !observed.has(el)) {
+          observed.add(el);
+          observer.observe(el);
+        }
+      }
+    };
+    scan();
+    // Sections below the fold now arrive in their own chunks, so the first scan
+    // can run before they are in the DOM. Watch for them instead of giving up.
+    const mutations = new MutationObserver(scan);
+    mutations.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, [show]);
   return null;
 }
@@ -95,16 +109,34 @@ export function Coachmark() {
 
   useEffect(() => {
     if (!tip) { setRect(null); return undefined; }
-    const el = document.querySelector(tip.target) || document.getElementById(tip.section);
-    if (!el) { setRect(null); return undefined; }
+    let el = document.querySelector(tip.target) || document.getElementById(tip.section);
     const place = () => {
+      if (!el) return;
       const r = el.getBoundingClientRect();
       setRect({ left: r.left, top: r.top, width: r.width, height: r.height, bottom: r.bottom });
     };
-    place();
-    window.addEventListener('resize', place);
-    window.addEventListener('scroll', place, { passive: true });
+    const attach = () => {
+      place();
+      window.addEventListener('resize', place);
+      window.addEventListener('scroll', place, { passive: true });
+    };
+    let mutations;
+    if (el) {
+      attach();
+    } else {
+      // Sections below the fold arrive in their own chunks, so the anchor can
+      // still be missing when the guide opens. Place the card when it lands.
+      setRect(null);
+      mutations = new MutationObserver(() => {
+        el = document.querySelector(tip.target) || document.getElementById(tip.section);
+        if (!el) return;
+        mutations.disconnect();
+        attach();
+      });
+      mutations.observe(document.body, { childList: true, subtree: true });
+    }
     return () => {
+      mutations?.disconnect();
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place);
     };
@@ -116,11 +148,17 @@ export function Coachmark() {
   // Keep the whole card on-screen: clamp the top so the actions row (Got it)
   // never falls below the viewport on short/phone screens.
   const cardTop = Math.max(12, Math.min(rect.bottom + 12, window.innerHeight - 240 - 12));
+  // In RTL the card should extend from the target's right edge (reading side),
+  // not its left edge — otherwise it lands on the wrong side of the section.
+  const isRtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+  const cardLeft = isRtl
+    ? Math.max(12, Math.min(rect.right - 360, window.innerWidth - 372))
+    : Math.max(12, Math.min(rect.left, window.innerWidth - 372));
 
   return (
     <>
       <div className="coachmark-ring" style={{ left: rect.left - 6, top: rect.top - 6, width: rect.width + 12, height: rect.height + 12 }} aria-hidden="true" />
-      <Card className="coachmark" elevation={4} style={{ left: Math.max(12, Math.min(rect.left, window.innerWidth - 372)), top: cardTop }} role="dialog" aria-label={t('guide.tour')}>
+      <Card className="coachmark" elevation={4} style={{ left: cardLeft, top: cardTop }} role="dialog" aria-label={t('guide.tour')}>
         <div className="coachmark-head">
           <SariAvatar talking={isTyping} size={72} />
           <div className="coachmark-title">{t(tip.title)}</div>
