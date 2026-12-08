@@ -23,7 +23,7 @@ TABLE OF CONTENTS
  7. The AI assistant (Sothis AI) — full mechanics
  8. Build & data-generation scripts (Python pipelines)
  9. Internationalization (English + Arabic, 546 keys, RTL)
-10. Design system (the terminal / phosphor aesthetic)
+10. Design system (Blueprint.js, zero-radius, monospace accents)
 11. Testing & quality gates
 12. Deployment (Vercel serverless)
 13. Data honesty & scientific integrity (the core principle)
@@ -108,7 +108,7 @@ DATA / PYTHON PIPELINES
                         GeoTIFF/COG windows and compute statistics.
 
 QUALITY
-- Playwright          — end-to-end browser tests (18 scenarios) that drive the real
+- Playwright          — end-to-end browser tests (36 tests) that drive the real
                         built app and assert behaviour.
 - A custom Node script (scripts/i18n-parity.mjs) — fails the build if English and
                         Arabic key sets diverge (they currently match at 546 keys).
@@ -691,12 +691,12 @@ granules.
 - The AI assistant answers in the active language.
 
 ================================================================================
-10. DESIGN SYSTEM (the terminal / phosphor aesthetic)
+10. DESIGN SYSTEM (BLUEPRINT.JS, ZERO-RADIUS, MONOSPACE ACCENTS)
 ================================================================================
 
-- Monospace typography, zero-radius panes, bracket-style buttons, ASCII dividers,
-  blinking cursors and a subtle CRT scanline overlay — a deliberate "phosphor
-  monitor" look that fits a satellite/radar mission.
+- Built on Blueprint.js with zero-radius panes and monospace accents: a restrained,
+  high-contrast palette, monospace for telemetry, and zero border-radius throughout.
+  Dark and light themes both ship; a CVD-safe Okabe-Ito palette is one toggle away.
 - Colour is semantic: green = success/backscatter, amber = warning/change,
   primary = bars/actions, muted = secondary text. Dark and light themes both ship.
 - All charts are inline SVG, so they are crisp at any resolution and inspectable.
@@ -707,7 +707,7 @@ granules.
 11. TESTING & QUALITY GATES
 ================================================================================
 
-- Playwright end-to-end suite (npm run test:e2e): 18 scenarios across
+- Playwright end-to-end suite (npm run test:e2e): 36 tests across
   app.spec.js, jewels.spec.js, blueprint.spec.js, live.spec.js. They drive the
   real built app and assert: the compare slider responds to keyboard/pointer; the
   sonification starts/stops; the detective game scores five rounds and resets; the
