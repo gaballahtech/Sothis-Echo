@@ -748,7 +748,7 @@ subtitle:
     c_relevance: 'Relevance',
     w_relevance: 'Uses NISAR L-band GCOV/coherence as the core data (not just a logo), with exact granules and calibration per site.',
     c_presentation: 'Presentation',
-    w_presentation: 'A one-line identity, a live 30-second demo, and a clear problem → solution → impact story.',
+    w_presentation: 'A one-line identity, a 7-slide presentation (also shipped as a 30-second video), and a clear problem → solution → impact story.',
     categoryTitle: 'Category fit',
     categoryBody:
       'Best Use of Data (makes NISAR data accessible) · Global Connection (bilingual EN/AR + RTL) · Local Impact (community risk).',
@@ -1581,7 +1581,7 @@ radarCaptionSentinel:
     c_relevance: 'الملاءمة',
     w_relevance: 'يستخدم بيانات NISAR L-band GCOV/التماسك كبيانات أساسية (مش شعار)، مع الحُبيبات والمعايرة الدقيقة لكل موقع.',
     c_presentation: 'العرض',
-    w_presentation: 'جملة هوية واحدة، ديمو حيّ 30 ثانية، وقصة واضحة مشكلة → حل → أثر.',
+    w_presentation: 'جملة هوية واحدة، عرض 7 شرائح (مُسلَّم أيضًا كفيديو 30 ثانية)، وقصة واضحة مشكلة → حل → أثر.',
     categoryTitle: 'ملاءمة الفئة',
     categoryBody: 'Best Use of Data (يجعل بيانات نيسار متاحة) · Global Connection (لغتان + RTL) · Local Impact (خطر المجتمع).',
     breadthTitle: 'الاتساع',
