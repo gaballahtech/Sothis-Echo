@@ -309,7 +309,9 @@ test('Impact & access facet renders in the case file', async ({ page }) => {
   await openApp(page);
   await openCaseFile(page, 'bigsur');
   await caseSection(page, /Impact & access|الأثر والوصول/);
-  await expect(page.locator('.impact-grid')).toBeVisible();
+  // Scoped to the case file: the judge-facing Submission section also uses
+  // .impact-grid on the page behind the overlay.
+  await expect(page.locator('.casefile-facet .impact-grid')).toBeVisible();
   await expect(
     page.getByText(/What it would take to make it real|ما الذي يتطلبه ليصبح حقيقيًا/),
   ).toBeVisible();
@@ -397,9 +399,11 @@ test('Submission section maps the five criteria', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await openApp(page);
-  await openCaseFile(page, 'bigsur');
-  await caseSection(page, /Submission|التقديم/);
-  await expect(page.locator('.submission-table')).toBeVisible();
+  // Submission is a first-class page section now ("For judges"), not a tab
+  // buried inside one site's case file.
+  const section = page.locator('#submission');
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.locator('.submission-table')).toBeVisible();
   await expect(page.getByText(/Category fit|ملاءمة الفئة/)).toBeVisible();
   expect(errors).toEqual([]);
 });
