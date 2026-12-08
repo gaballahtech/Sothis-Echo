@@ -72,7 +72,7 @@ A world map of change sites coloured by hazard. **Measured** sites carry a cover
 
 ### 4 · The Case File — every site, one dossier
 
-Each measured site opens a **near-fullscreen case file**: a dedicated sidebar (identity + at-a-glance vitals + section navigation) and a main pane that shows one facet at a time — overview, scene, change map, lenses, recovery, Echo Alert, impact & access, sources & methods, submission, time series, measurements, rapid response, sonification, see-through, explain and researcher notes. Numbers are real NISAR GCOV/GSLC.
+Each measured site opens a **near-fullscreen case file**: a dedicated sidebar (identity + at-a-glance vitals + section navigation) and a main pane that shows one facet at a time — overview, Echo Alert, three lenses, recovery, validation, impact & access, sources & methods, submission, time series, rapid response, sonification, camera vs radar, and explain. Numbers are real NISAR GCOV/GSLC.
 
 ![Case file](docs/screenshots/04-casefile-overview.png)
 
@@ -125,7 +125,7 @@ A timed reasoning game over real change maps: choose an answer, then read the ev
 
 - **NISAR 101** — the mission, the two radar bands, the 12-day repeat, and why radar sees structure and moisture instead of colour.
 - **Camera vs radar slider** — drag a divider between a cloud-blinded optical basemap and the same place in radar.
-- **Nine measured study areas** — the **2026 Big Sur megafire**, **Attica megafire (Greece)**, **Central Vietnam flood**, **Limpopo floods (Southern Africa)**, **Kilauea volcano (Hawaii)**, **Cantzama landslide (Ecuador)**, **Mexico City subsidence**, **Amazon deforestation (Brazil)** and the **Alpine glacier (Switzerland)** — seven hazard types across five continents. Each has before/after scenes, "what happened / why radar saw it / read the polarization" boxes, and a swipe comparison. Scene images are committed as static PNGs (`public/nisar/`), so they render offline too.
+- **Nine measured study areas** — the **2026 Big Sur megafire**, **Attica megafire (Greece)**, **Central Vietnam flood**, **Limpopo floods (Southern Africa)**, **Kilauea volcano (Hawaii)**, **Cantzama landslide (Ecuador)**, **Mexico City subsidence**, **Amazon deforestation (Brazil)** and the **Alpine glacier (Switzerland)** — seven hazard types across five continents. Each has before/after scenes, "what happened / why radar saw it / read the polarization" boxes, and a swipe comparison. Scene images are committed as static WebPs (`public/nisar/`), so they render offline too.
 - **Case files** — open any measured site as a near-fullscreen dossier: sidebar (identity + vitals + section nav) and a main pane that shows one facet at a time.
 - **Three lenses** — amplitude, InSAR coherence and dual-pol mechanism, each computed from real NISAR granules.
 - **Compare mode** — pin a second site, synced sections, side-by-side/stacked layouts, and a vitals strip (ΔHH / ΔHV / cross-pol).
@@ -216,12 +216,12 @@ scripts/
   i18n-parity.mjs           EN/AR key-parity check
 ```
 
-The visual system is a terminal / phosphor-monitor aesthetic: monospace, zero-radius panes, bracket buttons, ASCII dividers and a subtle CRT overlay. Motion respects `prefers-reduced-motion`; the scene slider is keyboard-operable, and all controls are real buttons/inputs.
+The visual system is built on Blueprint.js with zero-radius panes and monospace accents: a restrained, high-contrast palette, monospace for telemetry, and zero border-radius throughout. Motion respects `prefers-reduced-motion`; the scene slider is keyboard-operable, and all controls are real buttons/inputs.
 
 ## Testing
 
 ```bash
-npm run test:e2e                    # Playwright end-to-end suite (34 tests)
+npm run test:e2e                    # Playwright end-to-end suite (36 tests)
 node scripts/i18n-parity.mjs        # EN/AR key parity (546 keys)
 ```
 
