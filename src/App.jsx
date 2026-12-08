@@ -72,8 +72,10 @@ function AppContent() {
       <Coachmark />
       <TourBeacon />
       <GuidedTour />
-      <Suspense fallback={null}>
+      <Suspense fallback={<div className="case-file-loading" role="status">Loading case file…</div>}>
         <CaseFileOverlay />
+      </Suspense>
+      <Suspense fallback={null}>
         <AIChat />
       </Suspense>
     </div>
