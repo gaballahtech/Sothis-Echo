@@ -101,14 +101,14 @@ export default function Hero() {
             <Button variant="outlined" icon="play" text={t('hero.ctaDemo')} onClick={playDemo} />
             <Button
               variant="outlined"
+              icon={<GitHubMark size={16} />}
+              text={t('hero.ctaGithub')}
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
+              className="hero-github-btn"
               data-testid="hero-github"
-            >
-              <GitHubMark size={16} />
-              <span>{t('hero.ctaGithub')}</span>
-            </Button>
+            />
           </div>
 
           <p className="hero-prov">{t('hero.trust')}</p>

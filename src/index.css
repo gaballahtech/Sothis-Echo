@@ -3439,15 +3439,13 @@ button,
   outline-offset: 2px;
 }
 
-/* ---------- Hero GitHub button ---------- */
-.hero-github-btn {
-  gap: 6px;
-}
-
-.hero-github-btn .bp6-button-text {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+/* ---------- Hero GitHub button ----------
+   Blueprint gives a custom `icon` element no .bp6-icon wrapper, and its
+   physical margin-right lands outside the button under RTL (0px gap).
+   A logical-direction margin keeps the same breathing room as the sibling
+   buttons (margin-inline-end: 7px on .bp6-icon) in both directions. */
+.hero-github-btn > svg {
+  margin-inline-end: 7px;
 }
 
 .impact-list {
