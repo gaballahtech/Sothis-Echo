@@ -223,9 +223,9 @@ ASF DAAC (NISAR GCOV + GSLC)
 
 ```
 src/
-  data/            study areas, global atlas, quiz rounds, localization helper
-  services/        scene renderer, sonifier, recovery maths, API adapter (cached)
-  context/         language, site data, case-file / compare state
+  data/            study areas, global atlas, quiz rounds, glossary, observations
+  services/        sonifier, recovery maths, API adapter (cached)
+  context/         language, theme, site data, case-file / compare state
   components/      one section per idea + CaseFileOverlay (full-screen dossier + compare)
   i18n/            English + Arabic UI strings (537 keys, parity-checked)
 server/

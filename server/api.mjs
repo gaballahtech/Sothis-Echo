@@ -947,7 +947,8 @@ export async function handleRequest(req, res) {
         sendError(res, 404, 'Unknown site');
         return;
       }
-      const threshold = Number(url.searchParams.get('threshold') || 3);
+      const requested = Number(url.searchParams.get('threshold') || 3);
+      const threshold = Number.isFinite(requested) ? Math.max(0.5, Math.min(20, requested)) : 3;
       const snapshot = nisarSnapshot(siteId);
       let stats = null;
       // The bundled snapshot answers in milliseconds. Live Harmony is opt-in so
@@ -963,7 +964,13 @@ export async function handleRequest(req, res) {
         });
       }
       if (!stats && snapshot?.changeStats) {
-        stats = { ...snapshot.changeStats, snapshot: true, computedAt: snapshot.computedAt };
+        const snap = { ...snapshot.changeStats, snapshot: true, computedAt: snapshot.computedAt };
+        // The snapshot is precomputed at one threshold but also carries the
+        // changed area at 2/3/4 dB. Honour the caller's threshold instead of
+        // silently answering with the baked-in one.
+        const byThreshold = snap.changedPctByThreshold || {};
+        const picked = byThreshold[String(threshold)];
+        stats = picked != null ? { ...snap, thresholdDb: threshold, changedPct: picked } : snap;
       }
       if (!stats) {
         sendError(res, 503, 'Calibrated change statistics are not available for this site right now');
