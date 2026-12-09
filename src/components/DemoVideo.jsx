@@ -36,7 +36,14 @@ export default function DemoVideo() {
     el.addEventListener('play', onPlay);
     el.addEventListener('pause', onPause);
     el.addEventListener('ended', onEnded);
+    const onExternalPlay = () => {
+      setStarted(true);
+      if (el.ended) el.currentTime = 0;
+      el.play().catch(() => setPlaying(false));
+    };
+    window.addEventListener('sothis:play-demo', onExternalPlay);
     return () => {
+      window.removeEventListener('sothis:play-demo', onExternalPlay);
       el.removeEventListener('timeupdate', onTime);
       el.removeEventListener('loadedmetadata', onMeta);
       el.removeEventListener('play', onPlay);

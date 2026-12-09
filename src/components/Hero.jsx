@@ -29,6 +29,11 @@ export default function Hero() {
 
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
+  const playDemo = () => {
+    go('demo');
+    window.dispatchEvent(new CustomEvent('sothis:play-demo'));
+  };
+
   const formatDate = (value) => {
     if (!value) return null;
     const date = new Date(value);
@@ -78,7 +83,7 @@ export default function Hero() {
 
           <div className="hero-actions">
             <Button intent="primary" icon="layers" text={t('hero.ctaSee')} onClick={() => go('see-through')} />
-            <Button variant="outlined" icon="volume-up" text={t('hero.ctaListen')} onClick={() => go('sound')} />
+            <Button variant="outlined" icon="play" text={t('hero.ctaDemo')} onClick={playDemo} />
           </div>
 
           <p className="hero-prov">{t('hero.trust')}</p>
