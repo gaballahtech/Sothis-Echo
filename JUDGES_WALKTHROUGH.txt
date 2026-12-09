@@ -22,7 +22,7 @@ TABLE OF CONTENTS
  6. The backend API (every endpoint, in detail)
  7. The AI assistant (SARI) — full mechanics
  8. Build & data-generation scripts (Python pipelines)
- 9. Internationalization (English + Arabic, 546 keys, RTL)
+ 9. Internationalization (English + Arabic, 537 keys, RTL)
 10. Design system (Blueprint.js, zero-radius, monospace accents)
 11. Testing & quality gates
 12. Deployment (Vercel serverless)
@@ -111,7 +111,7 @@ QUALITY
 - Playwright          — end-to-end browser tests (36 tests) that drive the real
                         built app and assert behaviour.
 - A custom Node script (scripts/i18n-parity.mjs) — fails the build if English and
-                        Arabic key sets diverge (they currently match at 546 keys).
+                        Arabic key sets diverge (they currently match at 537 keys).
 
 ================================================================================
 3. HIGH-LEVEL ARCHITECTURE (how data flows)
@@ -666,19 +666,18 @@ scripts/find-scar-center.py
   - Utility to locate the burn-scar centre used when cropping.
 
 scripts/i18n-parity.mjs
-  - Node script that fails if English and Arabic key sets diverge (currently 546
-    keys each).
+  - Node script that fails if English and Arabic key sets diverge (currently 537 keys each).
 
 Environment: these scripts use a Python virtualenv (.venv-nisar) with rasterio /
 numpy and the NASA Earthdata token (EARTHDATA_TOKEN in .env.local) to download
 granules.
 
 ================================================================================
-9. INTERNATIONALIZATION (English + Arabic, 546 keys, RTL)
+9. INTERNATIONALIZATION (English + Arabic, 537 keys, RTL)
 ================================================================================
 
 - i18next + react-i18next with two resources: en and ar.
-- 546 keys per language, verified identical by scripts/i18n-parity.mjs.
+- 537 keys per language, verified identical by scripts/i18n-parity.mjs.
 - The whole layout mirrors for Arabic (dir="rtl"): the layout, the chat bubbles,
   the site-choice rows and the tables all flip correctly (covered by an e2e test).
 - Numbers use Western digits in both languages for scientific consistency; dates
@@ -711,13 +710,13 @@ granules.
   app.spec.js, jewels.spec.js, blueprint.spec.js, live.spec.js. They drive the
   real built app and assert: the compare slider responds to keyboard/pointer; the
   sonification starts/stops; the detective game scores five rounds and resets; the
-  guided tour prompts/walks/remembers; researcher docs stay collapsed until opened;
+  the SARI coachmarks appear and dismiss; researcher docs stay collapsed until opened;
   the offline fallback hides calibrated-only controls and never claims calibration;
   See-Through explains full-browse vs site-window; the Global Atlas renders the map,
   pins and list; Lenses/Explain/Rapid-response show honest offline notices; the
   atlas switches the study area everywhere; the atlas renders in Arabic without
   errors; Arabic flips the ledger columns and right-aligns headers/cells.
-- i18n parity check (scripts/i18n-parity.mjs): 546 keys match between EN and AR.
+- i18n parity check (scripts/i18n-parity.mjs): 537 keys match between EN and AR.
 - Production build (vite build) must pass.
 - All of the above run before/at deploy.
 

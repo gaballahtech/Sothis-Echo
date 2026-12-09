@@ -251,7 +251,7 @@ The visual system is built on Blueprint.js with zero-radius panes and monospace 
 ## Testing
 
 ```bash
-npm run test:e2e                    # Playwright end-to-end suite (34 tests)
+npm run test:e2e                    # Playwright end-to-end suite (36 tests)
 node scripts/i18n-parity.mjs        # EN/AR key parity (537 keys)
 ```
 

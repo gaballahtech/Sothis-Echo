@@ -1,16 +1,15 @@
 import { expect, test } from '@playwright/test';
 
-async function openApp(page, { tourSeen = true, language = 'en' } = {}) {
+async function openApp(page, { language = 'en' } = {}) {
   await page.addInitScript(
-    ({ seen, savedLanguage }) => {
+    (savedLanguage) => {
       try {
-        localStorage.setItem('sothis-echo-tour-seen', seen ? '1' : '0');
         localStorage.setItem('sothis-echo-language', savedLanguage);
       } catch {
         /* storage unavailable */
       }
     },
-    { seen: tourSeen, savedLanguage: language },
+    language,
   );
   await page.goto('/');
   await expect(page.locator('h1')).toBeVisible();

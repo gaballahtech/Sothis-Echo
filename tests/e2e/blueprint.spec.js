@@ -181,7 +181,7 @@ test('Arabic flips the ledger columns and right-aligns headers and cells', async
   const bodyFont = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
   expect(bodyFont).toContain('IBM Plex Sans Arabic');
 
-  const shell = await openDeepDive(page, 'بيانات الباحثين');
+  const shell = await openDeepDive(page, 'بيانات التعمّق');
   await expect(shell).toHaveAttribute('dir', 'rtl');
 
   const headers = shell.locator('.bp6-table-column-header-cell');

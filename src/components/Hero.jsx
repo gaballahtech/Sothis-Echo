@@ -9,12 +9,15 @@ import GlossaryText from './GlossaryText';
 export default function Hero() {
   const { t } = useTranslation();
   const { language } = useLanguage();
-  const { sites, source } = useSiteData();
+  const { sites, source, apiReady } = useSiteData();
   const [status, setStatus] = useState(null);
 
+  // The API base is resolved at runtime by a same-origin /api/health probe, so
+  // this must re-run once the probe settles. Depending on [] alone left the
+  // hero permanently on "LOCAL" for every fresh production visit.
   useEffect(() => {
     let cancelled = false;
-    if (!isApiConfigured()) {
+    if (!apiReady || !isApiConfigured()) {
       setStatus(null);
       return undefined;
     }
@@ -25,7 +28,7 @@ export default function Hero() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [apiReady, source]);
 
   // Lazy sections (the atlas) mount after their chunk loads, so retry briefly
   // until the target exists before scrolling.

@@ -55,7 +55,6 @@ src/
   context/
     LanguageContext.jsx locale + RTL
     SiteDataContext.jsx data source of truth (merges API over local)
-    TourContext.jsx     guided tour state
   components/
     Hero.jsx            landing + mission status (LIVE/LOCAL)
     Mission.jsx         NISAR 101 + details
@@ -140,11 +139,10 @@ See `BACKEND_API_SPEC.md` and `AUDIT.md` for contract gaps.
 ## 8. Tests
 
 - `tests/e2e/app.spec.js` — comparison slider, sonification, detective game,
-  guided tour, advanced docs.
+  SARI coachmarks, advanced docs.
 - `tests/e2e/blueprint.spec.js` — theme/contrast, Arabic ledger columns.
-- Tests rely on testids: `#see-through`, tour step titles, `sound-status`,
-  `detective-*`, `tour-help`, `recovery-info`, Deep Dive Data tabs,
-  `منطقة الدراسة` column.
+- Tests rely on testids: `#see-through`, `sound-status`, `detective-*`,
+  `recovery-info`, Deep Dive Data tabs, `منطقة الدراسة` column.
 
 ## 9. Key decisions (from audit)
 

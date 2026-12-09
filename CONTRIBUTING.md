@@ -32,7 +32,7 @@ npm run preview  # preview the production build
 ## End-to-end tests
 
 The Playwright suite covers the comparison slider, sonification, detective game,
-guided tour, typography/contrast, the observation ledger, and RTL layout.
+SARI coachmarks, typography/contrast, the observation ledger, and RTL layout.
 
 ```bash
 npx playwright install chromium   # first run only
