@@ -12,7 +12,7 @@ import { atlasSites, CHANGE_TYPES } from '../data/atlas';
  * (the parent loads its story). Measured sites carry a ring; story-only sites
  * are dimmed but still open their narrative.
  *
- * The map is a single instance for all six continents: it opens framed on every
+ * The map is a single instance for all five continents: it opens framed on every
  * marker, never repeats the world horizontally, and only zooms to a place when
  * the visitor explicitly picks one.
  */

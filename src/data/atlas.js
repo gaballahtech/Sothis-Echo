@@ -227,7 +227,7 @@ measure: {
     coords: { lat: 19.42, lng: -155.29 },
     bbox: [-155.42, 19.33, -155.18, 19.52],
     eventDate: '2026-01-15',
-    continent: 'oceania',
+    continent: 'north-america',
     maturity: 'lens',
     summary: {
       en: 'Kilauea erupted in January 2026; lava and broken ground changed the summit. Radar brightness barely moved, but the structure did.',
@@ -342,7 +342,6 @@ export const CONTINENTS = [
   { id: 'europe', name: { en: 'Europe', ar: 'أوروبا' } },
   { id: 'africa', name: { en: 'Africa', ar: 'أفريقيا' } },
   { id: 'asia', name: { en: 'Asia', ar: 'آسيا' } },
-  { id: 'oceania', name: { en: 'Oceania', ar: 'أوقيانوسيا' } },
 ];
 
 export const CHANGE_TYPES = [

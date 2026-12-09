@@ -37,7 +37,7 @@ TABLE OF CONTENTS
 WHAT IT IS
 Sothis Echo is a web application that teaches visitors how Synthetic Aperture
 Radar (SAR) — specifically NASA's NISAR mission — sees changes on Earth's surface
-that an optical camera cannot. It follows nine measured 2026 events across six continents — the Big Sur
+that an optical camera cannot. It follows nine measured 2026 events across five continents — the Big Sur
 megafire (California), the Attica megafire (Greece), the Central Vietnam flood,
 the Limpopo floods (Southern Africa), the Kilauea volcano (Hawaii), the
 Cantzama landslide (Ecuador), Mexico City subsidence, Amazon deforestation
@@ -393,7 +393,7 @@ HOW:  src/services/recovery.js (estimateRecovery) finds the first crossing of th
 5.11 ATLAS (J2)  ("Global atlas")
 --------------------------------------------------------------------------------
 WHAT: A curated world map (inline SVG, with a Leaflet-powered interactive view) of
-      NISAR-relevant change sites across six continents, coloured by change type
+      NISAR-relevant change sites across five continents, coloured by change type
       (flood, wildfire, glacier, volcano, deforestation, subsidence, oil spill, crop,
       earthquake). Clicking a place opens its study area or a field-guide card.
 WHY:  Places the two measured sites in a global context and teaches the breadth of

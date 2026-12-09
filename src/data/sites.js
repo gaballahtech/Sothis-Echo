@@ -865,7 +865,7 @@ recovery: {
     // Sixth site: Cantzama landslide (Ecuador, 4 Jul 2026). Real NISAR L-band
     // GCOV/GSLC, track 112 frame 090 (2026-07-03 -> 2026-07-15), DHDH. A
     // landslide: amplitude is quiet, but coherence collapses (0.371, 55.9% low)
-    // where the slope failed. South America — 6th continent, 4th hazard type.
+    // where the slope failed. South America — 5th continent, 4th hazard type.
     id: 'cantzama',
     kind: 'landslide',
     seed: 202607,

@@ -33,7 +33,7 @@ const en = {
     subtitle:
       'The honest NISAR atlas: what changed, when, and how sure — 7 hazards, 2 languages.',
     why: 'Why we built this: in August 2026 a slope above Langtang moved for weeks before a flood that killed 1,451 people. NISAR recorded it; nobody read it in time. Nepal is our motivation — it is not one of our nine measured sites yet, and we say so.',
-    trust: 'Real NISAR L-band data · free & open · 9 measured sites · 6 continents · says "insufficient" when the data doesn\'t support a number.',
+    trust: 'Real NISAR L-band data · free & open · 9 measured sites · 5 continents · says "insufficient" when the data doesn\'t support a number.',
     learn: [
       'See what a camera misses',
       'Read the change in real NISAR data',
@@ -43,7 +43,7 @@ const en = {
     lastPass: 'Last real NISAR pass: 8 Nov 2026',
     reach: 'Real 2026 events · millions affected (Mexico City 22M · Limpopo 610k · Attica 30k ha)',
     outcome: 'Used by civil protection & researchers to prioritise response and reforestation.',
-    impact: 'Built for civil protection, forest services and researchers — 9 measured sites across 6 continents and 7 hazard types.',
+    impact: 'Built for civil protection, forest services and researchers — 9 measured sites across 5 continents and 7 hazard types.',
     honesty: 'A date is published only when the change clears the pass-to-pass noise floor and four independent methods agree. Otherwise the row says “insufficient” — by design, not by accident.',
     ctaSee: 'Explore the atlas',
     ctaListen: 'Hear the change',
@@ -235,7 +235,7 @@ const en = {
     changeStatsLabel: 'Calibrated change',
     changeStatsValue: '{{changed}}% of valid pixels changed · {{area}} km²',
     changeStatsCaveat:
-      '|ΔdB| ≥ {{threshold}} dB on aligned HHHH grids, same track/frame · mean ΔHH {{mean}} dB · {{valid}}% valid pixels',
+      '|ΔdB| ≥ {{threshold}} dB on aligned HH grids, same track/frame · mean ΔHH {{mean}} dB · {{valid}}% valid pixels',
     changeStatsUnavailable: 'Calibrated change statistics are not available for this site right now.',
     changeStatsSnapshot:
       'Precomputed from a verified NISAR GCOV run on {{date}}; Harmony is not queried on this page load.',
@@ -347,9 +347,9 @@ subtitle:
     streakBest: '🔥 {{count}} in a row (best)',
     tierHigh: 'Field-ready analyst. You are reading structure, not colour.',
     tierMedium: 'Solid read. The polarization channels are starting to speak.',
-    tierLow: 'Good start. Remember: VH loves 3-D canopy, water is dark and smooth, and flooded trunks can glow.',
+    tierLow: 'Good start. Remember: HV loves 3-D canopy, water is dark and smooth, and flooded trunks can glow.',
     answerWas: 'The answer was: {{answer}}',
-    hint: 'VH is the canopy channel. Open water is dark. Flooded trunks can brighten HH.',
+    hint: 'HV is the canopy channel. Open water is dark. Flooded trunks can brighten HH.',
     progress: 'Case progress',
     before: 'THEN',
     after: 'NOW',
@@ -592,7 +592,7 @@ subtitle:
   atlas: {
     title: 'Global atlas',
     subtitle:
-      'A curated field guide to NISAR-detectable change across six continents — nine fully-measured case studies (Big Sur, Vietnam, Attica, Limpopo, Kilauea, Cantzama, Mexico City, Amazon, Alps) plus explainers for the hazard types NISAR watches worldwide.',
+      'A curated field guide to NISAR-detectable change across five continents — nine fully-measured case studies (Big Sur, Vietnam, Attica, Limpopo, Kilauea, Cantzama, Mexico City, Amazon, Alps) plus explainers for the hazard types NISAR watches worldwide.',
     mapLabel: 'World map of change sites',
     lensMark: 'Measured (real lens)',
     measured: 'Measured',
@@ -753,7 +753,7 @@ subtitle:
     categoryBody:
       'Best Use of Data (makes NISAR data accessible) · Global Connection (bilingual EN/AR + RTL) · Local Impact (community risk).',
     breadthTitle: 'Breadth',
-    breadthBody: '7 hazard types across 9 measured sites on 6 continents. Breadth is not the claim: traceability is. The one site that passes the timing test is shown next to the six that do not.',
+    breadthBody: '7 hazard types across 9 measured sites on 5 continents. Breadth is not the claim: traceability is. The one site that passes the timing test is shown next to the six that do not.',
     accessTitle: 'Accessibility',
     accessBody: 'Sonification (hear the change), bilingual English/Arabic + RTL, and a color-vision-deficient-safe palette.',
     honestTitle: 'Honesty',
@@ -862,14 +862,14 @@ const ar = {
     toLight: 'التبديل إلى الوضع النهاري',
     night: 'ليل',
     day: 'نهار',
-    cvd: 'ألوان متاحة',
-    cvdOn: 'مفعّلة',
+    cvd: 'ألوان عمى الألوان',
+    cvdOn: 'عمى الألوان مفعّل',
   },
   hero: {
     title: 'الرادار يرى ما لا تراه الكاميرا.',
     subtitle:
       'أطلس نيسار الأمين: إيه اللي اتغيّر، إمتى، وإقد إيه متأكد — 7 مخاطر، بلغتين.',
-    why: 'ليه عملنا ده: في أغسطس 2026 تحرّك منحدر فوق لانغتانغ قبل أسابيع من فيضان قتل 1,451 شخصًا. نيسار سجّله، ومحدش قراه في الوقت المناسب. نيبال دافعنا — ومش واحدة من مواقعنا التسعة المُقاسة، وبنقولها صريحة.',
+    why: 'ليه عملنا ده: في أغسطس 2026 تحرّك منحدر فوق لانغتانغ قبل أسابيع من فيضان قتل 1,451 شخصًا. نيسار سجّله، ومحدش قراه في الوقت المناسب. نيبال دافعنا — ومش واحدة من مواقعنا التسعة المُقاسة بعد، وبنقولها صريحة.',
     trust: 'بيانات نيسار الحقيقية · مجانية ومفتوحة · 9 مواقع مُقاسة · 5 قارات · يقول «غير كافٍ» عندما لا تدعم البيانات رقمًا.',
     learn: [
       'شاهد ما تفوته الكاميرا',
@@ -923,7 +923,7 @@ const ar = {
       title: 'بطاقة المهمة',
       launch: 'الإطلاق',
       orbit: 'المدار',
-      orbitValue: '747 كم · ميل 98.4°',
+      orbitValue: '747 كم · زاوية ميل 98.4°',
       repeat: 'التكرار',
       repeatValue: '12 يومًا بالضبط · زيارة كل 6 أيام تقريبًا',
       bands: 'نطاقات الرادار',
@@ -984,7 +984,7 @@ radarCaptionSentinel:
   sites: {
     title: 'تغيّر واحد، إيقاعان',
     subtitle:
-      'الحدث نفسه يبدو مختلفًا في سهل نهري غارق وعلى منحدر ساحلي محترق في كاليفورنيا. اختر موقعًا، قارن قبل وبعد، ثم اقرأ السبب.',
+      'الحدث نفسه يبدو مختلفًا في سهل نهري غارق وعلى منحدر محترق في كاليفورنيا. اختر موقعًا، قارن قبل وبعد، ثم اقرأ السبب.',
     event: 'الحدث',
     readPol: 'اقرأ الاستقطاب',
     signalTab: 'قراءة الإشارة',
@@ -1071,7 +1071,7 @@ radarCaptionSentinel:
     changeStatsLabel: 'تغيّر مُعايَر',
     changeStatsValue: 'تغيّر {{changed}}% من البكسلات الصالحة · {{area}} كم²',
     changeStatsCaveat:
-      '|ΔdB| ≥ {{threshold}} ديسيبل على شبكات HHHH المتوائمة، المسار والإطار نفسيهما · متوسط ΔHH {{mean}} ديسيبل · {{valid}}% بكسلات صالحة',
+      '|ΔdB| ≥ {{threshold}} ديسيبل على شبكات HH المتوائمة، المسار والإطار نفسيهما · متوسط ΔHH {{mean}} ديسيبل · {{valid}}% بكسلات صالحة',
     changeStatsUnavailable: 'إحصاءات التغيّر المُعايَرة غير متاحة لهذا الموقع الآن.',
     changeStatsSnapshot:
       'محسوبة مسبقًا من تشغيل نيسار GCOV موثّق بتاريخ {{date}}؛ ولا يُستعلم Harmony عند تحميل الصفحة.',
@@ -1181,9 +1181,9 @@ radarCaptionSentinel:
     streakBest: '🔥 {{count}} على التوالي (الأفضل)',
     tierHigh: 'محلل ميداني جاهز. أنت تقرأ البنية لا اللون.',
     tierMedium: 'قراءة جيدة. قنوات الاستقطاب بدأت تتكلم.',
-    tierLow: 'بداية جيدة. تذكّر: VH يحب المظلة المجسّمة، والماء داكن أملس، والجذوع المغمورة قد تلمع.',
+    tierLow: 'بداية جيدة. تذكّر: HV يحب المظلة المجسّمة، والماء داكن أملس، والجذوع المغمورة قد تلمع.',
     answerWas: 'الإجابة كانت: {{answer}}',
-    hint: 'VH قناة المظلة. الماء المكشوف داكن. الجذوع المغمورة قد تلمع في HH.',
+    hint: 'HV قناة المظلة. الماء المكشوف داكن. الجذوع المغمورة قد تلمع في HH.',
     progress: 'تقدم القضية',
     before: 'سابقًا',
     after: 'الآن',
@@ -1343,7 +1343,7 @@ radarCaptionSentinel:
     dualPolNote:
       'نيسار يستخدم قنوات HH و HV فقط (الاستقطاب المزدوج). هذا يقيد الفصل إلى فئات التشتت: السطح/الارتداد المزدوج (أحمر)، حجم/مظلة (أخضر)، عائد منخفض مثل الماء أو الظل (أزرق). يتم تطبيق العتبات (العائد المنخفض ≤ {{low}} dB; حجم عند HV−HH > {{ratio}} dB) بالتساوي، لكن HH–HV وحده لا يستطيع التقاط كل الفيزياء.',
     coherenceBaselineNote:
-      'التماسك من زوج GSLC (قبل → بعد) مع خط أساس زمني 16 يومًا، وماسكة الماء. القيم المنخفضة (<0.3) تشير إلى تغير بنيوي سريع مثل الحريق أو فيضان، بينما تبقى الأسطح المستقرة عالية.',
+      'التماسك من زوج GSLC ({{before}} → {{after}}) مع خط أساس زمني 16 يومًا، وماسكة الماء. القيم المنخفضة (<0.3) تشير إلى تغير بنيوي سريع مثل الحريق أو فيضان، بينما تبقى الأسطح المستقرة عالية.',
   },
   explain: {
     title: 'اشرح الصدى',
@@ -1425,7 +1425,7 @@ radarCaptionSentinel:
   atlas: {
     title: 'الأطلس العالمي',
     subtitle:
-      'دليل ميداني منتقى لأنواع التغيّر التي يرصدها نيسار عبر ست قارات — تسع دراسات مقاسة بالكامل (بيغ سور، فيتنام، أتيكا، ليمبوبو، كيلويا، كانتازاما، مكسيكو سيتي، الأمازون، الألب) إضافة إلى شروحات تعليمية لأنواع المخاطر التي يراقبها نيسار عالميًا.',
+      'دليل ميداني منتقى لأنواع التغيّر التي يرصدها نيسار عبر خمس قارات — تسع دراسات مقاسة بالكامل (بيغ سور، فيتنام، أتيكا، ليمبوبو، كيلويا، كانتازاما، مكسيكو سيتي، الأمازون، الألب) إضافة إلى شروحات تعليمية لأنواع المخاطر التي يراقبها نيسار عالميًا.',
     mapLabel: 'خريطة عالمية لمواقع التغيّر',
     lensMark: 'مقيس (عدسة حقيقية)',
     measured: 'مقيس',
@@ -1456,7 +1456,7 @@ radarCaptionSentinel:
   echo: {
     title: 'إنذار الصدى · متى تغيّر السطح؟',
     subtitle:
-      'طريقة كشف تغيّر بلا تدريب تُقدّر الممر الذي تغيّر فيه السطح أولًا — وتقول بصدق «غير كافٍ» عندما لا تدعم السلسلة تاريخًا.',
+      'طريقة كشف تغيّر بلا تدريب تُقدّر المرور الذي تغيّر فيه السطح أولًا — وتقول بصدق «غير كافٍ» عندما لا تدعم السلسلة تاريخًا.',
     indexLabel: 'مؤشر إنذار الصدى',
     onset: 'بداية التغير المقدّرة',
     ciLine: 'فاصل 95% {{lo}} → {{hi}}',
@@ -1474,18 +1474,18 @@ radarCaptionSentinel:
     colError: 'الخطأ',
     methodName: 'كشف التغير (هذه الأداة)',
     baselineThreshold: 'خط أساس: عتبة المتوسط',
-    baselineMidpoint: 'خط أساس: الممر الأوسط',
+    baselineMidpoint: 'خط أساس: المرور الأوسط',
     insufficientTitle: 'غير كافٍ',
     insufficientBody:
-      'خطوة الارتداد داخل ضوضاء الممرات، لذا فإن تاريخ التغير سيكون تخمينًا. تُعرض السلسلة المقاسة بدلًا من ذلك.',
-    chartTitle: 'التغير لكل ممر مع نقطة التغير المكتشفة',
+      'خطوة الارتداد داخل ضوضاء المرورات، لذا فإن تاريخ التغير سيكون تخمينًا. تُعرض السلسلة المقاسة بدلًا من ذلك.',
+    chartTitle: 'التغير لكل مرور مع نقطة التغير المكتشفة',
     chartY: 'مؤشر التغير',
     eventLabel: 'الحدث',
     breakLabel: 'تغير',
-    sourceLine: 'كشف تغيّر بيزي بلا تدريب على {{n}} ممرات NISAR مقاسة.',
+    sourceLine: 'كشف تغيّر بيزي بلا تدريب على {{n}} مرورات NISAR مقاسة.',
     methodLabel: 'كيف يُحسب هذا',
     methodBody:
-      'لموقع {{site}} تُقرأ سلسلة التغير لكل ممر من سجل التعافي المقاس لـ NISAR. تُقدَّر نقطة تغيّر واحدة بأسبقية منتظمة واحتمال غاوسي ضوضاؤه MAD لفروق المرحلة الأولى (مقاوم للخطوة)؛ ويُجرى تقسيم ثنائي كفحص مستقل. مؤشر إنذار الصدى هو الثقة × حجم الأثر المكبّح.',
+      'لموقع {{site}} تُقرأ سلسلة التغير لكل مرور من سجل التعافي المقاس لـ NISAR. تُقدَّر نقطة تغيّر واحدة بأسبقية منتظمة واحتمال غاوسي ضوضاؤه MAD لفروق المرحلة الأولى (مقاوم للخطوة)؛ ويُجرى تقسيم ثنائي كفحص مستقل. مؤشر إنذار الصدى هو الثقة × حجم الأثر المكبّح.',
     caveat:
       'عدم اليقين ± دورة واحدة (~12 يومًا). عندما تكون السلسلة قصيرة أو الخطوة داخل الضوضاء، تُعرض النتيجة كـ«غير كافٍ» — ولا يُختلق تاريخ أبدًا.',
     matrixTitle: 'أين يستطيع السجل تأريخ تغيّر — وأين لا يستطيع',
@@ -1496,7 +1496,7 @@ radarCaptionSentinel:
     colOnset: 'البداية',
     colLead: 'خطأ التوقيت (يوم)',
     colConfidence: 'الثقة',
-    rowEvidence: 'ثقة {{c}}% · {{n}}/{{m}} طرق · {{p}} ممرات',
+    rowEvidence: 'ثقة {{c}}% · {{n}}/{{m}} طرق · {{p}} مرورات',
     detectable: 'مُوقّت',
     insufficientShort: 'غير كافٍ',
     matrixFootnote:
@@ -1602,7 +1602,7 @@ radarCaptionSentinel:
       'قياسات {{site}} تأتي من نافذة أرضية صغيرة ثابتة (موضحة أدناه) حتى يغطي المرور قبل وبعد نفس المنطقة بالضبط.',
     cross: 'التحقق المتقاطع (نيسار نطاق L مقابل Sentinel-1 نطاق C)',
     crossBody:
-      ' نقارن إشارة نيسار (نطاق L) بـ Sentinel-1 (نطاق C) في التواريخ المتداخلة. نتوقع اتفاقًا عامًا لا قيمًا متطابقة، لأن المستشعرين يختلفان في الطول الموجي والدقة والتوقيت. هذا يختبر الاتساق لا التساوي.',
+      'نقارن إشارة نيسار (نطاق L) بـ Sentinel-1 (نطاق C) في التواريخ المتداخلة. نتوقع اتفاقًا عامًا لا قيمًا متطابقة، لأن المستشعرين يختلفان في الطول الموجي والدقة والتوقيت. هذا يختبر الاتساق لا التساوي.',
     sources: 'مصادر البيانات',
   },
   guide: {
@@ -1632,13 +1632,13 @@ radarCaptionSentinel:
     translate: 'ترجمة بـ Google',
     about: 'عن',
     source: 'المصدر',
-    askAI: 'اسأل الـ AI يشرح',
+    askAI: 'اسأل الذكاء الاصطناعي ليشرح',
   },
   casefile: {
     open: 'افتح ملف الموقع',
     close: 'إغلاق',
     menu: 'القائمة',
-    askAI: 'اسأل الـ AI عن هذا',
+    askAI: 'اسأل الذكاء الاصطناعي عن هذا',
     compare: 'مقارنة',
     compareWith: 'قارن مع',
     clearCompare: 'إنهاء المقارنة',
