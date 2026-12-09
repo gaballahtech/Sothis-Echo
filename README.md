@@ -315,8 +315,7 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 SARI is Sothis Echo's built-in AI guide — a grounded data companion, not a generic chatbot. She lives in the case files (a guide bar at the top of every section) and in the chat panel, and she only ever talks about the real NISAR data loaded on the page.
 
 <div align="center">
-  <img src="public/sari/S.webp" alt="SARI" width="170">
-  <img src="public/sari/T.webp" alt="SARI speaking — her mouth animates while she talks" width="170">
+  <img src="public/sari/S.webp" alt="SARI — the AI guide" width="200">
 </div>
 
 ### What makes her different
@@ -337,14 +336,6 @@ SARI is Sothis Echo's built-in AI guide — a grounded data companion, not a gen
 5. If no provider answers, you get an honest *"temporarily unavailable"* message — never a fabricated figure.
 
 > Disclosure: answers are AI-assisted and grounded in real NISAR data — always verify against the cited sources.
-
-## Demo (30 seconds)
-
-<a href="public/Demo.mp4">
-  <img src="public/Demo-poster.webp" alt="Watch the 30-second demo" width="720">
-</a>
-
-▶ [Watch the 30-second demo](public/Demo.mp4)
 
 ## Submission checklist (eligibility)
 
