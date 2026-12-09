@@ -13,6 +13,11 @@ export default function ValidationFacet({ site, embedded = true }) {
   const L = (x) => (x ? localized(x, language) : '');
   const sources = site?.researcher?.sources || [];
   const acq = site?.researcher?.acquisition;
+  // Explanatory physics card keyed by the site's disaster `kind`. Pure
+  // interpretation of L-band (24 cm) vs C-band (~5.6 cm) scattering — it
+  // fetches and plots NO Sentinel-1 measurement (see validation.physicsNote).
+  const physicsKey = `physicsKind${(site?.kind || '').charAt(0).toUpperCase()}${(site?.kind || '').slice(1)}`;
+  const physicsBody = t(`validation.${physicsKey}`, { defaultValue: t('validation.physicsFallback') });
 
   return (
     <FacetShell embedded={embedded} id="validation" className="content-section chapter" labelledBy="validation-title">
@@ -28,6 +33,13 @@ export default function ValidationFacet({ site, embedded = true }) {
 
         <Panel title={t('validation.cross')} bodyClassName="card-pad">
           <p className="body-copy-muted" style={{ margin: 0 }}>{t('validation.crossBody')}</p>
+        </Panel>
+
+        <Panel title={t('validation.physicsTitle')} bodyClassName="card-pad">
+          <div data-testid="validation-physics">
+            <p className="body-copy" style={{ margin: 0 }}>{physicsBody}</p>
+            <p className="micro" style={{ marginTop: 8, opacity: 0.8 }}>{t('validation.physicsNote')}</p>
+          </div>
         </Panel>
 
         {sources.length ? (

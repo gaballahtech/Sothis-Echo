@@ -101,6 +101,38 @@ test('Rapid response renders its offline notice inside the case file', async ({ 
   expect(errors).toEqual([]);
 });
 
+test('GeoJSON export downloads offline with honest nulls, and physics card renders', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+  await openCaseFile(page); // bigsur: kind=forest, infra=none, cached ΔHH=-0.3
+  await caseSection(page, /Rapid response|الاستجابة السريعة/);
+
+  const geoBtn = page.getByTestId('respond-geojson');
+  await expect(geoBtn).toBeVisible();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    geoBtn.click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('bigsur-nisar-change.geojson');
+  const path = await download.path();
+  const fs = await import('node:fs');
+  const geo = JSON.parse(fs.readFileSync(path, 'utf8'));
+  expect(geo.type).toBe('FeatureCollection');
+  const props = geo.features[0].properties;
+  expect(geo.features[0].geometry.type).toBe('Polygon');
+  expect(props.delta_hh_db).toBe(-0.3);
+  expect(props.changed_area_km2).toBeNull();
+  expect(props._note).toContain('null');
+  expect(props.infra_status).toBe('none');
+
+  await caseSection(page, /Validation|التحقق/);
+  await expect(page.getByTestId('validation-physics')).toBeVisible();
+  await expect(page.getByTestId('validation-physics')).toContainText(/Forest|غابة|C-band|نطاق C/i);
+
+  expect(errors).toEqual([]);
+});
+
 test('Atlas renders in Arabic without errors', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));

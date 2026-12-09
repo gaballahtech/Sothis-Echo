@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { localized } from '../data/localized';
 import { loadRapidResponse } from '../services/sarApi';
+import { buildSiteGeoJSONCollection, geoJsonFilename } from '../services/geojson';
 import { FacetShell } from './ui';
 
 // Rule-based "questions to ask" and "what to do" per dominant mechanism.
@@ -196,6 +197,27 @@ export default function RapidResponse({ embedded = false, siteId }) {
     };
   }, [site?.id, source, language]);
 
+  /** Frontend-only GeoJSON export — works fully offline from bundled data.
+      Per-pixel extent/population stay null when the live API has not supplied
+      them (explained in the file's properties._note). */
+  const downloadGeoJson = () => {
+    if (!site?.id) return;
+    const collection = buildSiteGeoJSONCollection(site, {
+      rapid: data || undefined,
+      infrastructure: data?.infrastructure || undefined,
+    });
+    if (!collection) return;
+    const blob = new Blob([JSON.stringify(collection, null, 2)], { type: 'application/geo+json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = geoJsonFilename(site.id);
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  };
+
   if (!site) return null;
 
   if (source !== 'api') {
@@ -203,6 +225,10 @@ export default function RapidResponse({ embedded = false, siteId }) {
       <FacetShell embedded={embedded} id="respond" className="content-section chapter" labelledBy="respond-title">
         <h2 id="respond-title" style={{ margin: 0 }}>{t('respond.title')}</h2>
         <p className="body-copy-muted" style={{ marginTop: 8 }}>{t('respond.offline')}</p>
+        <div style={{ marginTop: 10 }}>
+          <Button icon="download" onClick={downloadGeoJson} text={t('respond.geojson')} data-testid="respond-geojson" />
+          <p className="micro" style={{ margin: '6px 0 0', opacity: 0.8 }}>{t('respond.geojsonNote')}</p>
+        </div>
       </FacetShell>
     );
   }
@@ -266,6 +292,7 @@ export default function RapidResponse({ embedded = false, siteId }) {
           <p className="body-copy-muted" style={{ margin: '6px 0 0', maxWidth: 720 }}>{t('respond.subtitle')}</p>
         </div>
         <Button intent="primary" onClick={makeReport} loading={rendering} icon="flame" text={t('respond.generate')} data-testid="respond-generate" />
+        <Button icon="download" onClick={downloadGeoJson} text={t('respond.geojson')} data-testid="respond-geojson" />
       </div>
 
         {loading ? (

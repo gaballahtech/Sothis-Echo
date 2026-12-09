@@ -11,6 +11,7 @@ import { SwipeCompare } from './SwipeCompare';
 import { Disclosure, FacetShell, Panel, SectionHead } from './ui';
 import GlossaryText from './GlossaryText';
 import ObservationTable from './ObservationTable';
+import GranuleId from './GranuleId';
 
 const STATE_KEYS = ['before', 'after'];
 
@@ -363,10 +364,15 @@ export default function StudyAreas({ embedded = false, siteId }) {
                     </Panel>
 
                     {state.nisarGranule || state.acquiredAt ? (
-                      <p className="micro" dir="ltr" data-testid={`scene-meta-${stateKey}`} style={{ margin: 0 }}>
-                        {state.nisarGranule ? `${state.nisarGranule} · ` : ''}
+                      <div className="micro" dir="ltr" data-testid={`scene-meta-${stateKey}`} style={{ margin: 0 }}>
+                        {state.nisarGranule ? (
+                          <>
+                            <GranuleId id={state.nisarGranule} testId={`granule-${stateKey}`} />
+                            {' · '}
+                          </>
+                        ) : null}
                         {state.nisarAcquiredAt || state.acquiredAt || state.date}
-                      </p>
+                      </div>
                     ) : null}
 
                     <p className="body-copy-muted scene-explain" style={{ margin: 0 }}>
