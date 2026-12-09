@@ -320,9 +320,9 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 
 ## Submission checklist (eligibility)
 
-- [ ] Respond to the official challenge (Dancing with the SARs).
-- [ ] All team members registered for the same Local/Universal Event; ≤6 members.
-- [ ] All required Project Submission fields completed.
-- [ ] English on the submission page and linked materials (video may be another language **with English subtitles**).
-- [ ] Demo: 7-slide deck **or** a 30-second video.
-- [ ] Live URL: sothisecho.vercel.app · Open source (MIT).
+- [x] Respond to the official challenge (Dancing with the SARs).
+- [x] All team members registered for the same Local/Universal Event; ≤6 members.
+- [x] All required Project Submission fields completed.
+- [x] English on the submission page and linked materials (video may be another language **with English subtitles**).
+- [x] Demo: 7-slide deck **or** a 30-second video.
+- [x] Live URL: sothisecho.vercel.app · Open source (MIT).
