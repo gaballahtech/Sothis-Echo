@@ -5,6 +5,9 @@ import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { loadMissionStatus, isApiConfigured } from '../services/sarApi';
 import GlossaryText from './GlossaryText';
+import GitHubMark from './GitHubMark';
+
+const GITHUB_URL = 'https://github.com/gaballahtech/Sothis-Echo';
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -96,6 +99,16 @@ export default function Hero() {
           <div className="hero-actions">
             <Button intent="primary" icon="layers" text={t('hero.ctaSee')} onClick={() => go('atlas')} />
             <Button variant="outlined" icon="play" text={t('hero.ctaDemo')} onClick={playDemo} />
+            <Button
+              variant="outlined"
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="hero-github"
+            >
+              <GitHubMark size={16} />
+              <span>{t('hero.ctaGithub')}</span>
+            </Button>
           </div>
 
           <p className="hero-prov">{t('hero.trust')}</p>

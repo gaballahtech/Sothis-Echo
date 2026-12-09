@@ -1,6 +1,9 @@
+import { Callout } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
 import { FacetShell, Panel, SectionHead } from './ui';
 import GlossaryText from './GlossaryText';
+
+const README_URL = 'https://github.com/gaballahtech/Sothis-Echo/blob/main/README.md';
 
 const CRITERIA = [
   { key: 'impact' },
@@ -24,6 +27,24 @@ export default function SubmissionFacet({ embedded = false }) {
       {!embedded ? (
         <SectionHead title={t('submission.title')} subtitle={<GlossaryText text={t('submission.subtitle')} />} id="submission-title" />
       ) : null}
+
+      <Callout
+        intent="primary"
+        icon="info-sign"
+        title={t('submission.advancedTitle')}
+        className="submission-advanced"
+        data-testid="submission-advanced"
+      >
+        <p className="submission-advanced-body">{t('submission.advancedBody')}</p>
+        <a
+          className="submission-advanced-link"
+          href={README_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t('submission.advancedLink')}
+        </a>
+      </Callout>
 
       <Panel title={t('submission.whyTitle')} bodyClassName="card-pad" className="submission-why">
         <p className="submission-lead">{t('submission.why')}</p>

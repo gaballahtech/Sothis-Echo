@@ -47,6 +47,7 @@ const en = {
     ctaSee: 'Explore the atlas',
     ctaListen: 'Hear the change',
     ctaDemo: 'Play the 30-second demo',
+    ctaGithub: 'GitHub · Full Specs & Capabilities',
     liveData: 'NISAR L-band record',
     lastPass: 'Last real pass',
     statusLive: 'LIVE',
@@ -586,6 +587,7 @@ subtitle:
     checkingLive: 'Reading live NISAR record…',
     sitePicker: 'Study area',
     skipToContent: 'Skip to main content',
+    judgesRibbon: 'Updated for Global Judging · Full technical capabilities, reproducible NISAR scripts & open data specs on GitHub ↗',
     demoBanner:
       'Previewing the bundled NISAR snapshot — the live backend is not connected in this build.',
   },
@@ -730,6 +732,10 @@ subtitle:
     honestBody: 'Every number is computed from real granules; where the record is too short, it says insufficient rather than inventing a date.',
     eligTitle: 'Eligibility',
     eligBody: '≤6 registered members, all required fields, English submission, and a 7-slide or 30-second demo with English subtitles.',
+    advancedTitle: 'Latest research updates — full specs on GitHub',
+    advancedBody:
+      'This version includes the newest research updates: OSM infrastructure monitoring, 6-month recovery extrapolation, offline GeoJSON export, full Granule ID decoding, and the L-band vs C-band physics comparison. The complete technical specifications, reproducible NISAR scripts and open data are documented in the README.',
+    advancedLink: 'Read the full README on GitHub ↗',
     live: 'Live: sothisecho.vercel.app',
   },
   validation: {
@@ -881,6 +887,7 @@ const ar = {
     ctaSee: 'استكشف الأطلس',
     ctaListen: 'اسمع التغيير',
     ctaDemo: 'شغّل الديمو (30 ثانية)',
+    ctaGithub: 'GitHub · المواصفات والإمكانات الكاملة',
     liveData: 'سجل نيسار نطاق L',
     lastPass: 'آخر مرور حقيقي',
     statusLive: 'مباشر',
@@ -1416,6 +1423,7 @@ radarCaptionSentinel:
     checkingLive: 'جارٍ قراءة سجل نيسار الحيّ…',
     sitePicker: 'منطقة الدراسة',
     skipToContent: 'تخطَّ إلى المحتوى الرئيسي',
+    judgesRibbon: 'محدّث للتحكيم العالمي · المواصفات التقنية الكاملة وسكربتات NISAR والبيانات المفتوحة على GitHub ↗',
     demoBanner:
       'معاينة لقطة نيسار المجمّعة — الخادم الحيّ غير متصل في هذا الإصدار.',
   },
@@ -1559,6 +1567,10 @@ radarCaptionSentinel:
     honestBody: 'كل رقم محسوب من جرينات حقيقية؛ وعندما تكون السلسلة قصيرة يقول «غير كافٍ» بدلًا من اختلاق تاريخ.',
     eligTitle: 'الأهلية',
     eligBody: '≤6 أعضاء مسجّلين، كل الحقول المطلوبة، تقديم بالإنجليزية، وديمو 7 شرائح أو 30 ثانية بترجمة إنجليزية.',
+    advancedTitle: 'أحدث التحديثات البحثية — المواصفات الكاملة على GitHub',
+    advancedBody:
+      'تتضمن النسخة الحالية أحدث التحديثات البحثية: رصد البنية التحتية عبر OSM، واستقراء التعافي لمدة 6 أشهر، وتصدير GeoJSON دون اتصال، وفك تشفير Granule ID كاملًا، والمقارنة الفيزيائية بين L-band وC-band. المواصفات التقنية الكاملة وسكربتات NISAR القابلة لإعادة الإنتاج والبيانات المفتوحة موثّقة في README.',
+    advancedLink: 'اقرأ README الكامل على GitHub ↗',
     live: 'حيّ: sothisecho.vercel.app',
   },
   validation: {

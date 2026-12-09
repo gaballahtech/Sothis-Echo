@@ -2309,6 +2309,34 @@ table.bp6-html-table.bp6-html-table-striped tbody tr:nth-child(odd) td {
 }
 
 /* ---------- Submission facet ---------- */
+.submission-advanced.bp6-callout {
+  margin-bottom: 16px;
+  border-radius: 0;
+  border-inline-start: 3px solid var(--te-accent);
+}
+
+.submission-advanced-body {
+  margin: 0 0 8px;
+  color: var(--te-ink-soft);
+}
+
+.submission-advanced-link {
+  color: var(--te-accent);
+  font-family: var(--te-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+[dir='rtl'] .submission-advanced-link {
+  font-family: var(--te-arabic-body);
+}
+
+.submission-advanced-link:hover {
+  color: var(--te-accent-hover);
+}
+
 .submission-why {
   border-inline-start: 3px solid var(--bp-intent-primary-color, #2d72d2);
 }
@@ -3369,6 +3397,57 @@ button,
   font-family: var(--te-mono);
   font-size: 11px;
   text-align: center;
+}
+
+/* ---------- Judges ribbon (non-intrusive link to the full specs) ---------- */
+.judges-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 16px;
+  background: var(--te-accent);
+  color: var(--te-accent-ink);
+  font-family: var(--te-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  text-align: center;
+  text-decoration: none;
+  border: 0;
+  border-bottom: 1px solid var(--te-border);
+  border-radius: 0;
+}
+
+[dir='rtl'] .judges-ribbon {
+  font-family: var(--te-arabic-body);
+  letter-spacing: 0;
+}
+
+.judges-ribbon:hover {
+  background: var(--te-accent-hover);
+  color: var(--te-accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.judges-ribbon:focus-visible,
+.hero-github-btn:focus-visible,
+.submission-advanced-link:focus-visible {
+  outline: 2px solid var(--te-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Hero GitHub button ---------- */
+.hero-github-btn {
+  gap: 6px;
+}
+
+.hero-github-btn .bp6-button-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .impact-list {

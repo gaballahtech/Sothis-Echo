@@ -43,6 +43,15 @@ function AppContent() {
       <a className="skip-link" href="#main-content">
         {t('common.skipToContent')}
       </a>
+      <a
+        className="judges-ribbon"
+        href="https://github.com/gaballahtech/Sothis-Echo"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="judges-ribbon"
+      >
+        {t('common.judgesRibbon')}
+      </a>
       <Navbar />
       {apiReady && !isApiConfigured() && !loading ? (
         <div className="demo-banner" role="status">
