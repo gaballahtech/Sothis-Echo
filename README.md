@@ -310,6 +310,12 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 4. **How tested, with what results?** Reproducible from the committed cache (`scripts/build-*.py`); 34 Playwright e2e tests green; every number traceable to a granule. Where the record is too short, it says *insufficient* rather than guessing.
 5. **Next steps?** Operational ingest of each new NISAR granule to auto-update the alert; validated GUNW interferometry for cm displacement; local-language / local-partner expansion. Open-source (MIT) and data-driven, so this is a path, not a rewrite.
 
+## Demo (30 seconds)
+
+<video src="public/Demo.mp4" poster="public/Demo-poster.webp" controls width="720">
+  <a href="public/Demo.mp4">Watch the 30-second demo</a>
+</video>
+
 ## Submission checklist (eligibility)
 
 - [x] Respond to the official challenge (Dancing with the SARs).
