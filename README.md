@@ -310,6 +310,34 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 4. **How tested, with what results?** Reproducible from the committed cache (`scripts/build-*.py`); 34 Playwright e2e tests green; every number traceable to a granule. Where the record is too short, it says *insufficient* rather than guessing.
 5. **Next steps?** Operational ingest of each new NISAR granule to auto-update the alert; validated GUNW interferometry for cm displacement; local-language / local-partner expansion. Open-source (MIT) and data-driven, so this is a path, not a rewrite.
 
+## Meet SARI — the AI guide (ساري)
+
+SARI is Sothis Echo's built-in AI guide — a grounded data companion, not a generic chatbot. She lives in the case files (a guide bar at the top of every section) and in the chat panel, and she only ever talks about the real NISAR data loaded on the page.
+
+<div align="center">
+  <img src="public/sari/S.webp" alt="SARI" width="170">
+  <img src="public/sari/T.webp" alt="SARI speaking — her mouth animates while she talks" width="170">
+</div>
+
+### What makes her different
+
+- **Grounded, never guessing.** Every answer is built from the current site's real measurements — calibrated HH/HV backscatter, coherence, scattering mechanism, change statistics, recovery curve, Echo Alert index and granule IDs — assembled server-side (`buildGrounding` in `server/api.mjs`). If the data isn't there, she says *"not measured here"* instead of inventing a number.
+- **Two answer depths.** A keyword check picks **Learner** mode (plain language + one everyday analogy) or **Researcher** mode (technical terms, dB units, thresholds, exact values) automatically.
+- **Multilingual.** She replies in the language of your question — Arabic, Egyptian Arabic, French, Spanish, Hindi… — falling back to the page language only when unclear.
+- **She speaks.** Her avatar's mouth animates (S/T states) while an answer is streaming, and in each case-file section she gives one plain-language line explaining what you're looking at.
+- **Source chips, never made-up links.** Every answer carries up to three ranked sources (NASA NISAR, ASF DAAC, NASA JPL Hazards…) picked deterministically by relevance to your question.
+- **Honest science voice.** She says *"indicates / suggests / likely"* and never claims a radar signal proves a cause — the radar measures change; people interpret why.
+
+### How she works
+
+1. You ask a question in the chat (or tap her in a case file).
+2. `POST /api/ask` builds the grounding block from the bundled calibrated snapshots for the site you're viewing, plus the last turns of conversation.
+3. `callAI` (`server/ai.mjs`) tries providers in order — **Gemini** (several keys × three models) → **Cohere** → **OpenRouter** — keeping the full history on every attempt, so a rate-limit never resets the conversation.
+4. SARI answers **only** from those measurements, cites the exact number she used, and attaches the source chips.
+5. If no provider answers, you get an honest *"temporarily unavailable"* message — never a fabricated figure.
+
+> Disclosure: answers are AI-assisted and grounded in real NISAR data — always verify against the cited sources.
+
 ## Demo (30 seconds)
 
 <a href="public/Demo.mp4">
