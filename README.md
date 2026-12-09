@@ -310,14 +310,6 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 4. **How tested, with what results?** Reproducible from the committed cache (`scripts/build-*.py`); 34 Playwright e2e tests green; every number traceable to a granule. Where the record is too short, it says *insufficient* rather than guessing.
 5. **Next steps?** Operational ingest of each new NISAR granule to auto-update the alert; validated GUNW interferometry for cm displacement; local-language / local-partner expansion. Open-source (MIT) and data-driven, so this is a path, not a rewrite.
 
-## Demo outline (30 seconds / 7 slides)
-
-1. **Attention (0–5 s):** “A camera stops at cloud. Radar doesn’t.”
-2. **Problem (5–12 s):** Nepal 2026 — the signal was there weeks before; no one read it.
-3. **Idea (12–18 s):** the accessible, honest NISAR atlas + change-confidence index.
-4. **Demo (18–26 s):** open a measured site → Echo Index + detectability matrix + baseline comparison.
-5. **Impact (26–30 s):** who it helps + what it would take to make it real. Live: sothisecho.vercel.app.
-
 ## Submission checklist (eligibility)
 
 - [x] Respond to the official challenge (Dancing with the SARs).
