@@ -50,55 +50,85 @@
 
 ## A quick tour (screenshots from the live site)
 
-> All screenshots below are captured from the **deployed site** (real NISAR data), not a local mock.
+> Every screenshot below is captured from the deployed site with real NISAR data — no mock-ups, no retouched numbers.
 
 ### 1 · Hero — the mission, live
 
-The landing view introduces NISAR and the idea: a radar sees what a camera can't — day or night, through cloud and smoke.
+The landing view introduces NISAR and the idea: a radar sees what a camera can't — day or night, through cloud and smoke. **Play the 30-second demo** runs the pitch video right there.
 
-![Hero](docs/screenshots/01-hero.png)
+![Hero](docs/screenshots/01-hero.webp)
 
 ### 2 · Camera vs radar — the same place, two eyes
 
 Drag the divider between a cloud-blinded optical basemap and the **same** place in radar. Smooth water goes dark; structure stays bright — the change a camera physically cannot show.
 
-![Camera vs radar](docs/screenshots/02-see-through.png)
+![Camera vs radar](docs/screenshots/02-see-through.webp)
 
 ### 3 · Global Atlas — the entry point
 
 A world map of change sites coloured by hazard. **Measured** sites carry a cover card — click one to open its full case file; the rest are clearly-labelled field-guide entries.
 
-![Global Atlas](docs/screenshots/03-atlas.png)
+![Global Atlas](docs/screenshots/03-atlas.webp)
 
 ### 4 · The Case File — every site, one dossier
 
 Each measured site opens a **near-fullscreen case file**: a dedicated sidebar (identity + at-a-glance vitals + section navigation) and a main pane that shows one facet at a time — overview, Echo Alert, three lenses, recovery, validation, impact & access, sources & methods, submission, time series, rapid response, sonification, camera vs radar, and explain. Numbers are real NISAR GCOV/GSLC.
 
-![Case file](docs/screenshots/04-casefile-overview.png)
+![Case file](docs/screenshots/04-casefile-overview.webp)
 
 ### 5 · Three Lenses — amplitude · coherence · mechanism
 
 The same before/after pair read three independent ways: **L-band amplitude** (HH/HV), **InSAR coherence** (where the ground stayed the same vs broke up) and a **dual-pol scattering mechanism** (surface / volume / low-return). Where a lens is genuinely unavailable, the UI says so — never a fabricated value.
 
-![Three lenses](docs/screenshots/05-lenses.png)
+![Three lenses](docs/screenshots/05-lenses.webp)
 
-### 6 · Recovery — how fast the signal returns
+### 6 · Echo Alert — when did it change?
+
+A training-free Bayesian change-point estimate of the first changed pass, with a 95% interval, a 0–100 Echo Alert Index, and a **multi-algorithm consensus** (Bayesian + binary segmentation + window-sliding + bottom-up). Where the step sits inside the noise floor, the panel reports *insufficient* instead of a date.
+
+![Echo Alert](docs/screenshots/06-echo-alert.webp)
+
+### 7 · Recovery — how fast the signal returns
 
 A physics-informed recovery curve with a target-percentage slider, confidence interval and internal validation (AIC/BIC). Where the amplitude never dropped (a low-intensity surface fire), the panel honestly reports *insufficient* and plots the real per-pass series instead.
 
-![Recovery](docs/screenshots/06-recovery.png)
+![Recovery](docs/screenshots/07-recovery.webp)
 
-### 7 · Compare — two places, one question
+### 8 · Compare — two places, one question
 
 Pin a second site and the workspace splits into two panes that **share the same section** (synced), with a vitals strip on top. Switch the layout between **side-by-side** and **stacked** — a stronger, apples-to-apples comparison.
 
-![Compare](docs/screenshots/07-compare.png)
+![Compare](docs/screenshots/08-compare.webp)
 
-### 8 · Radar Detective — learn by doing
+### 9 · Radar Detective — learn by doing
 
 A timed reasoning game over real change maps: choose an answer, then read the evidence. Nine rounds across the sites.
 
-![Detective](docs/screenshots/08-detective.png)
+![Detective](docs/screenshots/09-detective.webp)
+
+### 10 · The data, in the open
+
+What is measured, what is assumed, and how to reproduce it: API contract, limits, sources and downloads — plus the explicit provenance note that every figure, map and date is computed from cited granules.
+
+![Data and methods](docs/screenshots/10-data.webp)
+
+### 11 · Sonification — hear the passes
+
+The satellite-pass series as sound: one pulse per 12-day pass, pitch for the amount of change, rhythm for its speed, and a texture for surface roughness. The bar chart and the audio read the same 16 steps.
+
+![Sonification](docs/screenshots/11-sonification.webp)
+
+### 12 · Impact & access — who it is for
+
+A plain-language "what it's for, who it helps, where it works, and what it would take to make it real" panel, alongside the accessibility choices (sonification, bilingual EN/AR + RTL, CVD-safe palette, honest *insufficient* states).
+
+![Impact and access](docs/screenshots/12-impact.webp)
+
+### 13 · العربية — full RTL, not a translation bolt-on
+
+The whole interface, every case file and every chart label ship in Arabic with a true right-to-left layout, and the language choice persists.
+
+![Arabic RTL](docs/screenshots/13-arabic-hero.webp)
 
 ## Why this project
 
@@ -197,7 +227,7 @@ src/
   services/        scene renderer, sonifier, recovery maths, API adapter (cached)
   context/         language, site data, case-file / compare state
   components/      one section per idea + CaseFileOverlay (full-screen dossier + compare)
-  i18n/            English + Arabic UI strings (546 keys, parity-checked)
+  i18n/            English + Arabic UI strings (537 keys, parity-checked)
 server/
   api.mjs          HTTP router (study areas, lenses, explain, rapid-response, ask)
   nisar.mjs        NISAR snapshot/lens access (driven by a generated manifest)
@@ -221,8 +251,8 @@ The visual system is built on Blueprint.js with zero-radius panes and monospace 
 ## Testing
 
 ```bash
-npm run test:e2e                    # Playwright end-to-end suite (36 tests)
-node scripts/i18n-parity.mjs        # EN/AR key parity (546 keys)
+npm run test:e2e                    # Playwright end-to-end suite (34 tests)
+node scripts/i18n-parity.mjs        # EN/AR key parity (537 keys)
 ```
 
 ## Contributing

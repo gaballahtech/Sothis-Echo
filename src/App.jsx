@@ -6,7 +6,6 @@ import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { SiteDataProvider, useSiteData } from './context/SiteDataContext';
 import { CaseFileProvider } from './context/CaseFileContext';
 import { isApiConfigured } from './services/sarApi';
-import { TourProvider } from './context/TourContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
@@ -19,7 +18,6 @@ import Method from './components/Method';
 import SubmissionFacet from './components/SubmissionFacet';
 import Team from './components/Team';
 import Footer from './components/Footer';
-import GuidedTour from './components/GuidedTour';
 import { CoachmarksProvider, Coachmark, CoachmarkTriggers, TourBeacon } from './components/Coachmarks';
 import './index.css';
 
@@ -71,7 +69,6 @@ function AppContent() {
       <CoachmarkTriggers />
       <Coachmark />
       <TourBeacon />
-      <GuidedTour />
       <Suspense fallback={<div className="case-file-loading" role="status">Loading case file…</div>}>
         <CaseFileOverlay />
       </Suspense>
@@ -86,19 +83,17 @@ export default function App() {
   return (
     <LanguageProvider>
       <ThemeProvider>
-        <TourProvider>
-          <SiteDataProvider>
-            <CaseFileProvider>
-              <CoachmarksProvider>
-                <OverlaysProvider>
-                  <ErrorBoundary>
-                    <AppContent />
-                  </ErrorBoundary>
-                </OverlaysProvider>
-              </CoachmarksProvider>
-            </CaseFileProvider>
-          </SiteDataProvider>
-        </TourProvider>
+        <SiteDataProvider>
+          <CaseFileProvider>
+            <CoachmarksProvider>
+              <OverlaysProvider>
+                <ErrorBoundary>
+                  <AppContent />
+                </ErrorBoundary>
+              </OverlaysProvider>
+            </CoachmarksProvider>
+          </CaseFileProvider>
+        </SiteDataProvider>
       </ThemeProvider>
     </LanguageProvider>
   );

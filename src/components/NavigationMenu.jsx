@@ -1,11 +1,9 @@
-import { Menu, MenuDivider, MenuItem } from '@blueprintjs/core';
+import { Menu, MenuItem } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
-import { useTour } from '../context/TourContext';
 import { NAV_ITEMS } from '../data/navigation';
 
 export function NavigationMenu({ activeId, onNavigate, compact = false }) {
   const { t } = useTranslation();
-  const { startTour } = useTour();
 
   const go = (id) => {
     onNavigate?.(id);
@@ -26,16 +24,6 @@ export function NavigationMenu({ activeId, onNavigate, compact = false }) {
           onClick={() => go(item.id)}
         />
       ))}
-      <MenuDivider />
-      <MenuItem
-        icon="help"
-        text={t('tour.help')}
-        data-testid="tour-help"
-        onClick={() => {
-          onNavigate?.();
-          startTour();
-        }}
-      />
     </Menu>
   );
 }
