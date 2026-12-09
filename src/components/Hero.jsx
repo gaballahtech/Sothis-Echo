@@ -27,7 +27,16 @@ export default function Hero() {
     };
   }, []);
 
-  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Lazy sections (the atlas) mount after their chunk loads, so retry briefly
+  // until the target exists before scrolling.
+  const go = (id, tries = 40) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (tries > 0) setTimeout(() => go(id, tries - 1), 50);
+  };
 
   const playDemo = () => {
     go('demo');
@@ -82,7 +91,7 @@ export default function Hero() {
           <p className="hero-why">{t('hero.why')}</p>
 
           <div className="hero-actions">
-            <Button intent="primary" icon="layers" text={t('hero.ctaSee')} onClick={() => go('see-through')} />
+            <Button intent="primary" icon="layers" text={t('hero.ctaSee')} onClick={() => go('atlas')} />
             <Button variant="outlined" icon="play" text={t('hero.ctaDemo')} onClick={playDemo} />
           </div>
 

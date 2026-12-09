@@ -280,12 +280,12 @@ export const detectiveRounds = [
     title: { en: 'The city sinks', ar: 'المدينة تغرق' },
     brief: {
       en: 'Two NISAR L-band passes over Mexico City around the 2026 subsidence. The amplitude barely changes — look for what does.',
-      ar: 'مروران لـ NISAR L-band فوق مكسيكو سيتي حول هط 2026. السعة لا تتغير تقريبًا — ابحث عن إيه اللي يتغير.',
+      ar: 'مروران لـ NISAR L-band فوق مكسيكو سيتي حول هبوط 2026. السعة لا تتغير تقريبًا — ابحث عن إيه اللي يتغير.',
     },
     before: { date: '2026-02-01', params: { water: 0, emergent: 0.9, burn: 0, cloud: 0.3 } },
     after: { date: '2026-02-19', params: { water: 0.05, emergent: 0.88, burn: 0, cloud: 0.3 } },
     options: [
-      { id: 'subsidence', label: { en: 'Slow ground subsidence', ar: 'هط تدريجي في الأرض' } },
+      { id: 'subsidence', label: { en: 'Slow ground subsidence', ar: 'هبوط تدريجي في الأرض' } },
       { id: 'flood', label: { en: 'Flooding', ar: 'فيضان' } },
       { id: 'fire', label: { en: 'Wildfire', ar: 'حريق غابات' } },
       { id: 'logging', label: { en: 'Selective logging', ar: 'قطع انتقائي للأشجار' } },
@@ -293,7 +293,7 @@ export const detectiveRounds = [
     answer: 'subsidence',
     explanation: {
       en: 'Subsidence is a slow sinking: the backscatter amplitude barely changes because the surface stays the same city. What reveals it is the phase and coherence between passes, not a dramatic brightness change — so the honest read is subtle, not a dark scar.',
-      ar: 'الهط غرق بطيء: سعة الارتداد لا تتغير تقريبًا لأن السطح يبقى نفس المدينة. اللي يكشفه هو الطور والتماسك بين المرورات، لا تغيّر سطوع درامي — فالقراءة الصادقة دقيقة، لا ندبة داكنة.',
+      ar: 'الهبوط غرق بطيء: سعة الارتداد لا تتغير تقريبًا لأن السطح يبقى نفس المدينة. اللي يكشفه هو الطور والتماسك بين المرورات، لا تغيّر سطوع درامي — فالقراءة الصادقة دقيقة، لا ندبة داكنة.',
     },
   },
 ];
