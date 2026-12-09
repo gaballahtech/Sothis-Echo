@@ -312,9 +312,11 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 
 ## Demo (30 seconds)
 
-<video src="public/Demo.mp4" poster="public/Demo-poster.webp" controls width="720">
-  <a href="public/Demo.mp4">Watch the 30-second demo</a>
-</video>
+<a href="public/Demo.mp4">
+  <img src="public/Demo-poster.webp" alt="Watch the 30-second demo" width="720">
+</a>
+
+▶ [Watch the 30-second demo](public/Demo.mp4)
 
 ## Submission checklist (eligibility)
 
