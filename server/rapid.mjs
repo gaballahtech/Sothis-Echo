@@ -50,7 +50,7 @@ export async function populationInBbox(bbox, year = 2025) {
 /**
  * Build the rapid-response object from a site's change stats + lenses + bbox.
  */
-export async function buildRapidResponse({ site, changeStats, lenses, bbox, lang = 'en' }) {
+export async function buildRapidResponse({ site, changeStats, lenses, bbox, infrastructure = null, lang = 'en' }) {
   const extentKm2 = Number.isFinite(changeStats?.changedAreaKm2) ? changeStats.changedAreaKm2 : null;
   const mechanism = lenses ? explainKind(lenses) : null;
   const population = bbox ? await populationInBbox(bbox) : null;
@@ -68,6 +68,17 @@ export async function buildRapidResponse({ site, changeStats, lenses, bbox, lang
       : null,
     populationExposed: exposed,
     populationNote: population ? 'estimate' : 'unavailable',
+    // Precomputed OSM counts inside the bbox (registered facilities, not
+    // damaged ones). Null = no snapshot; the UI labels it unavailable.
+    infrastructure: infrastructure
+      ? {
+          status: infrastructure.status || 'unavailable',
+          counts: infrastructure.counts || null,
+          fetchedAt: infrastructure.fetchedAt || null,
+          source: infrastructure.source || 'OpenStreetMap',
+          bbox: infrastructure.bbox || null,
+        }
+      : null,
     bbox,
     generatedAt: new Date().toISOString().slice(0, 10),
     // The decision line is derived from the site's own impact narrative.

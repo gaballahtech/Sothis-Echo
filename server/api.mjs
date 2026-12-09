@@ -29,6 +29,7 @@ import {
   nisarSnapshotCapabilities,
   nisarLenses,
   nisarRecoverySnapshot,
+  nisarInfrastructureSnapshot,
   nisarEchoSnapshot,
   nisarSnapshotHh,
   nisarSnapshotChange,
@@ -216,6 +217,8 @@ function enrichWithNisar(merged) {
       source: nisarRecovery.source,
       calibrated: nisarRecovery.calibrated,
       note: nisarRecovery.note,
+      model: nisarRecovery.model || null,
+      validation: nisarRecovery.validation || null,
     };
     if (nisarRecovery.measurements) merged.measurements = nisarRecovery.measurements;
     if (Array.isArray(nisarRecovery.series)) merged.series = nisarRecovery.series;
@@ -320,6 +323,8 @@ async function getSites() {
             source: nisarRecovery.source,
             calibrated: nisarRecovery.calibrated,
             note: nisarRecovery.note,
+            model: nisarRecovery.model || null,
+            validation: nisarRecovery.validation || null,
           };
           if (nisarRecovery.measurements) merged.measurements = nisarRecovery.measurements;
           if (Array.isArray(nisarRecovery.series)) merged.series = nisarRecovery.series;
@@ -1039,7 +1044,7 @@ export async function handleRequest(req, res) {
       const lons = ring.map((point) => point[0]);
       const lats = ring.map((point) => point[1]);
       const bbox = lons.length ? [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)] : null;
-      const report = await buildRapidResponse({ site, changeStats, lenses, bbox, lang: url.searchParams.get('lang') || 'en' });
+      const report = await buildRapidResponse({ site, changeStats, lenses, bbox, infrastructure: nisarInfrastructureSnapshot(siteId), lang: url.searchParams.get('lang') || 'en' });
       // Return the raw lens thumbnails so the client can draw a shareable PNG
       // with Canvas (browser-rendered, translated; works on serverless).
       const images = lenses?.images || null;

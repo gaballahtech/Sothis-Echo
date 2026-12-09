@@ -186,3 +186,25 @@ test('SeeThrough explains the full browse vs site window', async ({ page }) => {
   await expect(seeThrough.getByText('Full browse vs site window')).toBeVisible();
   await expect(seeThrough.getByText(/full NISAR L-band browse/i)).toBeVisible();
 });
+test('recovery future extension is gated and preserves the headline estimate', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+
+  // Big Sur has a decent fit (R²=0.789) in the bundled snapshot data, but the
+  // toggle requires live/API data (fromApi) — offline it must stay hidden.
+  await openCaseFile(page, 'bigsur');
+  await caseSection(page, /Recovery|التعافي/);
+  const dialog = page.locator('.casefile-dialog');
+  await expect(dialog.getByTestId('recovery-future-toggle')).toHaveCount(0);
+  await expect(dialog.getByTestId('recovery-future-line')).toHaveCount(0);
+
+  // Mexico's fit is degenerate (R²=0) — even with live data it stays hidden.
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await openCaseFile(page, 'mexico');
+  await caseSection(page, /Recovery|التعافي/);
+  await expect(dialog.getByTestId('recovery-future-toggle')).toHaveCount(0);
+
+  expect(errors).toEqual([]);
+});

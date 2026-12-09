@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Button, ButtonGroup, Callout, Collapse } from '@blueprintjs/core';
+import { Button, ButtonGroup, Callout, Collapse, Switch } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { localized } from '../data/localized';
-import { estimateRecovery, evalModel, formatMonthTick, formatMonths, recoveryFromModel } from '../services/recovery';
+import { estimateRecovery, evalModel, formatMonthTick, formatMonths, futureExtension, recoveryFromModel } from '../services/recovery';
 import { Meter, FacetShell, Panel, SectionHead } from './ui';
 import GlossaryText from './GlossaryText';
 
@@ -106,21 +106,28 @@ function PassChart({ series, eventDate, language }) {
   );
 }
 
-function RecoveryChart({ points, threshold, language, title, yLabel, xLabel, targetLabel, rtl, model, sigma }) {
+function RecoveryChart({ points, threshold, language, title, yLabel, xLabel, targetLabel, rtl, model, sigma, future = null }) {
   const { t } = useTranslation();
-  const maxMonth = Math.max(...points.map((p) => p.month));
+  // Display domain: measured span only, or measured span + 6-month extension
+  // when the opt-in illustrative future is switched on.
+  const measuredMaxMonth = Math.max(...(points || []).filter((p) => !p.projected).map((p) => p.month), 0);
+  const maxMonth = future ? future.fromMonth + 6 : measuredMaxMonth;
   const measured = points.filter((p) => !p.projected);
   const projectedPoints = points.filter((p) => p.projected);
   const projectedLine = projectedPoints.length ? [measured[measured.length - 1], ...projectedPoints] : [];
   const estimate = estimateRecovery(points, threshold);
 
   // Fitted parametric curve (sampled) — drawn as a smooth line when a model exists.
+  // When the illustrative future is on, the solid fit stops at the last measured
+  // month and only the finer dashed extension continues past it, so measured
+  // span and extrapolation stay visually distinct.
+  const fittedEndMonth = future ? measuredMaxMonth : maxMonth;
   const modelCurve = (() => {
     if (!model || !Array.isArray(model.params)) return null;
     const steps = 40;
     const pts = [];
     for (let i = 0; i <= steps; i += 1) {
-      const m = (i / steps) * maxMonth;
+      const m = (i / steps) * fittedEndMonth;
       const v = evalModel(model, m);
       if (Number.isFinite(v)) pts.push({ month: m, pct: v });
     }
@@ -139,7 +146,7 @@ function RecoveryChart({ points, threshold, language, title, yLabel, xLabel, tar
 
   // A flood can recover in days and a burn in weeks; a 12-month tick grid would
   // collapse those points onto "0". Use half-month ticks for short records.
-  const tickStep = maxMonth <= 2 ? 0.5 : maxMonth <= 6 ? 1 : maxMonth > 48 ? 24 : 12;
+  const tickStep = maxMonth <= 2 ? 0.5 : maxMonth <= 6 ? 1 : future ? 2 : maxMonth > 48 ? 24 : 12;
   const ticks = [];
   for (let month = 0; month <= maxMonth + 1e-9; month += tickStep) {
     ticks.push(Number(month.toFixed(2)));
@@ -148,7 +155,7 @@ function RecoveryChart({ points, threshold, language, title, yLabel, xLabel, tar
   const crossingX = estimate?.months != null ? x(estimate.months) : null;
   const crossingY = y(threshold);
 
-  const summary = t('recovery.summaryCurve', {
+  const summaryBase = t('recovery.summaryCurve', {
     threshold,
     months:
       estimate?.months != null
@@ -157,6 +164,7 @@ function RecoveryChart({ points, threshold, language, title, yLabel, xLabel, tar
           ? 'لم يتحقق داخل النافذة.'
           : 'Not reached inside the window.',
   });
+  const summary = future ? `${summaryBase} ${t('recovery.futureSummary')}` : summaryBase;
 
   return (
     <svg
@@ -232,6 +240,29 @@ function RecoveryChart({ points, threshold, language, title, yLabel, xLabel, tar
       <polyline points={polyline(measured)} fill="none" stroke="var(--bp-intent-primary-rest)" strokeWidth="2" strokeLinejoin="round" />
       {modelCurve ? (
         <polyline points={polyline(modelCurve)} fill="none" stroke="var(--bp-intent-success-rest)" strokeWidth="2.4" strokeLinejoin="round" opacity="0.9" />
+      ) : null}
+      {future ? (
+        <>
+          <polygon
+            points={[
+              ...future.band.map((p) => `${x(p.month)},${y(p.hi)}`),
+              ...[...future.band].reverse().map((p) => `${x(p.month)},${y(p.lo)}`),
+            ].join(' ')}
+            fill="var(--bp-intent-warning-rest)"
+            opacity="0.14"
+            stroke="none"
+            data-testid="recovery-future-band"
+          />
+          <polyline
+            points={polyline(future.curve)}
+            fill="none"
+            stroke="var(--bp-intent-warning-rest)"
+            strokeWidth="2"
+            strokeDasharray="2 3"
+            strokeLinejoin="round"
+            data-testid="recovery-future-line"
+          />
+        </>
       ) : null}
       {projectedLine.length ? (
         <polyline
@@ -321,6 +352,7 @@ export default function Recovery({ embedded = false, siteId: forcedSiteId }) {
   const site = sites.find((item) => item.id === activeId) ?? sites[0];
   const [infoOpen, setInfoOpen] = useState(false);
   const [threshold, setThreshold] = useState(() => site?.recovery?.thresholdDefault ?? 80);
+  const [showFuture, setShowFuture] = useState(false);
 
   const estimate = useMemo(
     () => (site ? estimateRecovery(site.recovery.points, threshold) : null),
@@ -330,6 +362,28 @@ export default function Recovery({ embedded = false, siteId: forcedSiteId }) {
   const modelResult = useMemo(
     () => (site?.recovery?.model ? recoveryFromModel(site.recovery.model, threshold) : null),
     [site, threshold]
+  );
+
+  const rec = site?.recovery;
+  const measuredPts = (rec?.points || []).filter((p) => !p.projected);
+  const lastMeasuredMonth = measuredPts.length ? measuredPts[measuredPts.length - 1].month : 0;
+  const firstMeasuredPct = measuredPts[0]?.pct;
+  const modelR2 = rec?.model?.r2;
+  // Opt-in illustrative extrapolation only: never for insufficient/fallback
+  // sites, never without a real parametric fit, never for a near-flat
+  // already-recovered record (first measured point already ≥95%), and only
+  // for a decent fit (R² ≥ 0.5). The headline estimate never changes with it.
+  const futureEligible = Boolean(
+    rec && !rec.insufficient && rec.fromApi === true
+    && rec.model && Array.isArray(rec.model.params)
+    && Number.isFinite(modelR2) && modelR2 >= 0.5
+    && measuredPts.length >= 2
+    && !(Number.isFinite(firstMeasuredPct) && firstMeasuredPct >= 95)
+  );
+  const futureData = useMemo(
+    () => (showFuture && futureEligible && rec?.model ? futureExtension(rec.model, lastMeasuredMonth, lastMeasuredMonth, 6) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [showFuture, futureEligible, rec?.model, lastMeasuredMonth]
   );
 
   if (!site || !estimate) return null;
@@ -359,6 +413,7 @@ export default function Recovery({ embedded = false, siteId: forcedSiteId }) {
                 onClick={() => {
                   setLocalSiteId(item.id);
                   setThreshold(item.recovery?.thresholdDefault ?? 80);
+                  setShowFuture(false);
                 }}
               />
             ))}
@@ -430,6 +485,21 @@ export default function Recovery({ embedded = false, siteId: forcedSiteId }) {
               </div>
             </div>
             <p className="micro" style={{ marginTop: 4, marginBottom: 0 }}>{t('recovery.targetHint')}</p>
+            {futureEligible ? (
+              <div style={{ marginTop: 14 }}>
+                <Switch
+                  checked={showFuture}
+                  onChange={(event) => setShowFuture(event.currentTarget.checked)}
+                  label={t('recovery.futureToggle')}
+                  data-testid="recovery-future-toggle"
+                />
+                {showFuture ? (
+                  <p className="micro" style={{ marginTop: 4, marginBottom: 0, opacity: 0.85 }} data-testid="recovery-future-caveat">
+                    {t('recovery.futureCaveat')}
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
           </Panel>
 
           <Panel title={t('recovery.chartTitle')} bodyClassName="card-pad">
@@ -488,6 +558,7 @@ export default function Recovery({ embedded = false, siteId: forcedSiteId }) {
                 rtl={language === 'ar'}
                 model={site.recovery.model}
                 sigma={site.recovery.model?.sigma}
+                future={futureData}
               />
             </div>
 

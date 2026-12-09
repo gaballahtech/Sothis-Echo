@@ -28,6 +28,39 @@ export function evalModel(model, month) {
 }
 
 /**
+ * Illustrative 6-month extension of a fitted model beyond the last measured
+ * point. The band is an approximate, widening uncertainty envelope
+ * (sigma * (1 + horizon/observedSpan)), not a statistical 95% CI. Values are
+ * clamped to the chart's [0, 100] range. Returns null when there is no usable
+ * model/span, so the caller can hide the extension entirely.
+ */
+export function futureExtension(model, fromMonth, observedSpan, horizonMonths = 6) {
+  if (!model || !Array.isArray(model.params)) return null;
+  const from = Number(fromMonth);
+  const span = Number(observedSpan);
+  if (!Number.isFinite(from) || !Number.isFinite(span) || span <= 0) return null;
+  const sigma0 = Number.isFinite(model.sigma) && model.sigma > 0 ? model.sigma : 0;
+  const steps = 24;
+  const curve = [];
+  const band = [];
+  for (let i = 0; i <= steps; i += 1) {
+    const month = from + (i / steps) * horizonMonths;
+    const raw = evalModel(model, month);
+    if (!Number.isFinite(raw)) return null;
+    const pct = Math.max(0, Math.min(100, raw));
+    const widened = sigma0 * (1 + (month - from) / span);
+    curve.push({ month, pct });
+    band.push({
+      month,
+      pct,
+      lo: Math.max(0, pct - widened),
+      hi: Math.min(100, pct + widened),
+    });
+  }
+  return { curve, band, fromMonth: from };
+}
+
+/**
  * Solve a fitted model for the month at which it crosses `threshold` %.
  * Returns { months, ci95Days } or null if it never crosses.
  */

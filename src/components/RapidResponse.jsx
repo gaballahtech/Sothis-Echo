@@ -304,6 +304,50 @@ export default function RapidResponse({ embedded = false, siteId }) {
               </div>
             </div>
 
+            {/* OSM critical infrastructure inside the study bbox. Registered
+                facilities only — explicitly not damaged ones. Three honest
+                states: measured / none / unavailable. */}
+            <div className="card" data-testid="respond-infra">
+              <div className="stat-label">{t('respond.infraTitle')}</div>
+              {data.infrastructure?.status === 'measured' && data.infrastructure.counts ? (
+                <>
+                  <div className="grid-2" style={{ marginTop: 8 }}>
+                    <div className="stat">
+                      <div className="stat-label">{t('respond.infraHospitals')}</div>
+                      <p className="numeric" style={{ margin: 0, fontSize: 20, fontWeight: 600 }} dir="ltr">{data.infrastructure.counts.hospitals}</p>
+                    </div>
+                    <div className="stat">
+                      <div className="stat-label">{t('respond.infraSchools')}</div>
+                      <p className="numeric" style={{ margin: 0, fontSize: 20, fontWeight: 600 }} dir="ltr">{data.infrastructure.counts.schools}</p>
+                    </div>
+                    <div className="stat">
+                      <div className="stat-label">{t('respond.infraPower')}</div>
+                      <p className="numeric" style={{ margin: 0, fontSize: 20, fontWeight: 600 }} dir="ltr">{data.infrastructure.counts.power}</p>
+                    </div>
+                    <div className="stat">
+                      <p className="micro" style={{ margin: 0 }}>{t('respond.infraMeasured')}</p>
+                      {data.infrastructure.fetchedAt ? (
+                        <p className="micro" style={{ margin: '2px 0 0', opacity: 0.7 }}>
+                          {t('respond.infraAsOf', { date: data.infrastructure.fetchedAt })}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+                  <p className="micro" style={{ margin: '8px 0 0', opacity: 0.7 }}>{t('respond.infraLicense')}</p>
+                </>
+              ) : data.infrastructure?.status === 'none' ? (
+                <>
+                  <p className="body-copy" style={{ margin: '6px 0 0' }}>{t('respond.infraNone')}</p>
+                  <p className="micro" style={{ margin: '6px 0 0', opacity: 0.7 }}>{t('respond.infraLicense')}</p>
+                </>
+              ) : (
+                <>
+                  <p className="body-copy" style={{ margin: '6px 0 0' }}>{t('respond.infraUnavailable')}</p>
+                  <p className="micro" style={{ margin: '6px 0 0', opacity: 0.7 }}>{t('respond.infraLicense')}</p>
+                </>
+              )}
+            </div>
+
             {decisionText ? (
               <div className="explain-headline" data-testid="respond-decision">
                 <span className="micro" style={{ display: 'block', opacity: 0.7, marginBottom: 4 }}>{t('respond.decision')}</span>

@@ -257,6 +257,8 @@ function mergeRecovery(local, remote) {
       ...local,
       fromApi: false,
       insufficient: true,
+      model: null,
+      validation: null,
       eventStep: toNumber(remote.eventStep),
       scatter: toNumber(remote.scatter),
       eventChange: toNumber(remote.eventChange),
@@ -286,6 +288,22 @@ function mergeRecovery(local, remote) {
     ...local,
     thresholdDefault: threshold != null ? Math.max(50, Math.min(95, threshold)) : local.thresholdDefault,
     points,
+    // Parametric fit + validation ride along when the live record carries
+    // them, so the recovery panel can draw the fitted curve and (opt-in)
+    // its illustrative extension. Sanitised: only a params array is kept.
+    model:
+      remote.model && Array.isArray(remote.model.params) && remote.model.params.every((v) => Number.isFinite(toNumber(v)))
+        ? {
+            name: typeof remote.model.name === 'string' ? remote.model.name : 'exponential',
+            params: remote.model.params.map((v) => toNumber(v)),
+            r2: toNumber(remote.model.r2),
+            sigma: toNumber(remote.model.sigma),
+            ci95Days: toNumber(remote.model.ci95Days),
+            recoveryMonth: toNumber(remote.model.recoveryMonth),
+            target: toNumber(remote.model.target),
+          }
+        : (local.model ?? null),
+    validation: remote.validation && typeof remote.validation === 'object' ? remote.validation : (local.validation ?? null),
     eventChange: toNumber(remote.eventChange),
     noise: toNumber(remote.noise),
     gapDays: toNumber(remote.gapDays),

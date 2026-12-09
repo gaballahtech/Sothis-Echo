@@ -26,6 +26,7 @@ import {
   RECOVERY,
   LENSES,
   ECHO,
+  INFRASTRUCTURE,
 } from './cache/nisar/manifest.mjs';
 
 const ASF_SEARCH = 'https://api.daac.asf.alaska.edu/services/search/param';
@@ -365,6 +366,17 @@ const ECHO_SNAPSHOTS = new Map(ECHO.map((snapshot) => [snapshot.site, snapshot])
  */
 export function nisarEchoSnapshot(siteId) {
   return ECHO_SNAPSHOTS.get(siteId) || null;
+}
+
+const INFRA_SNAPSHOTS = new Map(INFRASTRUCTURE.map((snapshot) => [snapshot.site, snapshot]));
+
+/**
+ * Precomputed OpenStreetMap critical-infrastructure counts inside the site's
+ * study bbox (hospitals / schools / power facilities *registered in OSM*,
+ * never queried at request time), or null when none was precomputed.
+ */
+export function nisarInfrastructureSnapshot(siteId) {
+  return INFRA_SNAPSHOTS.get(siteId) || null;
 }
 
 /** Bundled GCOV telemetry for a site, or null when none was precomputed. */
