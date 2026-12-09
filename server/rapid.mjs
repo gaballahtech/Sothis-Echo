@@ -101,8 +101,8 @@ async function generateExplanation(report, lang) {
   if (!report.mechanism) return null;
   const cacheKey = `${report.site}:${lang}`;
   if (_explainCache.has(cacheKey)) return _explainCache.get(cacheKey);
-  const prompt = `Explain in 1-2 plain sentences (in ${lang === 'ar' ? 'Arabic' : 'English'}) what this NISAR radar change means: mechanism=${report.mechanism}, extent=${report.extentKm2} km² (${report.changedPct}% of area), population exposed=${report.populationExposed ?? 'unknown'}. Be concise, no jargon.`;
-  const { text } = await callAI({ system: 'You are a concise science communicator.', messages: [{ role: 'user', text: prompt }], maxTokens: 300, temperature: 0.3 });
+  const prompt = `Explain in 1-2 plain, warm sentences (in ${lang === 'ar' ? 'Arabic' : 'English'}) what this NISAR radar change means: mechanism=${report.mechanism}, extent=${report.extentKm2} km² (${report.changedPct}% of area), population exposed=${report.populationExposed ?? 'unknown'}. Like a kind teacher (Carl Sagan style): simplest true words, one short everyday analogy if it helps, honest about uncertainty, no jargon dump, never condescending.`;
+  const { text } = await callAI({ system: 'You are SARI, a warm and rigorous science teacher explaining radar data to a curious visitor.', messages: [{ role: 'user', text: prompt }], maxTokens: 300, temperature: 0.4 });
   if (text) _explainCache.set(cacheKey, text);
   return text;
 }

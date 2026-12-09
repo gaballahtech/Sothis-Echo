@@ -3423,7 +3423,7 @@ button,
 .ai-chat-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   padding: 11px 18px;
   background: var(--te-accent);
   color: var(--te-accent-ink);
@@ -3497,18 +3497,6 @@ html[data-theme='dark'] .ai-chat-panel {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--te-ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.ai-chat-head-title::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--te-accent);
-  flex-shrink: 0;
 }
 
 .ai-chat-head-actions {
