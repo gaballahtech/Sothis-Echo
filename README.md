@@ -130,6 +130,36 @@ The whole interface, every case file and every chart label ship in Arabic with a
 
 ![Arabic RTL](docs/screenshots/13-arabic-hero.webp)
 
+### 14 · Granule ID decoder — read the filename
+
+Every NISAR card names its exact granule. Click the ID and a popover decodes the stored filename field by field: product level (L2 GCOV, preliminary), reference track and frame, ascending/descending direction, relative orbit, the printed bandwidth code (shown raw, never converted), the dual-pol `DHDH` code explained as HH co-pol + HV cross-pol L-band (24 cm), the ISO acquisition window, and the processing version. IDs that do not match the strict NISAR template (e.g. a Sentinel-1 fallback name) render as plain text — no popover, no invented fields.
+
+![Granule ID decoder popover](docs/screenshots/14-granule-decoder.webp)
+
+### 15 · Recovery future — the next six months, honestly labelled
+
+Where the parametric fit is strong enough (R² ≥ 0.5, at least two measured passes, not already recovered), a switch extends the fitted curve six months beyond the last measured pass with a widening uncertainty band. The label is explicit — *illustrative model extrapolation, not a forecast and not measured* — and the headline time-to-target never changes with the toggle.
+
+![Recovery with the illustrative 6-month future extension](docs/screenshots/15-recovery-future.webp)
+
+### 16 · Rapid response + infrastructure — facts, then what's near
+
+The live situation report: extent changed, population exposed (WorldPop estimate), dominant mechanism and changed-area share — plus **critical infrastructure (OSM)**: hospitals, schools and power facilities registered in OpenStreetMap inside the study window (Mexico City: 166 / 1,170 / 63, © OpenStreetMap contributors, ODbL). Counts are *registered facilities inside the study area*, never a damage claim; the three honest states (`measured` / `none` / `unavailable`) are shown verbatim.
+
+![Rapid response stats with OSM infrastructure counts](docs/screenshots/16-rapid-response-infra.webp)
+
+### 17 · GeoJSON export — take the numbers with you
+
+One click downloads `<site>-nisar-change.geojson`: the study-window polygon with the cached ΔHH/ΔHV window means, coherence, mechanism, granule pair, OSM infrastructure status and Echo summary. It works **fully offline** from bundled data — values the offline bundle cannot supply (per-pixel changed area, population) stay `null` with an explicit `properties._note` explaining why, instead of a fabricated number. Useful straight into QGIS, ArcGIS or any GIS.
+
+![GeoJSON export button in Rapid response](docs/screenshots/17-geojson-export.webp)
+
+### 18 · L-band vs C-band physics — why two radars can disagree
+
+A validation card that explains, per hazard type, what each band actually sees: NISAR's 24 cm L-band interacts with trunks, branches and wet ground and penetrates canopy and dry snow further, while the ~5.6 cm C-band (Sentinel-1 class) reacts to leaves, fine surface roughness and surface wetness. It is an **interpretation guide, not a live check** — no Sentinel-1 measurement is fetched, plotted or exported here; every number on the page remains the cited NISAR L-band measurement.
+
+![L-band vs C-band physics card](docs/screenshots/18-physics-band.webp)
+
 ## Why this project
 
 - **A camera stops at cloud.** NISAR's radar sees shape, roughness and moisture day or night — the story a camera cannot tell.
@@ -146,6 +176,11 @@ The whole interface, every case file and every chart label ship in Arabic with a
 | 📂 **Per-site case files** | A full-screen dossier for each measured site, with a dedicated sidebar |
 | ⚖️ **Strong comparison** | Pin a second site; synced sections; side-by-side or stacked; vitals diff |
 | 🌍 **Global field guide** | Change sites across five continents, nine fully measured (7 hazard types) |
+| 🔤 **Granule ID decoder** | Click any NISAR granule ID to decode track / frame / direction / orbit / polarisation from the filename |
+| 🗺️ **GeoJSON export (offline)** | One-click `<site>-nisar-change.geojson` with honest `null`s — works fully offline |
+| 🏥 **OSM infrastructure counts** | Hospitals / schools / power facilities registered in OpenStreetMap inside the study window |
+| 🔮 **Recovery future (6 mo)** | Illustrative model extrapolation with a widening band — clearly labelled, never a forecast |
+| 📡 **L-band vs C-band physics** | Per-hazard interpretation card: why 24 cm and ~5.6 cm can legitimately disagree |
 | 🤖 **SARI** | Grounded, context-aware chat about NISAR, radar and the data |
 | 🔊 **Sonification** | Hear the satellite-pass series as sound |
 | 🗣️ **Fully bilingual** | English + العربية with full RTL, persisted choice |
@@ -160,12 +195,16 @@ The whole interface, every case file and every chart label ship in Arabic with a
 - **Three lenses** — amplitude, InSAR coherence and dual-pol mechanism, each computed from real NISAR granules.
 - **Compare mode** — pin a second site, synced sections, side-by-side/stacked layouts, and a vitals strip (ΔHH / ΔHV / cross-pol).
 - **Global atlas** — a world map of change sites across five continents; measured sites open case files, the rest are labelled field-guide entries. A **change-timing detectability matrix** summarises, per hazard, where NISAR L-band can and cannot time a change.
-- **Recovery clock** — parametric recovery curves with confidence intervals, or an honest *insufficient* state with the real per-pass series.
+- **Recovery clock** — parametric recovery curves with confidence intervals, or an honest *insufficient* state with the real per-pass series. Where the fit is strong (R² ≥ 0.5, ≥ 2 measured passes, not already recovered), an optional **6-month illustrative future extension** (`futureExtension` in `src/services/recovery.js`) draws the fitted curve beyond the last measured pass with a widening uncertainty band — explicitly labelled *not a forecast, not measured*; the headline estimate never changes. Shown only for bigsur, kilauea and sundarbans.
+- **Granule ID decoder** — every NISAR card's granule filename is clickable (`src/components/GranuleId.jsx` + the strict decoder in `src/services/granule.js`): product, track, frame, ascending/descending, relative orbit, polarisation code explained (DHDH = dual-pol HH + HV, L-band), the raw bandwidth code, ISO acquisition window and processing version. IDs that fail the strict template render as plain text with no popover.
+- **GeoJSON export** — `Download GeoJSON` in Rapid response (`src/services/geojson.js`) writes a `<site>-nisar-change.geojson` FeatureCollection: closed study-window polygon, cached ΔHH/ΔHV window means, coherence, mechanism, the granule pair, Echo summary and OSM infrastructure status. It imports the committed `*-infra.mjs` caches and a numeric-only lens bundle (`src/data/lensesNumeric.js`), so it works **fully offline**; per-pixel changed area and population stay `null` offline with an explicit `properties._note`.
+- **OSM infrastructure** — hospitals / schools / power facilities registered in OpenStreetMap inside the study bbox (`scripts/build-infrastructure.py` → `server/cache/nisar/*-infra.mjs`), shown in Rapid response with three honest states (`measured` / `none` / `unavailable`) and the © OpenStreetMap contributors (ODbL) credit. Registered ≠ damaged — the copy says so.
+- **L-band vs C-band physics card** — in the Validation facet (`data-testid="validation-physics"`), tied to each site's hazard `kind`: what the 24 cm L-band sees vs the ~5.6 cm C-band, and why they can legitimately disagree. Interpretation only — no Sentinel-1 measurement is fetched, plotted or exported.
 - **Echo Alert (change-timing)** — a **training-free Bayesian change-point** method that estimates the satellite pass where the surface first changed, with a 95% interval, confidence and an *Echo Alert Index* (0–100). A **multi-algorithm consensus** (Bayesian + binary segmentation + window-sliding + bottom-up, majority vote) reports how many methods agree. Where the record is too short or the step is inside the noise, it honestly reports *insufficient* — never a fabricated date. A cross-site **detectability matrix** shows, per hazard, where NISAR L-band amplitude can and cannot time a change. Reproduce with `.venv-nisar/bin/python scripts/build-echo-alert.py`.
 - **Impact & access** — a plain-language "what it's for, who it helps, where it works, and what it would take to make it real" section, plus the accessibility choices (sonification, bilingual EN/AR + RTL, CVD-safe palette, honest *insufficient* states).
 - **Sources & methods** — cites the exact datasets/granules and methods, with reference links and a reproducibility note.
 - **Submission** — an explicit map of Sothis Echo to the five judging criteria (Impact · Creativity · Validity · Relevance · Presentation), category fit, breadth/accessibility/honesty, and the eligibility checklist.
-- **Rapid response** — extent (km²), population exposed (WorldPop, labelled an estimate), dominant mechanism, and a shareable PNG.
+- **Rapid response** — extent (km²), population exposed (WorldPop, labelled an estimate), dominant mechanism, OSM infrastructure counts inside the study window, a shareable PNG report, and a one-click **GeoJSON export** that works fully offline with honest `null`s (see above).
 - **Sonification & time series** — hear and watch every real pass in order.
 - **Radar detective** — a timed reasoning game over real change maps (9 rounds across the sites).
 - **SARI** — a bilingual, grounded chat assistant (Google Gemini with a provider fallback chain) — no image analysis, just the science.
@@ -192,9 +231,10 @@ To enable the **SARI** chat, set `GEMINI_API_KEY` (and optionally `COHERE_KEY` /
 
 Narrative, mission facts, event dates and scattering physics are real or literature-informed. With the backend running (or the deployed API), the measured sites combine real sources:
 
-- **NISAR L-band GCOV** — calibrated HH/HV gamma-0 read directly from NASA ASF DAAC granules (same track/frame, pre/post). Cards show the official **Granule ID** and acquisition time.
+- **Cards show the official Granule ID and acquisition time** — and the ID is clickable: the decoder popover (§14) breaks the filename into track, frame, direction, relative orbit, polarisation, bandwidth code and processing version. The bandwidth is shown as the printed code, never converted.
 - **NISAR GSLC coherence** — InSAR coherence from the same-track GSLC pair.
 - **WorldPop** — population exposed is an **estimate** (changed area × density), clearly labelled; if unreachable it reads **unavailable**.
+- **OpenStreetMap (ODbL)** — hospitals / schools / power facilities registered inside the study window, counted by `scripts/build-infrastructure.py`; the UI shows `measured` / `none` / `unavailable` verbatim and never claims damage.
 
 The **Attica (Greece)** and **Limpopo** sites are genuinely low-signal for recovery: Attica's co-pol amplitude barely moved (a surface fire), and Limpopo's HH keeps declining through March rather than returning — so both recovery panels honestly report *insufficient* and plot the real per-pass backscatter. That honesty is the point.
 
@@ -210,6 +250,7 @@ ASF DAAC (NISAR GCOV + GSLC)
    → scripts/build-lenses.py            → <site>-lenses.mjs  (amplitude · coherence · mechanism)
    → scripts/build-nisar-recovery.py    → <site>-recovery.mjs (parametric fit + CI + validation)
    → scripts/build-echo-alert.py        → <site>-echo.mjs (training-free change-point + consensus)
+   → scripts/build-infrastructure.py    → <site>-infra.mjs (OSM hospitals/schools/power counts in the study bbox)
    → scripts/build-static-images.py     → public/nisar/<site>-rgb.webp (offline image fallback)
    → scripts/build-nisar-manifest.py    → server/cache/nisar/manifest.mjs (auto site registry)
 ```
@@ -223,17 +264,17 @@ ASF DAAC (NISAR GCOV + GSLC)
 
 ```
 src/
-  data/            study areas, global atlas, quiz rounds, glossary, observations
-  services/        sonifier, recovery maths, API adapter (cached)
+  data/            study areas, global atlas, quiz rounds, glossary, observations, numeric lens bundle (lensesNumeric.js)
+  services/        sonifier, recovery maths (+ future extension), granule decoder, GeoJSON export, API adapter (cached)
   context/         language, theme, site data, case-file / compare state
-  components/      one section per idea + CaseFileOverlay (full-screen dossier + compare)
-  i18n/            English + Arabic UI strings (537 keys, parity-checked)
+  components/      one section per idea + CaseFileOverlay (full-screen dossier + compare) + GranuleId popover
+  i18n/            English + Arabic UI strings (575 keys, parity-checked)
 server/
   api.mjs          HTTP router (study areas, lenses, explain, rapid-response, ask)
   nisar.mjs        NISAR snapshot/lens access (driven by a generated manifest)
   sentinel.mjs     Sentinel-1 GRD fallback series
   explain.mjs      grounded, numbers-first explanation engine
-  rapid.mjs        rapid-response stats + WorldPop population
+  rapid.mjs        rapid-response stats + WorldPop population + OSM infrastructure counts
   ai.mjs           multi-provider LLM fallback chain (Gemini → Cohere → OpenRouter)
   cache/nisar/     committed real-granule snapshots + auto-generated manifest.mjs
 scripts/
@@ -241,8 +282,10 @@ scripts/
   build-nisar-snapshots.py  NISAR GCOV cards + change stats
   build-nisar-recovery.py   recovery-curve fit from real passes
   build-echo-alert.py       training-free change-point + consensus per site
+  build-infrastructure.py   OSM hospitals/schools/power counts per study bbox
   build-static-images.py    exports committed NISAR PNGs to public/nisar/
   build-nisar-manifest.py   regenerates the server site registry (data-driven)
+  capture-readme-shots.mjs  refreshes the README screenshots from the live site
   i18n-parity.mjs           EN/AR key-parity check
 ```
 
@@ -251,8 +294,8 @@ The visual system is built on Blueprint.js with zero-radius panes and monospace 
 ## Testing
 
 ```bash
-npm run test:e2e                    # Playwright end-to-end suite (36 tests)
-node scripts/i18n-parity.mjs        # EN/AR key parity (537 keys)
+npm run test:e2e                    # Playwright end-to-end suite (38 tests)
+node scripts/i18n-parity.mjs        # EN/AR key parity (575 keys)
 ```
 
 ## Contributing
@@ -278,6 +321,7 @@ Released under the [MIT License](./LICENSE).
 - [NISAR Science Users' Handbook](https://dataverse.jpl.nasa.gov/api/access/datafile/97405?gbrecs=true).
 - [ASF DAAC](https://asf.alaska.edu/) for NISAR GCOV/GSLC data.
 - [WorldPop](https://www.worldpop.org/) for population estimates.
+- [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) for the registered-infrastructure counts inside each study window.
 - Built for the **NASA Space Apps Challenge**.
 
 <div align="center">
@@ -307,7 +351,7 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 1. **What problem does it solve, and why?** Disasters increasingly happen under cloud, smoke and darkness, when optical satellites fail. In 2026 NISAR recorded a Nepal slope moving weeks before a flood that killed at least 1,451 people — but no one read the signal in time (ISRO NRSC study, *J. Indian Soc. Remote Sens.*, 2026; ICIMOD synthesis, 13 Oct 2026). Sothis Echo reads it.
 2. **Which NASA data, and how processed?** NISAR L-band GCOV (HH/HV) + GSLC coherence via the Alaska Satellite Facility, per site with exact granules and calibration (10·log10 gamma-0). Change timing = training-free Bayesian change-point + multi-algorithm consensus; baselines and 95% intervals reported.
 3. **How is it different?** Bilingual (EN/AR + RTL), sonification, a single decision index (Echo Index + lead time), and explicit *insufficient* states — an accessible, honest NISAR tool, not just an atlas.
-4. **How tested, with what results?** Reproducible from the committed cache (`scripts/build-*.py`); 34 Playwright e2e tests green; every number traceable to a granule. Where the record is too short, it says *insufficient* rather than guessing.
+4. **How tested, with what results?** Reproducible from the committed cache (`scripts/build-*.py`); 38 Playwright e2e tests (36 passing locally, 2 live-only contract tests skipped without `LIVE_BASE_URL`); every number traceable to a granule. Where the record is too short, it says *insufficient* rather than guessing.
 5. **Next steps?** Operational ingest of each new NISAR granule to auto-update the alert; validated GUNW interferometry for cm displacement; local-language / local-partner expansion. Open-source (MIT) and data-driven, so this is a path, not a rewrite.
 
 ## Meet SARI — the AI guide (ساري)
