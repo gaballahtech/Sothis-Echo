@@ -5,14 +5,14 @@ export const bigsurEcho = {
   "eventDate": "2026-08-25",
   "method": "bayesian-single-changepoint",
   "revisitDays": 12,
-  "nPasses": 10,
+  "nPasses": 11,
   "insufficient": false,
   "onsetDate": "2026-11-14",
   "ciLow": "2026-11-02",
   "ciHigh": "2026-11-14",
-  "confidence": 0.713,
-  "effectSize": 4.766,
-  "echoIndex": 71,
+  "confidence": 0.753,
+  "effectSize": 4.987,
+  "echoIndex": 75,
   "leadDays": -81,
   "withinRevisit": false,
   "timingErrorDays": 81,
@@ -63,10 +63,14 @@ export const bigsurEcho = {
     {
       "date": "2026-11-26",
       "change": 0.17
+    },
+    {
+      "date": "2026-12-08",
+      "change": 0.17
     }
   ],
   "note": {
-    "en": "Training-free Bayesian change-point on the measured NISAR L-band series: the surface first changed at 2026-11-14 (confidence 71%, effect 4.8σ, 10 passes). Recorded event -81 d relative to the event date; uncertainty ±12 d (one revisit).",
-    "ar": "كشف تغيّر بيزي بلا تدريب على سلسلة NISAR المقاسة: تغيّر السطح أولًا في 2026-11-14 (ثقة 71%، أثر 4.8σ، 10 ممرات). الفارق الزمني -81 يومًا عن تاريخ الحدث؛ عدم اليقين ±12 يوم (دورة واحدة)."
+    "en": "Training-free Bayesian change-point on the measured NISAR L-band series: the surface first changed at 2026-11-14 (confidence 75%, effect 5.0σ, 11 passes). Recorded event -81 d relative to the event date; uncertainty ±12 d (one revisit).",
+    "ar": "كشف تغيّر بيزي بلا تدريب على سلسلة NISAR المقاسة: تغيّر السطح أولًا في 2026-11-14 (ثقة 75%، أثر 5.0σ، 11 ممرات). الفارق الزمني -81 يومًا عن تاريخ الحدث؛ عدم اليقين ±12 يوم (دورة واحدة)."
   }
 };
