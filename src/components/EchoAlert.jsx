@@ -50,7 +50,7 @@ function EchoChart({ series, onsetDate, eventDate, insufficient, label, eventLab
       {[lo, (lo + hi) / 2, hi].map((v, i) => (
         <g key={i}>
           <line x1={pad.left} x2={width - pad.right} y1={y(v)} y2={y(v)} stroke="var(--bp-surface-border-color-default)" strokeWidth="1" strokeDasharray={i === 0 ? '' : '2 4'} />
-          <text x={pad.left - 8} y={y(v) + 3} textAnchor="end" fontSize="9" fill="var(--bp-typography-color-muted)">{v.toFixed(2)}</text>
+          <text x={pad.left - 8} y={y(v) + 3} textAnchor="end" fontSize="9" fill="var(--bp-typography-color-muted)">{v.toFixed(1)}</text>
         </g>
       ))}
       {Number.isFinite(eventAt) ? (

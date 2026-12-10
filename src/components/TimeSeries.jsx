@@ -49,17 +49,45 @@ export default function TimeSeries({ embedded = false, siteId }) {
   const siteName = localized(site.name, language);
   const W = 900;
   const H = 260;
-  const pad = { l: 44, r: 16, t: 18, b: 40 };
+  const pad = { l: 52, r: 16, t: 18, b: 40 };
   const innerW = W - pad.l - pad.r;
   const innerH = H - pad.t - pad.b;
 
   const vvValues = series.map((p) => Number(p.vv)).filter(Number.isFinite);
-  const vMin = vvValues.length ? Math.min(...vvValues) : 0;
-  const vMax = vvValues.length ? Math.max(...vvValues) : 1;
-  const vRange = vMax - vMin || 1;
+  const rawMin = vvValues.length ? Math.min(...vvValues) : 0;
+  const rawMax = vvValues.length ? Math.max(...vvValues) : 1;
+  // Expand the domain slightly and enforce a minimum span so the 0.1 dB tick
+  // step never collapses: sites with only two near-equal passes (e.g. a
+  // 0.15 dB range) otherwise repeat labels like -4.1, -4.1, -4.0.
+  let domLo = rawMin;
+  let domHi = rawMax;
+  const padAmt = Math.max((domHi - domLo) * 0.08, 0.04);
+  domLo -= padAmt;
+  domHi += padAmt;
+  if (domHi - domLo < 0.5) {
+    const mid = (domLo + domHi) / 2;
+    domLo = mid - 0.25;
+    domHi = mid + 0.25;
+  }
+  // D3-style "nice" ticks: step is snapped to 1/2/5 × 10^n (never below 0.1),
+  // so one-decimal labels are always distinct.
+  const niceTicks = (start, stop, count = 4) => {
+    const step0 = (stop - start) / count;
+    const power = Math.floor(Math.log10(step0));
+    const error = step0 / 10 ** power;
+    const factor = error >= Math.sqrt(50) ? 10 : error >= Math.sqrt(10) ? 5 : error >= Math.sqrt(2) ? 2 : 1;
+    const step = Math.max(factor * 10 ** power, 0.1);
+    const tLo = Math.floor(start / step) * step;
+    const tHi = Math.ceil(stop / step) * step;
+    const ticks = [];
+    for (let v = tLo; v <= tHi + 1e-9; v += step) ticks.push(Number(v.toFixed(4)));
+    return ticks;
+  };
+  const yTicks = niceTicks(domLo, domHi, 4);
+  const vRange = domHi - domLo;
 
   const x = (i) => pad.l + (series.length === 1 ? innerW / 2 : (i / (series.length - 1)) * innerW);
-  const y = (v) => pad.t + innerH * (1 - (v - vMin) / vRange);
+  const y = (v) => pad.t + innerH * (1 - (v - domLo) / vRange);
 
   const linePath = series
     .map((p, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(Number(p.vv)).toFixed(1)}`)
@@ -127,14 +155,13 @@ export default function TimeSeries({ embedded = false, siteId }) {
             aria-label={t('timeSeries.backscatter')}
             style={{ width: '100%', height: 'auto', display: 'block' }}
           >
-            {[0, 0.25, 0.5, 0.75, 1].map((tick) => {
-              const v = vMin + tick * vRange;
+            {yTicks.map((v) => {
               const yy = y(v);
               return (
-                <g key={tick}>
+                <g key={v}>
                   <line x1={pad.l} x2={W - pad.r} y1={yy} y2={yy} stroke="var(--bp-surface-border-color-default)" strokeDasharray="2 4" />
                   <text x={pad.l - 6} y={yy + 3} textAnchor="end" fontSize="9" fill="var(--bp-typography-color-muted)">
-                    {v.toFixed(0)}
+                    {v.toFixed(1)}
                   </text>
                 </g>
               );

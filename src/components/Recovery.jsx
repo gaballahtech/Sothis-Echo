@@ -27,9 +27,12 @@ function PassChart({ series, eventDate, language }) {
 
   const eventAt = eventDate ? new Date(`${eventDate}T00:00:00Z`).getTime() : points[0].at;
   const values = points.map((pass) => pass.vv);
-  const lo = Math.floor(Math.min(...values) - 1);
-  const hi = Math.ceil(Math.max(...values) + 1);
-  const span = Math.max(1, hi - lo);
+  // Round the domain outward to the nearest 0.5 dB so tick labels stay
+  // distinct at one decimal (integer rounding repeated values on narrow ranges).
+  const roundToHalf = (v, dir) => dir < 0 ? Math.floor(v * 2) / 2 : Math.ceil(v * 2) / 2;
+  const lo = roundToHalf(Math.min(...values) - 0.25, -1);
+  const hi = roundToHalf(Math.max(...values) + 0.25, 1);
+  const span = Math.max(0.5, hi - lo);
   const first = Math.min(points[0].at, eventAt);
   const last = Math.max(points[points.length - 1].at, eventAt);
   const width = 720;
@@ -53,7 +56,7 @@ function PassChart({ series, eventDate, language }) {
     <svg viewBox={`0 0 ${width} ${height}`} className="recovery-chart" role="img" aria-label={summary} dir="ltr">
       <title>{label}</title>
       <desc>{summary}</desc>
-      {[lo, Math.round((lo + hi) / 2), hi].map((value, index) => (
+      {[lo, (lo + hi) / 2, hi].map((value, index) => (
         <g key={value}>
           <line
             x1={pad.left}
@@ -65,7 +68,7 @@ function PassChart({ series, eventDate, language }) {
             strokeDasharray={index === 0 ? '' : '2 4'}
           />
           <text x={pad.left - 8} y={y(value) + 3} textAnchor="end" fontSize="9" fill="var(--bp-typography-color-muted)">
-            {value}
+            {value.toFixed(1)}
           </text>
         </g>
       ))}
