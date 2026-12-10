@@ -170,7 +170,7 @@ export default function AtlasSection() {
               <TimeSliderMap site={selectedMeasured} language={language} />
             </Panel>
           ) : (
-            <AtlasMap selectedId={selectedId} onSelect={choose} />
+            <AtlasMap selectedId={selectedId} onSelect={choose} onOpenCaseFile={activate} />
           )}
         </div>
 

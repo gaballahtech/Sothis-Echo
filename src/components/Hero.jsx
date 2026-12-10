@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Button } from '@blueprintjs/core';
+import { AnchorButton, Button } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
@@ -99,7 +99,7 @@ export default function Hero() {
           <div className="hero-actions">
             <Button intent="primary" icon="layers" text={t('hero.ctaSee')} onClick={() => go('atlas')} />
             <Button variant="outlined" icon="play" text={t('hero.ctaDemo')} onClick={playDemo} />
-            <Button
+            <AnchorButton
               variant="outlined"
               icon={<GitHubMark size={16} />}
               text={t('hero.ctaGithub')}

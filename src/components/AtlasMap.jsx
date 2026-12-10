@@ -45,7 +45,7 @@ function FlyTo({ site, selectedId }) {
   return null;
 }
 
-export default function AtlasMap({ selectedId, onSelect }) {
+export default function AtlasMap({ selectedId, onSelect, onOpenCaseFile }) {
   const { t, i18n } = useTranslation();
   const language = i18n.language;
   const selected = atlasSites.find((site) => site.id === selectedId) || null;
@@ -111,6 +111,19 @@ export default function AtlasMap({ selectedId, onSelect }) {
                     {measured ? t('atlas.measured') : t('atlas.storyOnly')}
                   </div>
                   {measured ? <div className="micro">{t('atlas.clickToOpen')}</div> : null}
+                  {measured && onOpenCaseFile ? (
+                    <button
+                      type="button"
+                      className="atlas-popup-open"
+                      data-testid={`atlas-popup-open-${site.id}`}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        onOpenCaseFile(site);
+                      }}
+                    >
+                      {t('atlas.openCaseFile')}
+                    </button>
+                  ) : null}
                 </div>
               </Popup>
             </CircleMarker>
