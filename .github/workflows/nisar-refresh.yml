@@ -1,0 +1,199 @@
+name: NISAR refresh
+
+# Architecture and safety model:
+# - Cheap daily ASF check only. If no newer post-event pass exists on the
+#   recorded best track, the run exits without changing files.
+# - If new data exists, rebuild the existing committed artifacts from the
+#   existing builders, validate them, run site gates, bump SITE_DATA_VERSION,
+#   then commit and push directly to main. Vercel deploys that commit.
+# - Any failure before commit leaves the last known-good data untouched.
+# Secret required: EARTHDATA_TOKEN in GitHub repository secrets.
+
+on:
+  schedule:
+    # Daily at 06:17 UTC (deliberately off the hour to reduce ASF/API contention).
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild even if the checker reports no new pass (still validated)'
+        required: false
+        type: boolean
+        default: false
+      only:
+        description: 'Optional single site id (blank = all nine)'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nisar-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+      # Rolling windows avoid a hard-coded 2026 year-end. Builders retain
+      # their historical defaults when these are unset locally.
+      ASF_START: '2026-01-01T00:00:00Z'
+      ASF_END: '2027-12-31T23:59:59Z'
+      ASF_START_DATE: '2026-05-01'
+      ASF_END_DATE: '2027-12-31'
+      LENS_GSLC: '1'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require Earthdata token
+        shell: bash
+        run: |
+          if [ -z "${EARTHDATA_TOKEN:-}" ]; then
+            echo '::error::EARTHDATA_TOKEN secret is missing. Add it under Settings > Secrets and variables > Actions.'
+            exit 1
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements-nisar.txt
+
+      - name: Install NISAR builder dependencies
+        run: python -m pip install --disable-pip-version-check -r scripts/requirements-nisar.txt
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Check for newer NISAR passes
+        id: check
+        shell: bash
+        run: |
+          set +e
+          if [ -n "${{ inputs.only }}" ]; then
+            python scripts/check-new-passes.py --site "${{ inputs.only }}" --json /tmp/nisar-refresh-report.json
+          else
+            python scripts/check-new-passes.py --json /tmp/nisar-refresh-report.json
+          fi
+          code=$?
+          set -e
+          cat /tmp/nisar-refresh-report.json
+          if [ "$code" -eq 0 ]; then
+            echo 'has_new=true' >> "$GITHUB_OUTPUT"
+          elif [ "$code" -eq 3 ]; then
+            echo 'has_new=false' >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::New-pass checker failed with exit code $code"
+            exit 1
+          fi
+          if [ "${{ inputs.force }}" = 'true' ]; then
+            echo 'has_new=true' >> "$GITHUB_OUTPUT"
+            echo 'Forced rebuild requested via workflow_dispatch.'
+          fi
+
+      - name: Install Node dependencies
+        if: steps.check.outputs.has_new == 'true'
+        run: npm ci
+
+      - name: Rebuild NISAR snapshots
+        if: steps.check.outputs.has_new == 'true'
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.only }}" ]; then
+            NISAR_ONLY="${{ inputs.only }}" python scripts/build-nisar-snapshots.py
+          else
+            python scripts/build-nisar-snapshots.py
+          fi
+
+      - name: Rebuild recovery series
+        if: steps.check.outputs.has_new == 'true'
+        shell: bash
+        run: |
+          mkdir -p /tmp/kilo
+          if [ -n "${{ inputs.only }}" ]; then
+            # The recovery builder currently processes all sites in one raw
+            # file; NISAR_ONLY support exists in its main(), so scope it.
+            NISAR_ONLY="${{ inputs.only }}" python scripts/build-nisar-recovery.py
+          else
+            python scripts/build-nisar-recovery.py
+          fi
+          python scripts/finalize-nisar-recovery.py
+
+      - name: Rebuild lenses and echo alerts
+        if: steps.check.outputs.has_new == 'true'
+        shell: bash
+        run: |
+          # build-lenses builds ONE site per invocation (positional arg or
+          # LENS_SITE env, default bigsur), so loop the fixed nine-site list.
+          # A site without a lenses entry fails loudly instead of being
+          # silently skipped, which is the safe behaviour for automation.
+          if [ -n "${{ inputs.only }}" ]; then
+            LENS_SITE="${{ inputs.only }}" python scripts/build-lenses.py "${{ inputs.only }}"
+          else
+            for site in sundarbans bigsur greece limpopo kilauea cantzama mexico brazil alps; do
+              echo "=== lenses: $site ==="
+              python scripts/build-lenses.py "$site"
+            done
+          fi
+          python scripts/build-echo-alert.py
+          python scripts/build-nisar-manifest.py
+
+      - name: Validate generated NISAR artifacts
+        if: steps.check.outputs.has_new == 'true'
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.only }}" ]; then
+            python scripts/validate-nisar-refresh.py --sites "${{ inputs.only }}"
+          else
+            python scripts/validate-nisar-refresh.py
+          fi
+
+      - name: Bump site data version
+        if: steps.check.outputs.has_new == 'true'
+        run: python scripts/bump-site-version.py
+
+      - name: Run site parity gate
+        if: steps.check.outputs.has_new == 'true'
+        run: node scripts/i18n-parity.mjs
+
+      - name: Build site
+        if: steps.check.outputs.has_new == 'true'
+        run: npm run build
+
+      - name: Run E2E gate
+        if: steps.check.outputs.has_new == 'true'
+        run: npm run test:e2e
+
+      - name: Commit and push refreshed NISAR data
+        if: steps.check.outputs.has_new == 'true'
+        shell: bash
+        run: |
+          if git diff --quiet && git diff --cached --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo 'No file changes after rebuild; nothing to commit.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add server/cache/nisar src/data/echoAlerts.js src/data/sites.js
+          DATE=$(date -u +%F)
+          git commit -m "Refresh NISAR snapshots ($DATE)" -m "Automated refresh from the scheduled NISAR workflow after new-pass detection and validation gates."
+          git push origin HEAD:main
+
+      - name: No new pass summary
+        if: steps.check.outputs.has_new != 'true'
+        shell: bash
+        run: |
+          echo 'No newer post-event NISAR pass was detected on the recorded best tracks.'
+          echo 'No files were changed and no commit was created.'

@@ -33,8 +33,12 @@ if 'bigsur' in bns.SITES:
     bns.SITES['bigsur']['coords'] = (35.9774, -121.4994)
 
 KIND = {'sundarbans': 'wetland', 'bigsur': 'wildfire', 'greece': 'wildfire', 'limpopo': 'wetland', 'kilauea': 'volcano', 'cantzama': 'landslide', 'mexico': 'subsidence', 'brazil': 'deforestation', 'alps': 'glacier'}
-START = '2026-05-01'
-END = '2026-12-31'
+START = os.environ.get('ASF_START_DATE', '2026-05-01')
+END = os.environ.get('ASF_END_DATE', '2026-12-31')
+# The recovery builder historically accumulated every site into one raw JSON
+# file. Automation may scope a forced/manual run to one site; the raw file is
+# then merged with any existing raw file so other sites are never erased.
+NISAR_ONLY = os.environ.get('NISAR_ONLY', '').strip() or None
 
 
 def log(*args):
@@ -69,7 +73,7 @@ def read_pass(r, best_track, bbox):
 
 def main():
     os.makedirs(CACHE, exist_ok=True)
-    only = os.environ.get('NISAR_ONLY')
+    only = NISAR_ONLY
     site_ids = [only] if only else list(bns.SITES)
     results = {}
 
@@ -100,14 +104,20 @@ def main():
         log(site_id, 'track', best_track, 'passes', len(passes))
 
         # A recovery needs a baseline (last few pre-event passes) plus the
-        # post-event passes. Drop old pre-event passes to keep the read cheap.
+        # post-event passes. Keep the first 8 post passes (the drop and early
+        # recovery) AND always append the newest post pass, so a later
+        # automated refresh actually extends the curve instead of stopping
+        # at the 8th pass forever. The tail is de-duplicated by date.
         def is_post(r):
             return time.mktime(time.strptime(r['startTime'][:10], '%Y-%m-%d')) > event_ms
 
         pre = [r for r in passes if not is_post(r)]
         post = [r for r in passes if is_post(r)]
-        passes = pre[-3:] + post[:8]
-        log(site_id, 'using', len(passes), 'passes (', len(pre[-3:]), 'pre +', len(post[:8]), 'post )')
+        chosen_tail = list(post[:8])
+        if post and post[-1] not in chosen_tail:
+            chosen_tail.append(post[-1])
+        passes = pre[-3:] + chosen_tail
+        log(site_id, 'using', len(passes), 'passes (', len(pre[-3:]), 'pre +', len(chosen_tail), 'post )')
 
         with ThreadPoolExecutor(max_workers=4) as pool:
             series = list(pool.map(lambda r: read_pass(r, best_track, bbox), passes))
@@ -115,7 +125,18 @@ def main():
 
         results[site_id] = {'eventDate': site['eventDate'], 'track': best_track, 'kind': KIND[site_id], 'passes': series}
 
-    with open(os.path.join('/tmp/kilo', 'recovery-raw.json'), 'w', encoding='utf-8') as handle:
+    raw_path = os.path.join('/tmp/kilo', 'recovery-raw.json')
+    if NISAR_ONLY and os.path.exists(raw_path):
+        try:
+            with open(raw_path, encoding='utf-8') as handle:
+                previous = json.load(handle)
+            if isinstance(previous, dict):
+                previous.update(results)
+                results = previous
+        except Exception as exc:  # noqa: BLE001
+            log('warning: could not merge previous recovery raw file:', exc)
+    os.makedirs(os.path.dirname(raw_path), exist_ok=True)
+    with open(raw_path, 'w', encoding='utf-8') as handle:
         json.dump(results, handle, indent=2)
     log('wrote /tmp/kilo/recovery-raw.json')
 

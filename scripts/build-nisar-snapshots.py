@@ -169,10 +169,17 @@ def log(*args):
 
 
 def token():
-    for line in open(os.path.join(ROOT, '.env.local'), encoding='utf-8'):
-        if line.startswith('EARTHDATA_TOKEN='):
-            return line.split('=', 1)[1].strip()
-    raise SystemExit('EARTHDATA_TOKEN missing from .env.local')
+    # Prefer the environment (GitHub Actions secret) so automation needs no
+    # local .env.local file; fall back to it for local runs.
+    env_token = os.environ.get('EARTHDATA_TOKEN', '').strip()
+    if env_token:
+        return env_token
+    env_path = os.path.join(ROOT, '.env.local')
+    if os.path.exists(env_path):
+        for line in open(env_path, encoding='utf-8'):
+            if line.startswith('EARTHDATA_TOKEN='):
+                return line.split('=', 1)[1].strip()
+    raise SystemExit('EARTHDATA_TOKEN missing (env var or .env.local)')
 
 
 def granule_date(name):
@@ -194,8 +201,8 @@ def asf_granules(wkt):
         'dataset': 'NISAR',
         'processingLevel': 'GCOV',
         'intersectsWith': wkt,
-        'start': '2026-01-01T00:00:00Z',
-        'end': '2026-12-31T23:59:59Z',
+        'start': os.environ.get('ASF_START', '2026-01-01T00:00:00Z'),
+        'end': os.environ.get('ASF_END', '2026-12-31T23:59:59Z'),
         'output': 'json',
         'maxResults': 500,
     })

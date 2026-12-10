@@ -1,0 +1,5 @@
+fsspec>=2024.10
+h5py>=3.11
+numpy>=1.26
+Pillow>=10.4
+pyproj>=3.6
