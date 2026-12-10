@@ -274,7 +274,7 @@ src/
   services/        sonifier, recovery maths (+ future extension), granule decoder, GeoJSON export, API adapter (cached)
   context/         language, theme, site data, case-file / compare state
   components/      one section per idea + CaseFileOverlay (full-screen dossier + compare) + GranuleId popover
-  i18n/            English + Arabic UI strings (575 keys, parity-checked)
+  i18n/            English + Arabic UI strings (581 keys, parity-checked)
 server/
   api.mjs          HTTP router (study areas, lenses, explain, rapid-response, ask)
   nisar.mjs        NISAR snapshot/lens access (driven by a generated manifest)
@@ -284,6 +284,9 @@ server/
   ai.mjs           multi-provider LLM fallback chain (Gemini → Cohere → OpenRouter)
   cache/nisar/     committed real-granule snapshots + auto-generated manifest.mjs
 scripts/
+  check-new-passes.py       daily ASF check for newer post-event passes (no HDF5 reads)
+  validate-nisar-refresh.py automated gates for regenerated artifacts (dates, granules, dB, sizes, manifest)
+  bump-site-version.py      increments SITE_DATA_VERSION after a successful refresh
   build-lenses.py           GCOV/GSLC lens builder
   build-nisar-snapshots.py  NISAR GCOV cards + change stats
   build-nisar-recovery.py   recovery-curve fit from real passes
@@ -301,7 +304,7 @@ The visual system is built on Blueprint.js with zero-radius panes and monospace 
 
 ```bash
 npm run test:e2e                    # Playwright end-to-end suite (38 tests)
-node scripts/i18n-parity.mjs        # EN/AR key parity (575 keys)
+node scripts/i18n-parity.mjs        # EN/AR key parity (581 keys)
 ```
 
 ## Contributing
@@ -358,7 +361,7 @@ Every interface and content decision in Sothis Echo is grounded in published NAS
 2. **Which NASA data, and how processed?** NISAR L-band GCOV (HH/HV) + GSLC coherence via the Alaska Satellite Facility, per site with exact granules and calibration (10·log10 gamma-0). Change timing = training-free Bayesian change-point + multi-algorithm consensus; baselines and 95% intervals reported.
 3. **How is it different?** Bilingual (EN/AR + RTL), sonification, a single decision index (Echo Index + lead time), and explicit *insufficient* states — an accessible, honest NISAR tool, not just an atlas.
 4. **How tested, with what results?** Reproducible from the committed cache (`scripts/build-*.py`); 38 Playwright e2e tests (36 passing locally, 2 live-only contract tests skipped without `LIVE_BASE_URL`); every number traceable to a granule. Where the record is too short, it says *insufficient* rather than guessing.
-5. **Next steps?** Operational ingest of each new NISAR granule to auto-update the alert; validated GUNW interferometry for cm displacement; local-language / local-partner expansion. Open-source (MIT) and data-driven, so this is a path, not a rewrite.
+5. **Next steps?** The daily automated ingest is already live (new-pass detection → rebuild → validation → version bump → gated publish). Next: validated GUNW interferometry for cm displacement; local-language / local-partner expansion. Open-source (MIT) and data-driven, so this is a path, not a rewrite.
 
 ## Meet SARI — the AI guide (ساري)
 

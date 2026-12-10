@@ -30,9 +30,17 @@ Calibrated NISAR HH/HV backscatter needs Harmony + an Earthdata token. Set
 off by default because Harmony processing can be slow/queued. When it succeeds,
 measured values and the series come from NISAR GCOV HHHH/HVHV GeoTIFFs.
 
+## Committed NISAR snapshots (default quantitative path)
+
+The bundled numeric series served by `/api/study-areas` comes primarily from the
+**committed NISAR GCOV snapshots** in `server/cache/nisar/` (calibrated HH/HV,
+recovery, Echo and lens artifacts). GitHub Actions refreshes those artifacts
+daily when ASF publishes a newer pass; the page itself does not fetch HDF5 on
+load. The Sentinel-1 fallback below is retained only for the labelled live path.
+
 ## Real Sentinel-1 data (quantitative fallback)
 
-The numeric series in `/api/study-areas` is built from **real Sentinel-1 GRD** scenes:
+The labelled live numeric fallback in `/api/study-areas` is built from **real Sentinel-1 GRD** scenes:
 
 - [Earth Search STAC](https://earth-search.aws.element84.com/v1) finds scenes
   around each study area's event date.

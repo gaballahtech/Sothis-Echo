@@ -238,7 +238,7 @@ const en = {
       '|ΔdB| ≥ {{threshold}} dB on aligned HH grids, same track/frame · mean ΔHH {{mean}} dB · {{valid}}% valid pixels',
     changeStatsUnavailable: 'Calibrated change statistics are not available for this site right now.',
     changeStatsSnapshot:
-      'Precomputed from a verified NISAR GCOV run on {{date}}; Harmony is not queried on this page load.',
+      'Committed snapshot from the verified NISAR GCOV run on {{date}}, refreshed by the automated daily pipeline; nothing is fetched live on this page load.',
   },
   sound: {
     title: 'See and hear the surface dance',
@@ -656,7 +656,7 @@ subtitle:
       'For {{site}}, the change-timing method is confident only where the radar step is clearly above the noise; otherwise it honestly reports insufficient. The cross-site detectability matrix shows, per hazard, where NISAR L-band amplitude can and cannot time a change — no fabricated dates.',
     pathTitle: 'What it would take to make it real',
     pathBody:
-      'Operational ingest of each new NISAR granule to auto-update the change-timing alert; validated GUNW interferometry for centimetre-scale displacement; and local-language / local-partner expansion. The architecture is already data-driven and open-source, so this is a path, not a rewrite.',
+      'The daily automated ingest is already live: new NISAR passes are detected, rebuilt, validated and published without manual steps. Next: validated GUNW interferometry for centimetre-scale displacement, and local-language / local-partner expansion. The architecture is data-driven and open-source, so this is a path, not a rewrite.',
     accessTitle: 'Accessible by design',
     accessSonify: 'Sonification — hear the change, not only see it (for blind and low-vision users).',
     accessBilingual: 'Bilingual English / Arabic with full right-to-left support.',
@@ -681,7 +681,7 @@ subtitle:
       'Change timing = training-free Bayesian single-change-point (uniform prior, step-robust noise) with a multi-algorithm consensus (Bayesian, binary segmentation, window-sliding, bottom-up) and an honest 95% interval. Baselines (threshold, midpoint) are shown for comparison.',
     reproTitle: 'Reproducible',
     reproBody:
-      'Everything is regenerated from the committed cache with scripts/build-nisar-snapshots.py, build-lenses.py, build-echo-alert.py and build-nisar-manifest.py. Open-source (MIT).',
+      'Everything is regenerated from real ASF granules with scripts/build-nisar-snapshots.py, build-lenses.py, build-nisar-recovery.py, build-echo-alert.py and build-nisar-manifest.py — checked daily by GitHub Actions (check-new-passes.py), validated, version-bumped and published only after parity, build and E2E gates pass. Open-source (MIT).',
     citeTitle: 'References',
   },
   demo: {
@@ -1078,7 +1078,7 @@ radarCaptionSentinel:
       '|ΔdB| ≥ {{threshold}} ديسيبل على شبكات HH المتوائمة، المسار والإطار نفسيهما · متوسط ΔHH {{mean}} ديسيبل · {{valid}}% بكسلات صالحة',
     changeStatsUnavailable: 'إحصاءات التغيّر المُعايَرة غير متاحة لهذا الموقع الآن.',
     changeStatsSnapshot:
-      'محسوبة مسبقًا من تشغيل نيسار GCOV موثّق بتاريخ {{date}}؛ ولا يُستعلم Harmony عند تحميل الصفحة.',
+      'لقطة ملتزمة من تشغيل نيسار GCOV الموثّق بتاريخ {{date}}، تُحدَّث بخط الأتمتة اليومي؛ ولا يُجلب شيء حي عند تحميل الصفحة.',
   },
   sound: {
     title: 'شاهد واسمع سطح الأرض يرقص',
@@ -1493,7 +1493,7 @@ radarCaptionSentinel:
       'لموقع {{site}}، طريقة توقيت التغير واثقة فقط عندما تكون خطوة الرادار أعلى بوضوح من الضوضاء؛ وإلا تُبلّغ بصدق «غير كافٍ». مصفوفة القابلية عبر المواقع تُظهر، لكل خطر، أين يمكن لنيسار (نطاق L) أن يوقّت التغيّر وأين لا — دون تواريخ مُختلقة.',
     pathTitle: 'ما الذي يتطلبه ليصبح حقيقيًا',
     pathBody:
-      'استيعاب تشغيلي لكل مرور نيسار جديد لتحديث إنذار توقيت التغير تلقائيًا؛ وقياس تداخل GUNW متحقق بدقة السنتيمتر؛ وتوسّع بلغات وشركاء محليين. البنية بالفعل مدفوعة بالبيانات ومفتوحة المصدر، فهذا طريق لا إعادة كتابة.',
+      'الاستيعاب اليومي المؤتمت شغال فعلًا: مرورات نيسار الجديدة تُكتشف وتُعاد بناؤها وتُتحقق منها وتُنشَر من غير خطوات يدوية. الجاي: قياس تداخل GUNW متحقق بدقة السنتيمتر، وتوسّع بلغات وشركاء محليين. البنية مدفوعة بالبيانات ومفتوحة المصدر، فهذا طريق لا إعادة كتابة.',
     accessTitle: 'مصمّم للوصول للجميع',
     accessSonify: 'تحويل البيانات إلى صوت — اسمع التغيّر ولا تراه فقط (للمكفوفين وضعاف البصر).',
     accessBilingual: 'ثنائي اللغة إنجليزي/عربي مع دعم كامل للكتابة من اليمين إلى اليسار.',
@@ -1518,7 +1518,7 @@ radarCaptionSentinel:
       'توقيت التغيير = كشف تغيّر بيزي بلا تدريب (توزيع أولي منتظم، ضوضاء مقاومة للخطوة) مع توافق متعدد الخوارزميات (بيزي، تقسيم ثنائي، نافذة منزلقة، من الأسفل للأعلى) وفاصل 95% صادق. تُعرض خطوط الأساس (عتبة، منتصف) للمقارنة.',
     reproTitle: 'قابلية التكرار',
     reproBody:
-      'كل شيء يُعاد توليده من الكاش الملتزم عبر build-nisar-snapshots.py وbuild-lenses.py وbuild-echo-alert.py وbuild-nisar-manifest.py. مفتوح المصدر (MIT).',
+      'كل شيء يُعاد توليده من مرورات ASF الحقيقية عبر build-nisar-snapshots.py وbuild-lenses.py وbuild-nisar-recovery.py وbuild-echo-alert.py وbuild-nisar-manifest.py — ويُفحص يوميًا بـGitHub Actions (check-new-passes.py) ويُتحقق منه وتُرفع نسخته ولا يُنشر إلا بعد بوابات التكافؤ والبناء والاختبارات. مفتوح المصدر (MIT).',
     citeTitle: 'المراجع',
   },
   demo: {
