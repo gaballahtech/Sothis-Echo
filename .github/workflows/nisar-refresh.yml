@@ -130,6 +130,10 @@ jobs:
             python scripts/build-nisar-recovery.py
           fi
           python scripts/finalize-nisar-recovery.py
+          # Re-fit the parametric recovery model onto the fresh measured points.
+          # Without this the automated finalize step strips the `model` block,
+          # which silently disables the future-extension toggle in the UI.
+          python scripts/fit-recovery-models.py
 
       - name: Rebuild lenses and echo alerts
         if: steps.check.outputs.has_new == 'true'
