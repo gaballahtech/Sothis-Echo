@@ -19,7 +19,7 @@
  * Central Vietnam flood and the 2026 Big Sur (California) megafire.
  */
 
-export const SITE_DATA_VERSION = '2026.11-real.3';
+export const SITE_DATA_VERSION = '2026.11-real.4';
 
 export const studyAreas = [
   {
