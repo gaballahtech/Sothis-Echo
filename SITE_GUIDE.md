@@ -23,7 +23,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build (~2-4s)
 npm run preview  # preview build
-npx playwright test   # e2e (9 tests)
+npx playwright test   # e2e (38 tests)
 ```
 
 No API key required for the demo. To connect a backend:

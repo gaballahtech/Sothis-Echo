@@ -4,6 +4,10 @@ Scope: server/api.mjs, server/nisar.mjs, .env.example
 Method: static read of the routes actually registered in server/api.mjs; no
 guesses about endpoints that do not exist.
 
+STATUS NOTE (added after the report): point-in-time snapshot. The /api/search
+caveat below still holds (demo filter, UI never calls it); the geotiff/analyze
+limits still hold. Current behaviour is in README.md / SITE_GUIDE.md.
+
 ===========================================================================
 1. HONEST STATUS OF THE ENDPOINTS NAMED IN THE BRIEF
 ===========================================================================

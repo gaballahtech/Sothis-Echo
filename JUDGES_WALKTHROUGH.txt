@@ -22,7 +22,7 @@ TABLE OF CONTENTS
  6. The backend API (every endpoint, in detail)
  7. The AI assistant (SARI) — full mechanics
  8. Build & data-generation scripts (Python pipelines)
- 9. Internationalization (English + Arabic, 537 keys, RTL)
+ 9. Internationalization (English + Arabic, 581 keys, RTL)
 10. Design system (Blueprint.js, zero-radius, monospace accents)
 11. Testing & quality gates
 12. Deployment (Vercel serverless)
@@ -108,10 +108,10 @@ DATA / PYTHON PIPELINES
                         GeoTIFF/COG windows and compute statistics.
 
 QUALITY
-- Playwright          — end-to-end browser tests (36 tests) that drive the real
+- Playwright          — end-to-end browser tests (38 tests) that drive the real
                         built app and assert behaviour.
 - A custom Node script (scripts/i18n-parity.mjs) — fails the build if English and
-                        Arabic key sets diverge (they currently match at 537 keys).
+                        Arabic key sets diverge (they currently match at 581 keys).
 
 ================================================================================
 3. HIGH-LEVEL ARCHITECTURE (how data flows)
@@ -265,8 +265,8 @@ HOW:  A custom CompareSlider component renders two overlaid images clipped by a
 --------------------------------------------------------------------------------
 5.4 STUDY AREAS  ("One change, two rhythms")
 --------------------------------------------------------------------------------
-WHAT: The core data section for the two measured sites (Central Vietnam flood and
-      Big Sur megafire). It has site tabs, before/after cards, a change map, a dB
+WHAT: The core data section for the nine measured sites (Big Sur, Sundarbans,
+      Vietnam, Limpopo, Kīlauea, Cantzama, Mexico, Brazil, Alps). It has site tabs, before/after cards, a change map, a dB
       measurement panel, a swipe comparison, a "reading the signal" explainer, and a
       full observation ledger table.
 WHY:  Lets the visitor compare how the SAME physical event type looks different in
@@ -396,11 +396,11 @@ WHAT: A curated world map (inline SVG, with a Leaflet-powered interactive view) 
       NISAR-relevant change sites across five continents, coloured by change type
       (flood, wildfire, glacier, volcano, deforestation, subsidence, oil spill, crop,
       earthquake). Clicking a place opens its study area or a field-guide card.
-WHY:  Places the two measured sites in a global context and teaches the breadth of
+WHY:  Places the nine measured sites in a global context and teaches the breadth of
       what radar can monitor.
 HOW:  The map is inline SVG (no mapping library for the stylised view) plus an
       optional Leaflet map for pan/zoom. Sites carry a 'maturity':
-  - 'lens'  → measured from real NISAR lenses (Big Sur, Central Vietnam).
+  - 'lens'  → measured from real NISAR lenses (the nine measured sites).
   - 'story' → a field-guide explainer (what happened / why radar sees it / what
     NISAR measures / local impact), clearly labelled as an explainer, never a
     fabricated measurement.
@@ -523,7 +523,7 @@ REACT CONTEXT (app-wide state)
 - Public/Researcher mode context — toggles the depth of the technical detail.
 
 DATA & SERVICE MODULES (the model layer)
-- src/data/sites.js — the two measured study areas: metadata, before/after states,
+- src/data/sites.js — the nine measured study areas: metadata, before/after states,
   the calibrated series, provenance, and the per-site impact/interpretation text.
 - src/data/atlas.js — the global atlas sites (measured 'lens' + 'story' explainers)
   with coords, change type, summary, and the what/why-radar/what-NISAR-measures
@@ -666,18 +666,18 @@ scripts/find-scar-center.py
   - Utility to locate the burn-scar centre used when cropping.
 
 scripts/i18n-parity.mjs
-  - Node script that fails if English and Arabic key sets diverge (currently 537 keys each).
+  - Node script that fails if English and Arabic key sets diverge (currently 581 keys each).
 
 Environment: these scripts use a Python virtualenv (.venv-nisar) with rasterio /
 numpy and the NASA Earthdata token (EARTHDATA_TOKEN in .env.local) to download
 granules.
 
 ================================================================================
-9. INTERNATIONALIZATION (English + Arabic, 537 keys, RTL)
+9. INTERNATIONALIZATION (English + Arabic, 581 keys, RTL)
 ================================================================================
 
 - i18next + react-i18next with two resources: en and ar.
-- 537 keys per language, verified identical by scripts/i18n-parity.mjs.
+- 581 keys per language, verified identical by scripts/i18n-parity.mjs.
 - The whole layout mirrors for Arabic (dir="rtl"): the layout, the chat bubbles,
   the site-choice rows and the tables all flip correctly (covered by an e2e test).
 - Numbers use Western digits in both languages for scientific consistency; dates
@@ -706,7 +706,7 @@ granules.
 11. TESTING & QUALITY GATES
 ================================================================================
 
-- Playwright end-to-end suite (npm run test:e2e): 36 tests across
+- Playwright end-to-end suite (npm run test:e2e): 38 tests across
   app.spec.js, jewels.spec.js, blueprint.spec.js, live.spec.js. They drive the
   real built app and assert: the compare slider responds to keyboard/pointer; the
   sonification starts/stops; the detective game scores five rounds and resets; the
@@ -716,7 +716,7 @@ granules.
   pins and list; Lenses/Explain/Rapid-response show honest offline notices; the
   atlas switches the study area everywhere; the atlas renders in Arabic without
   errors; Arabic flips the ledger columns and right-aligns headers/cells.
-- i18n parity check (scripts/i18n-parity.mjs): 537 keys match between EN and AR.
+- i18n parity check (scripts/i18n-parity.mjs): 581 keys match between EN and AR.
 - Production build (vite build) must pass.
 - All of the above run before/at deploy.
 

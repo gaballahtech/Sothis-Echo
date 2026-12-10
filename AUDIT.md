@@ -1,9 +1,10 @@
 # Sothis Echo — Audit & Readiness Review
 
-> Status note (Nov 2026): the backend now ships in `server/` and serves real
-> Sentinel-1 GRD and NISAR browse data on Vercel. This document is retained as a
-> point-in-time review of the frontend; current behaviour is documented in
-> `README.md` and `SITE_GUIDE.md`.
+> Status note (Nov 2026, updated Dec 2026): the backend ships in `server/`.
+> This is a **point-in-time** review of the early two-site frontend — every
+> "2 sites" / scorecard figure below is historical. The current product
+> measures **nine** NISAR sites (581 i18n keys, 38 Playwright tests); see
+> `README.md` and `SITE_GUIDE.md` for current behaviour.
 
 > Perspective: auditor (not developer). Reviewed against the **2026 NASA Space Apps Challenge — "Dancing with SAR / NISAR"** brief (Advanced · Earth Science) and the repository's own `BACKEND_API_SPEC.md`. Goal: maximise judging score and leave the frontend ready for the backend my teammate will build.
 

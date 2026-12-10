@@ -1,5 +1,11 @@
 # Sothis Echo — Backend API Contract
 
+> **Historical contract note (Nov 2026).** This spec describes the original
+> frontend/backend split. The shipped product now serves bundled real NISAR
+> snapshots from `server/cache/nisar/` (see `README.md` for the current
+> source of truth); endpoints below that no longer match the running
+> `server/api.mjs` are retained for history only.
+
 > Frontend status: **backend-ready**. With `VITE_API_BASE_URL` unset the app makes
 > **zero network requests** and renders the bundled illustrative dataset
 > (`source: "local"`). With a base URL it tries the API first, validates the
