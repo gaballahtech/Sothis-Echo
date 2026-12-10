@@ -1828,6 +1828,41 @@ li,
   box-shadow: none;
 }
 
+/* Tables must scroll sideways inside their panel instead of being clipped:
+   the Blueprint grid lays cells out at fixed pixel widths and the app-panel
+   has overflow:hidden, so without a scroll owner the right-hand columns
+   (or the leading ones in RTL) simply vanish. */
+.casefile-single-body .table-shell,
+.casefile-single-body .table-shell .table-ltr {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+.casefile-single-body .table-shell {
+  min-width: 0;
+}
+
+/* HTML tables inside the case file (measurements, contrast): keep cell
+   text on one line and let the panel scroll, instead of squeezing cells
+   into a narrow column or cutting them off. */
+.casefile-single-body .card-pad {
+  min-width: 0;
+}
+
+.casefile-single-body table.bp6-html-table {
+  white-space: nowrap;
+}
+
+.casefile-single-body table.bp6-html-table th,
+.casefile-single-body table.bp6-html-table td {
+  white-space: nowrap;
+}
+
+.casefile-single-body .card-pad:has(> table.bp6-html-table) {
+  overflow-x: auto;
+}
+
 .observations-table {
   height: 100%;
 }
@@ -4500,4 +4535,34 @@ button, a, .term, .bp6-button, input { touch-action: manipulation; }
   [dir='rtl'] .hero-media {
     background-position: 36% top;
   }
+}
+
+/* The observation ledger panel can be narrower than the Blueprint grid's
+   fixed columns (858px). Let the grid wrapper scroll horizontally instead
+   of clipping the right-hand columns (leading ones in RTL). */
+.table-shell .table-ltr {
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 100%;
+  max-width: 100%;
+}
+
+.casefile-single-body .table-shell {
+  overflow: hidden; /* the .table-ltr wrapper owns the scroll */
+}
+
+/* Inside the case file the ledger sits in a two-column split; keep tall
+   pass lists from stretching the preview column. */
+.casefile-single-body .table-shell {
+  max-width: 100%;
+}
+
+.casefile-single-body .split-even > .app-panel,
+.casefile-single-body .split-even > * {
+  min-width: 0;
+}
+
+.casefile-single-body table.bp6-html-table {
+  width: max-content;
+  min-width: 100%;
 }

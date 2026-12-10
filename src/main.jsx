@@ -12,9 +12,12 @@ import './index.css';
 FocusStyleManager.onlyShowFocusOnTabs();
 
 // Privacy-friendly Vercel Web Analytics + Speed Insights (free on Hobby).
-// No-op outside Vercel / when not enabled in the dashboard.
-inject();
-injectSpeedInsights();
+// Production only: outside Vercel the injected /_vercel/* scripts 404
+// (noisy console errors locally and in E2E), so guard on DEV.
+if (!import.meta.env.DEV) {
+  inject();
+  injectSpeedInsights();
+}
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
