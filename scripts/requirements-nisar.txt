@@ -1,4 +1,6 @@
-fsspec>=2024.10
+aiohttp>=3.9
+fsspec[http]>=2024.10
+requests>=2.32
 h5py>=3.11
 numpy>=1.26
 Pillow>=10.4
