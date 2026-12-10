@@ -160,6 +160,14 @@ A validation card that explains, per hazard type, what each band actually sees: 
 
 ![L-band vs C-band physics card](docs/screenshots/18-physics-band.webp)
 
+### 19 · Mobile — the atlas in your pocket
+
+The same site, untouched: the hero, the atlas and the **near-fullscreen case file** all reflow to a phone-width layout (390 px) with touch targets, the poster image instead of the video, and the same real NISAR numbers — case files, tables and charts scroll inside their panels instead of clipping.
+
+![Mobile hero](docs/screenshots/19-mobile-hero.webp)
+
+![Mobile case file](docs/screenshots/20-mobile-casefile.webp)
+
 ## Why this project
 
 - **A camera stops at cloud.** NISAR's radar sees shape, roughness and moisture day or night — the story a camera cannot tell.
