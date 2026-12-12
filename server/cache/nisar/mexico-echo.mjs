@@ -5,22 +5,22 @@ export const mexicoEcho = {
   "eventDate": "2026-01-17",
   "method": "bayesian-single-changepoint",
   "revisitDays": 12,
-  "nPasses": 10,
+  "nPasses": 11,
   "insufficient": true,
-  "onsetDate": "2026-03-18",
+  "onsetDate": "2026-03-06",
   "ciLow": "2026-01-17",
-  "ciHigh": "2026-04-23",
-  "confidence": 0.218,
-  "effectSize": 0.876,
-  "echoIndex": 10,
-  "leadDays": -60,
+  "ciHigh": "2026-12-07",
+  "confidence": 0.153,
+  "effectSize": 0.657,
+  "echoIndex": 5,
+  "leadDays": -48,
   "withinRevisit": false,
-  "timingErrorDays": 60,
+  "timingErrorDays": 48,
   "baselineThresholdErrorDays": 12,
   "baselineMidpointErrorDays": 48,
-  "methodErrorDays": 60,
+  "methodErrorDays": 48,
   "methodsAgree": true,
-  "methodsAgreeCount": 4,
+  "methodsAgreeCount": 3,
   "methodsTotal": 4,
   "consensus": true,
   "series": [
@@ -63,6 +63,10 @@ export const mexicoEcho = {
     {
       "date": "2026-04-23",
       "change": 0.01
+    },
+    {
+      "date": "2026-12-07",
+      "change": 0.0
     }
   ],
   "note": {

@@ -7,7 +7,7 @@
  */
 export const bigsurRecovery = {
   "site": "bigsur",
-  "computedAt": "2026-12-10",
+  "computedAt": "2026-12-12",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "kind": "wildfire",

@@ -7,7 +7,7 @@
  */
 export const kilaueaRecovery = {
   "site": "kilauea",
-  "computedAt": "2026-11-29",
+  "computedAt": "2026-12-12",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "kind": "volcano",
@@ -71,6 +71,12 @@ export const kilaueaRecovery = {
       "month": 3.68,
       "pct": 100,
       "projected": false
+    },
+    {
+      "day": 328,
+      "month": 10.78,
+      "pct": 100,
+      "projected": false
     }
   ],
   "passes": [
@@ -118,6 +124,11 @@ export const kilaueaRecovery = {
       "date": "2026-05-07",
       "vv": -9.6,
       "vh": -17.1
+    },
+    {
+      "date": "2026-12-09",
+      "vv": -8.5,
+      "vh": -15.4
     }
   ],
   "series": [
@@ -174,6 +185,12 @@ export const kilaueaRecovery = {
       "vv": -9.6,
       "vh": -17.1,
       "change": 0.07
+    },
+    {
+      "date": "2026-12-09",
+      "vv": -8.5,
+      "vh": -15.4,
+      "change": 0.03
     }
   ],
   "measurements": {
@@ -200,63 +217,63 @@ export const kilaueaRecovery = {
   },
   "pulse": [
     0.0,
-    0.048,
-    0.089,
-    0.078,
-    0.063,
-    0.037,
+    0.054,
+    0.086,
+    0.074,
+    0.05,
     0.02,
     0.02,
-    0.028,
+    0.026,
     0.044,
-    0.033,
-    0.007,
-    0.028,
-    0.065,
+    0.03,
+    0.0,
+    0.042,
     0.07,
-    0.07
+    0.07,
+    0.054,
+    0.03
   ],
   "stablePulse": [
     0.0,
-    0.018,
-    0.036,
-    0.054,
+    0.024,
+    0.048,
     0.072,
-    0.09,
-    0.086,
-    0.082,
+    0.089,
+    0.083,
     0.078,
-    0.074,
-    0.07,
-    0.06,
+    0.073,
+    0.063,
     0.05,
-    0.04,
-    0.03,
+    0.037,
+    0.023,
+    0.02,
+    0.02,
+    0.02,
     0.02
   ],
   "note": {
-    "en": "Recovery measured from the calibrated NISAR L-band time series (HH gamma-0, 9 passes on track 151) over the 2.5 km study window. The HH backscatter fell to -9.9 dB on 2026-01-19 (pre-event baseline -8.8 dB on 2026-01-07); the curve is the share of that drop that has returned to baseline (cumulative, so later seasonal drift is not counted as re-flooding).",
-    "ar": "\u0627\u0644\u062a\u0639\u0627\u0641\u064a \u0645\u0642\u0627\u0633 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 NISAR \u0627\u0644\u0632\u0645\u0646\u064a\u0629 \u0644\u0645\u0648\u062c\u0629 L (HH\u060c \u063a\u0627\u0645\u0627-0\u060c 9 \u0645\u0631\u0648\u0631\u0627\u064b \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u0627\u0631 151) \u0641\u0648\u0642 \u0646\u0627\u0641\u0630\u0629 2.5 \u0643\u0645. \u0647\u0628\u0637\u062a \u0627\u0644\u0627\u0633\u062a\u0637\u0627\u0639\u0629 HH \u0625\u0644\u0649 -9.9 \u062f\u064a\u0633\u064a\u0628\u0644 \u0641\u064a 2026-01-19 (\u062e\u0637 \u0627\u0644\u0623\u0633\u0627\u0633 \u0642\u0628\u0644 \u0627\u0644\u062d\u062f\u062b -8.8 \u062f\u064a\u0633\u064a\u0628\u0644 \u0641\u064a 2026-01-07)\u061b \u0648\u0627\u0644\u0645\u0646\u062d\u0646\u0649 \u0647\u0648 \u0646\u0633\u0628\u0629 \u0630\u0644\u0643 \u0627\u0644\u0627\u0646\u062e\u0641\u0627\u0636 \u0627\u0644\u062a\u064a \u0639\u0627\u062f\u062a \u0625\u0644\u0649 \u062e\u0637 \u0627\u0644\u0623\u0633\u0627\u0633 (\u062a\u0631\u0627\u0643\u0645\u064a\u060c \u0641\u0644\u0627 \u064a\u064f\u062d\u0633\u0628 \u0627\u0644\u0627\u0646\u062c\u0631\u0627\u0641 \u0627\u0644\u0645\u0648\u0633\u0645\u064a \u0627\u0644\u0644\u0627\u062d\u0642 \u0641\u064a\u0636\u0627\u0646\u0627\u064b \u062c\u062f\u064a\u062f\u0627\u064b)."
+    "en": "Recovery measured from the calibrated NISAR L-band time series (HH gamma-0, 10 passes on track 151) over the 2.5 km study window. The HH backscatter fell to -9.9 dB on 2026-01-19 (pre-event baseline -8.8 dB on 2026-01-07); the curve is the share of that drop that has returned to baseline (cumulative, so later seasonal drift is not counted as re-flooding).",
+    "ar": "\u0627\u0644\u062a\u0639\u0627\u0641\u064a \u0645\u0642\u0627\u0633 \u0645\u0646 \u0633\u0644\u0633\u0644\u0629 NISAR \u0627\u0644\u0632\u0645\u0646\u064a\u0629 \u0644\u0645\u0648\u062c\u0629 L (HH\u060c \u063a\u0627\u0645\u0627-0\u060c 10 \u0645\u0631\u0648\u0631\u0627\u064b \u0639\u0644\u0649 \u0627\u0644\u0645\u0633\u0627\u0631 151) \u0641\u0648\u0642 \u0646\u0627\u0641\u0630\u0629 2.5 \u0643\u0645. \u0647\u0628\u0637\u062a \u0627\u0644\u0627\u0633\u062a\u0637\u0627\u0639\u0629 HH \u0625\u0644\u0649 -9.9 \u062f\u064a\u0633\u064a\u0628\u0644 \u0641\u064a 2026-01-19 (\u062e\u0637 \u0627\u0644\u0623\u0633\u0627\u0633 \u0642\u0628\u0644 \u0627\u0644\u062d\u062f\u062b -8.8 \u062f\u064a\u0633\u064a\u0628\u0644 \u0641\u064a 2026-01-07)\u061b \u0648\u0627\u0644\u0645\u0646\u062d\u0646\u0649 \u0647\u0648 \u0646\u0633\u0628\u0629 \u0630\u0644\u0643 \u0627\u0644\u0627\u0646\u062e\u0641\u0627\u0636 \u0627\u0644\u062a\u064a \u0639\u0627\u062f\u062a \u0625\u0644\u0649 \u062e\u0637 \u0627\u0644\u0623\u0633\u0627\u0633 (\u062a\u0631\u0627\u0643\u0645\u064a\u060c \u0641\u0644\u0627 \u064a\u064f\u062d\u0633\u0628 \u0627\u0644\u0627\u0646\u062c\u0631\u0627\u0641 \u0627\u0644\u0645\u0648\u0633\u0645\u064a \u0627\u0644\u0644\u0627\u062d\u0642 \u0641\u064a\u0636\u0627\u0646\u0627\u064b \u062c\u062f\u064a\u062f\u0627\u064b)."
   },
   "model": {
     "name": "gompertz",
     "params": [
-      104.2476,
+      103.4781,
       3.0,
-      0.6124
+      0.6083
     ],
-    "aic": 36.71,
-    "bic": 36.95,
+    "aic": 39.84,
+    "bic": 40.44,
     "r2": 0.969,
-    "sigma": 8.625,
+    "sigma": 8.029,
     "recoveryMonth": 1.06,
     "recoveryDay": 32,
     "ci95Days": 8,
     "target": 80
   },
   "validation": {
-    "modelRmsePct": 6.8,
-    "nPasses": 9,
-    "hhHvR": 0.916
+    "modelRmsePct": 6.6,
+    "nPasses": 10,
+    "hhHvR": 0.934
   }
 };

@@ -5,22 +5,22 @@ export const cantzamaEcho = {
   "eventDate": "2026-07-04",
   "method": "bayesian-single-changepoint",
   "revisitDays": 12,
-  "nPasses": 10,
+  "nPasses": 11,
   "insufficient": true,
-  "onsetDate": "2026-06-26",
+  "onsetDate": "2026-09-06",
   "ciLow": "2026-06-26",
-  "ciHigh": "2026-10-12",
-  "confidence": 0.145,
-  "effectSize": 1.195,
-  "echoIndex": 9,
-  "leadDays": 8,
-  "withinRevisit": true,
-  "timingErrorDays": 8,
+  "ciHigh": "2026-11-29",
+  "confidence": 0.131,
+  "effectSize": 0.721,
+  "echoIndex": 5,
+  "leadDays": -64,
+  "withinRevisit": false,
+  "timingErrorDays": 64,
   "baselineThresholdErrorDays": 176,
   "baselineMidpointErrorDays": 52,
-  "methodErrorDays": 8,
+  "methodErrorDays": 64,
   "methodsAgree": true,
-  "methodsAgreeCount": 4,
+  "methodsAgreeCount": 3,
   "methodsTotal": 4,
   "consensus": true,
   "series": [
@@ -63,6 +63,10 @@ export const cantzamaEcho = {
     {
       "date": "2026-10-12",
       "change": 0.04
+    },
+    {
+      "date": "2026-11-29",
+      "change": 0.06
     }
   ],
   "note": {

@@ -3,7 +3,9 @@ import { alpsSnapshot } from './alps.mjs';
 import { alpsRgbBase64 } from './alps-rgb.mjs';
 import { alpsHhBase64 } from './alps-hh.mjs';
 import { alpsChangeBase64 } from './alps-change.mjs';
+import { alpsRecovery } from './alps-recovery.mjs';
 import { lensesSnapshot as alpsLensesSnapshot } from './alps-lenses.mjs';
+import { alpsEcho } from './alps-echo.mjs';
 import { alpsInfra } from './alps-infra.mjs';
 import { bigsurSnapshot } from './bigsur.mjs';
 import { bigsurRgbBase64 } from './bigsur-rgb.mjs';
@@ -103,7 +105,7 @@ export const SNAPSHOT_CHANGE = {
   mexico: mexicoChangeBase64,
   sundarbans: sundarbansChangeBase64,
 };
-export const RECOVERY = [bigsurRecovery, brazilRecovery, cantzamaRecovery, kilaueaRecovery, limpopoRecovery, mexicoRecovery, sundarbansRecovery];
+export const RECOVERY = [alpsRecovery, bigsurRecovery, brazilRecovery, cantzamaRecovery, kilaueaRecovery, limpopoRecovery, mexicoRecovery, sundarbansRecovery];
 export const LENSES = [alpsLensesSnapshot, bigsurLensesSnapshot, brazilLensesSnapshot, cantzamaLensesSnapshot, greeceLensesSnapshot, kilaueaLensesSnapshot, limpopoLensesSnapshot, mexicoLensesSnapshot, sundarbansLensesSnapshot];
-export const ECHO = [bigsurEcho, brazilEcho, cantzamaEcho, kilaueaEcho, limpopoEcho, mexicoEcho, sundarbansEcho];
+export const ECHO = [alpsEcho, bigsurEcho, brazilEcho, cantzamaEcho, kilaueaEcho, limpopoEcho, mexicoEcho, sundarbansEcho];
 export const INFRASTRUCTURE = [alpsInfra, bigsurInfra, brazilInfra, cantzamaInfra, greeceInfra, kilaueaInfra, limpopoInfra, mexicoInfra, sundarbansInfra];

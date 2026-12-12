@@ -7,7 +7,7 @@
  */
 export const brazilRecovery = {
   "site": "brazil",
-  "computedAt": "2026-11-29",
+  "computedAt": "2026-12-12",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "kind": "deforestation",

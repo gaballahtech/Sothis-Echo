@@ -5,7 +5,7 @@
 export const lensesSnapshot = {
   "site": "bigsur",
   "label": "Big Sur megafire",
-  "computedAt": "2026-12-10",
+  "computedAt": "2026-12-12",
   "pair": {
     "before": "NISAR_L2_PR_GCOV_028_042_D_070_4005_DHDH_A_20260816T025639_20260816T025713_P05023_N_F_J_001",
     "after": "NISAR_L2_PR_GCOV_029_042_D_070_4005_DHDH_A_20260828T025638_20260828T025713_P05023_N_F_J_001"

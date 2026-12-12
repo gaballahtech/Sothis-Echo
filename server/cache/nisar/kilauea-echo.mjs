@@ -5,19 +5,19 @@ export const kilaueaEcho = {
   "eventDate": "2026-01-15",
   "method": "bayesian-single-changepoint",
   "revisitDays": 12,
-  "nPasses": 9,
+  "nPasses": 10,
   "insufficient": true,
   "onsetDate": "2026-01-19",
   "ciLow": "2026-01-19",
-  "ciHigh": "2026-05-07",
-  "confidence": 0.161,
-  "effectSize": 1.532,
-  "echoIndex": 12,
+  "ciHigh": "2026-12-09",
+  "confidence": 0.169,
+  "effectSize": 1.534,
+  "echoIndex": 13,
   "leadDays": -4,
   "withinRevisit": true,
   "timingErrorDays": 4,
   "baselineThresholdErrorDays": 4,
-  "baselineMidpointErrorDays": 40,
+  "baselineMidpointErrorDays": 52,
   "methodErrorDays": 4,
   "methodsAgree": true,
   "methodsAgreeCount": 4,
@@ -59,6 +59,10 @@ export const kilaueaEcho = {
     {
       "date": "2026-05-07",
       "change": 0.07
+    },
+    {
+      "date": "2026-12-09",
+      "change": 0.03
     }
   ],
   "note": {

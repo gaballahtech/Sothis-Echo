@@ -5,19 +5,19 @@ export const sundarbansEcho = {
   "eventDate": "2026-09-13",
   "method": "bayesian-single-changepoint",
   "revisitDays": 12,
-  "nPasses": 9,
-  "insufficient": true,
+  "nPasses": 10,
+  "insufficient": false,
   "onsetDate": "2026-08-28",
   "ciLow": "2026-08-28",
-  "ciHigh": "2026-11-20",
-  "confidence": 0.31,
-  "effectSize": 3.913,
-  "echoIndex": 31,
+  "ciHigh": "2026-08-28",
+  "confidence": 0.956,
+  "effectSize": 3.921,
+  "echoIndex": 96,
   "leadDays": 16,
   "withinRevisit": false,
   "timingErrorDays": 16,
   "baselineThresholdErrorDays": 28,
-  "baselineMidpointErrorDays": 20,
+  "baselineMidpointErrorDays": 32,
   "methodErrorDays": 16,
   "methodsAgree": true,
   "methodsAgreeCount": 4,
@@ -59,11 +59,14 @@ export const sundarbansEcho = {
     {
       "date": "2026-11-20",
       "change": 0.03
+    },
+    {
+      "date": "2026-12-02",
+      "change": 0.05
     }
   ],
   "note": {
-    "en": "The backscatter step is within the pass-to-pass noise, so a change date would be a guess. The measured series is shown instead.",
-    "ar": "خطوة الارتداد داخل ضوضاء الممرات، لذا فإن تاريخ التغير سيكون تخمينًا. تُعرض السلسلة المقاسة بدلًا من ذلك."
-  },
-  "reason": "weak-signal"
+    "en": "Training-free Bayesian change-point on the measured NISAR L-band series: the surface first changed at 2026-08-28 (confidence 96%, effect 3.9σ, 10 passes). Recorded event 16 d relative to the event date; uncertainty ±12 d (one revisit).",
+    "ar": "كشف تغيّر بيزي بلا تدريب على سلسلة NISAR المقاسة: تغيّر السطح أولًا في 2026-08-28 (ثقة 96%، أثر 3.9σ، 10 ممرات). الفارق الزمني 16 يومًا عن تاريخ الحدث؛ عدم اليقين ±12 يوم (دورة واحدة)."
+  }
 };

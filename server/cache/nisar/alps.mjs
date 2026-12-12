@@ -6,7 +6,7 @@
  */
 export const alpsSnapshot = {
   "site": "alps",
-  "computedAt": "2026-12-02",
+  "computedAt": "2026-12-11",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "thresholdDb": 2.0,

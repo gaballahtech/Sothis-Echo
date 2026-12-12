@@ -6,7 +6,7 @@
  */
 export const bigsurSnapshot = {
   "site": "bigsur",
-  "computedAt": "2026-12-10",
+  "computedAt": "2026-12-11",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "thresholdDb": 2.0,

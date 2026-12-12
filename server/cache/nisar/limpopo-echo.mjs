@@ -5,19 +5,19 @@ export const limpopoEcho = {
   "eventDate": "2026-01-19",
   "method": "bayesian-single-changepoint",
   "revisitDays": 12,
-  "nPasses": 9,
+  "nPasses": 10,
   "insufficient": true,
   "onsetDate": "2026-02-05",
   "ciLow": "2026-01-24",
-  "ciHigh": "2026-04-18",
-  "confidence": 0.342,
-  "effectSize": 2.115,
+  "ciHigh": "2026-12-02",
+  "confidence": 0.338,
+  "effectSize": 2.125,
   "echoIndex": 34,
   "leadDays": -17,
   "withinRevisit": false,
   "timingErrorDays": 17,
   "baselineThresholdErrorDays": 17,
-  "baselineMidpointErrorDays": 41,
+  "baselineMidpointErrorDays": 53,
   "methodErrorDays": 17,
   "methodsAgree": true,
   "methodsAgreeCount": 4,
@@ -59,6 +59,10 @@ export const limpopoEcho = {
     {
       "date": "2026-04-18",
       "change": 0.11
+    },
+    {
+      "date": "2026-12-02",
+      "change": 0.3
     }
   ],
   "note": {
