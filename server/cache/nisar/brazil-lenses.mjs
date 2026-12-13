@@ -5,7 +5,7 @@
 export const lensesSnapshot = {
   "site": "brazil",
   "label": "Amazon deforestation",
-  "computedAt": "2026-12-12",
+  "computedAt": "2026-12-13",
   "pair": {
     "before": "NISAR_L2_PR_GCOV_025_132_A_173_2005_DHDH_A_20260717T094441_20260717T094515_P05023_N_F_J_001",
     "after": "NISAR_L2_PR_GCOV_035_132_A_173_2005_DHDH_A_20261114T094439_20261114T094514_P05036_N_F_J_001"

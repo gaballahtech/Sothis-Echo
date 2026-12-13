@@ -7,7 +7,7 @@
  */
 export const sundarbansRecovery = {
   "site": "sundarbans",
-  "computedAt": "2026-12-12",
+  "computedAt": "2026-12-13",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "kind": "wetland",

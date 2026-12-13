@@ -6,7 +6,7 @@
  */
 export const kilaueaSnapshot = {
   "site": "kilauea",
-  "computedAt": "2026-12-11",
+  "computedAt": "2026-12-13",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "thresholdDb": 2.0,

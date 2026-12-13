@@ -7,7 +7,7 @@
  */
 export const cantzamaRecovery = {
   "site": "cantzama",
-  "computedAt": "2026-12-12",
+  "computedAt": "2026-12-13",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "kind": "landslide",
@@ -73,8 +73,8 @@ export const cantzamaRecovery = {
       "projected": false
     },
     {
-      "day": 148,
-      "month": 4.86,
+      "day": 160,
+      "month": 5.26,
       "pct": 100,
       "projected": false
     }
@@ -131,9 +131,9 @@ export const cantzamaRecovery = {
       "vh": -10.4
     },
     {
-      "date": "2026-11-29",
-      "vv": -6.2,
-      "vh": -10.1
+      "date": "2026-12-11",
+      "vv": -6.3,
+      "vh": -10.3
     }
   ],
   "series": [
@@ -198,10 +198,10 @@ export const cantzamaRecovery = {
       "change": 0.04
     },
     {
-      "date": "2026-11-29",
-      "vv": -6.2,
-      "vh": -10.1,
-      "change": 0.06
+      "date": "2026-12-11",
+      "vv": -6.3,
+      "vh": -10.3,
+      "change": 0.07
     }
   ],
   "measurements": {
@@ -241,8 +241,8 @@ export const cantzamaRecovery = {
     0.033,
     0.04,
     0.04,
-    0.047,
-    0.06
+    0.05,
+    0.07
   ],
   "stablePulse": [
     0.09,
@@ -285,6 +285,6 @@ export const cantzamaRecovery = {
   "validation": {
     "modelRmsePct": 0.1,
     "nPasses": 11,
-    "hhHvR": 0.923
+    "hhHvR": 0.929
   }
 };

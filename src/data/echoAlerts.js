@@ -212,9 +212,9 @@ export const echoAlerts = {
     "insufficient": true,
     "onsetDate": "2026-09-06",
     "ciLow": "2026-06-26",
-    "ciHigh": "2026-11-29",
-    "confidence": 0.131,
-    "effectSize": 0.721,
+    "ciHigh": "2026-12-11",
+    "confidence": 0.136,
+    "effectSize": 0.771,
     "echoIndex": 5,
     "leadDays": -64,
     "withinRevisit": false,
@@ -268,8 +268,8 @@ export const echoAlerts = {
         "change": 0.04
       },
       {
-        "date": "2026-11-29",
-        "change": 0.06
+        "date": "2026-12-11",
+        "change": 0.07
       }
     ],
     "note": {
