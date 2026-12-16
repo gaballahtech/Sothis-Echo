@@ -5,7 +5,7 @@
 export const lensesSnapshot = {
   "site": "limpopo",
   "label": "Limpopo floods",
-  "computedAt": "2026-12-13",
+  "computedAt": "2026-12-16",
   "pair": {
     "before": "NISAR_L2_PR_GCOV_010_042_A_165_2005_DHDH_A_20260112T035042_20260112T035113_P05023_N_F_J_001",
     "after": "NISAR_L2_PR_GCOV_011_042_A_165_2005_DHDH_A_20260124T035042_20260124T035114_P05023_N_F_J_001"

@@ -360,10 +360,10 @@ export const echoAlerts = {
     "insufficient": true,
     "onsetDate": "2026-02-05",
     "ciLow": "2026-01-24",
-    "ciHigh": "2026-12-02",
-    "confidence": 0.338,
-    "effectSize": 2.125,
-    "echoIndex": 34,
+    "ciHigh": "2026-12-14",
+    "confidence": 0.295,
+    "effectSize": 1.64,
+    "echoIndex": 24,
     "leadDays": -17,
     "withinRevisit": false,
     "timingErrorDays": 17,
@@ -412,8 +412,8 @@ export const echoAlerts = {
         "change": 0.11
       },
       {
-        "date": "2026-12-02",
-        "change": 0.3
+        "date": "2026-12-14",
+        "change": 0.05
       }
     ],
     "note": {
@@ -504,14 +504,14 @@ export const echoAlerts = {
     "eventDate": "2026-09-13",
     "method": "bayesian-single-changepoint",
     "revisitDays": 12,
-    "nPasses": 10,
-    "insufficient": false,
+    "nPasses": 11,
+    "insufficient": true,
     "onsetDate": "2026-08-28",
     "ciLow": "2026-08-28",
-    "ciHigh": "2026-08-28",
-    "confidence": 0.956,
-    "effectSize": 3.921,
-    "echoIndex": 96,
+    "ciHigh": "2026-12-02",
+    "confidence": 0.415,
+    "effectSize": 4.089,
+    "echoIndex": 41,
     "leadDays": 16,
     "withinRevisit": false,
     "timingErrorDays": 16,
@@ -562,11 +562,16 @@ export const echoAlerts = {
       {
         "date": "2026-12-02",
         "change": 0.05
+      },
+      {
+        "date": "2026-12-14",
+        "change": 0.01
       }
     ],
     "note": {
-      "en": "Training-free Bayesian change-point on the measured NISAR L-band series: the surface first changed at 2026-08-28 (confidence 96%, effect 3.9σ, 10 passes). Recorded event 16 d relative to the event date; uncertainty ±12 d (one revisit).",
-      "ar": "كشف تغيّر بيزي بلا تدريب على سلسلة NISAR المقاسة: تغيّر السطح أولًا في 2026-08-28 (ثقة 96%، أثر 3.9σ، 10 ممرات). الفارق الزمني 16 يومًا عن تاريخ الحدث؛ عدم اليقين ±12 يوم (دورة واحدة)."
-    }
+      "en": "The backscatter step is within the pass-to-pass noise, so a change date would be a guess. The measured series is shown instead.",
+      "ar": "خطوة الارتداد داخل ضوضاء الممرات، لذا فإن تاريخ التغير سيكون تخمينًا. تُعرض السلسلة المقاسة بدلًا من ذلك."
+    },
+    "reason": "weak-signal"
   },
 };

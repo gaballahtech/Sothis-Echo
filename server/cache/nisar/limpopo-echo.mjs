@@ -9,10 +9,10 @@ export const limpopoEcho = {
   "insufficient": true,
   "onsetDate": "2026-02-05",
   "ciLow": "2026-01-24",
-  "ciHigh": "2026-12-02",
-  "confidence": 0.338,
-  "effectSize": 2.125,
-  "echoIndex": 34,
+  "ciHigh": "2026-12-14",
+  "confidence": 0.295,
+  "effectSize": 1.64,
+  "echoIndex": 24,
   "leadDays": -17,
   "withinRevisit": false,
   "timingErrorDays": 17,
@@ -61,8 +61,8 @@ export const limpopoEcho = {
       "change": 0.11
     },
     {
-      "date": "2026-12-02",
-      "change": 0.3
+      "date": "2026-12-14",
+      "change": 0.05
     }
   ],
   "note": {
