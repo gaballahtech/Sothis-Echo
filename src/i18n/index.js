@@ -664,7 +664,7 @@ subtitle:
     reproLine: 'Open-source (MIT) · reproducible with scripts/build-*.py · live at sothisecho.vercel.app',
     breaksTitle: 'What breaks first',
     breaksBody:
-      'The change-timing is only confident where the radar step is clearly above noise (1 of the 7 sites with an Echo Alert record passes the timing test; the matrix shows why the other six do not). The 2.5 km window mean smooths local damage, and GCOV amplitude is not centimetre InSAR. Mitigation: per-site detectability, explicit uncertainty, and a path to validated GUNW.',
+      'The change-timing is only confident where the radar step is clearly above noise ({{passing}} of the {{total}} sites with an Echo Alert record pass the timing test; the matrix shows why the other {{failing}} do not). The 2.5 km window mean smooths local damage, and GCOV amplitude is not centimetre InSAR. Mitigation: per-site detectability, explicit uncertainty, and a path to validated GUNW.',
     businessTitle: 'Could this be a company?',
     businessBody:
       'Yes — a decision-support layer for emergency managers, insurers and NGOs who need to know where and when the ground changed, and how sure the record is. The data pipeline is open and automated, so the path from prototype to product is ingest → alert → report, not a rewrite.',
@@ -726,7 +726,7 @@ subtitle:
     categoryBody:
       'Best Use of Data (makes NISAR data accessible) · Global Connection (bilingual EN/AR + RTL) · Local Impact (community risk).',
     breadthTitle: 'Breadth',
-    breadthBody: '7 hazard types across 9 measured sites on 5 continents. Breadth is not the claim: traceability is. The one site that passes the timing test is shown next to the six that do not.',
+    breadthBody: '7 hazard types across 9 measured sites on 5 continents. Breadth is not the claim: traceability is. The {{passing}} sites that pass the timing test are shown next to the {{failing}} that do not.',
     accessTitle: 'Accessibility',
     accessBody: 'Sonification (hear the change), bilingual English/Arabic + RTL, a color-vision-deficient-safe palette, and documented GitHub specs (README) for judges and screen-reader users.',
     honestTitle: 'Honesty',
@@ -1501,7 +1501,7 @@ radarCaptionSentinel:
     reproLine: 'مفتوح المصدر (MIT) · قابل للتكرار عبر scripts/build-*.py · حيّ على sothisecho.vercel.app',
     breaksTitle: 'إيه اللي بيكسر الأول',
     breaksBody:
-      'توقيت التغير واثق فقط عندما تكون خطوة الرادار أعلى بوضوح من الضوضاء (موقع واحد من المواقع السبعة التي لها سجل إنذار صدى يجتاز اختبار التوقيت، والمصفوفة توضح لماذا لا تجتازه الستة الأخرى)؛ والباقي «غير كافٍ» بصدق. متوسط نافذة 2.5 كم يُنعّم الضرر المحلي، وGCOV سعة وليس قياس تداخل InSAR سنتيمتريًا. الحل: قابلية كشف لكل موقع، وعدم يقين صريح، وطريق إلى GUNW متحقق.',
+      'توقيت التغير واثق فقط عندما تكون خطوة الرادار أعلى بوضوح من الضوضاء ({{passing}} من {{total}} موقعًا لها سجل إنذار صدى يجتاز اختبار التوقيت، والمصفوفة توضح لماذا لا تجتازه الـ{{failing}} الأخرى)؛ والباقي «غير كافٍ» بصدق. متوسط نافذة 2.5 كم يُنعّم الضرر المحلي، وGCOV سعة وليس قياس تداخل InSAR سنتيمتريًا. الحل: قابلية كشف لكل موقع، وعدم يقين صريح، وطريق إلى GUNW متحقق.',
     businessTitle: 'ممكن تكون شركة؟',
     businessBody:
       'أيوه — طبقة دعم قرار لإدارة الطوارئ وشركات التأمين والمنظمات اللي محتاجة تعرف فين وإمتى اتغيّر السطح، وإقد إيه السجل متأكد. خط البيانات مفتوح وآلي، فالمسار من نموذج أولي إلى منتج هو استيعاب → إنذار → تقرير، مش إعادة كتابة.',
@@ -1562,7 +1562,7 @@ radarCaptionSentinel:
     categoryTitle: 'ملاءمة الفئة',
     categoryBody: 'أفضل استخدام للبيانات (Best Use of Data): يجعل بيانات نيسار متاحة · التواصل العالمي (Global Connection): لغتان + دعم RTL · الأثر المحلي (Local Impact): خطر يمسّ المجتمع.',
     breadthTitle: 'الاتساع',
-    breadthBody: '7 أنواع مخاطر عبر 9 مواقع مُقاسة في 5 قارات. الاتساع مش الادعاء؛ القابلية للتتبع هي الادعاء. الموقع الوحيد اللي بيجتاز اختبار التوقيت معروض جنب الستة اللي ما بتجتازهوش.',
+    breadthBody: '7 أنواع مخاطر عبر 9 مواقع مُقاسة في 5 قارات. الاتساع مش الادعاء؛ القابلية للتتبع هي الادعاء. المواقع اللي تجتاز اختبار التوقيت ({{passing}}) معروضة جنب {{failing}} اللي ما تجتازه.',
     accessTitle: 'الإتاحة',
     accessBody: 'تحويل البيانات إلى صوت (اسمع التغيّر)، ولغتان إنجليزي/عربي مع دعم RTL، ولوحة ألوان صديقة لعمى الألوان، ومواصفات GitHub موثّقة (README) للمحكّمين وقارئات الشاشة.',
     honestTitle: 'الصدق',

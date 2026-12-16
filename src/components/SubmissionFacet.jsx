@@ -2,6 +2,7 @@ import { Callout } from '@blueprintjs/core';
 import { useTranslation } from 'react-i18next';
 import { FacetShell, Panel, SectionHead } from './ui';
 import GlossaryText from './GlossaryText';
+import { echoAlerts } from '../data/echoAlerts';
 
 const README_URL = 'https://github.com/gaballahtech/Sothis-Echo/blob/main/README.md';
 
@@ -21,6 +22,10 @@ const CRITERIA = [
  */
 export default function SubmissionFacet({ embedded = false }) {
   const { t } = useTranslation();
+  const echoList = Object.values(echoAlerts);
+  const timingPass = echoList.filter((e) => !e.insufficient).length;
+  const echoTotal = echoList.length;
+  const timingFail = echoTotal - timingPass;
 
   return (
     <FacetShell embedded={embedded} id="submission" className="content-section chapter chapter--sky" labelledBy="submission-title">
@@ -68,7 +73,9 @@ export default function SubmissionFacet({ embedded = false }) {
           <p className="body-copy">{t('submission.categoryBody')}</p>
         </Panel>
         <Panel title={t('submission.breadthTitle')} bodyClassName="card-pad">
-          <p className="body-copy">{t('submission.breadthBody')}</p>
+          <p className="body-copy">
+            {t('submission.breadthBody', { passing: timingPass, total: echoTotal, failing: timingFail })}
+          </p>
         </Panel>
         <Panel title={t('submission.accessTitle')} bodyClassName="card-pad">
           <p className="body-copy">{t('submission.accessBody')}</p>

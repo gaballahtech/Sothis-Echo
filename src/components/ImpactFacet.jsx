@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { localized } from '../data/localized';
+import { echoAlerts } from '../data/echoAlerts';
 import { FacetShell, Panel, SectionHead } from './ui';
 import GlossaryText from './GlossaryText';
 
@@ -19,6 +20,10 @@ export default function ImpactFacet({ embedded = false, siteId }) {
   const { sites } = useSiteData();
   const site = sites.find((s) => s.id === siteId) ?? sites[0];
   const siteName = site ? localized(site.name, language) : '';
+  const echoList = Object.values(echoAlerts);
+  const timingPass = echoList.filter((e) => !e.insufficient).length;
+  const echoTotal = echoList.length;
+  const timingFail = echoTotal - timingPass;
 
   return (
     <FacetShell embedded={embedded} id="impact" className="content-section chapter chapter--earth" labelledBy="impact-title">
@@ -42,7 +47,9 @@ export default function ImpactFacet({ embedded = false, siteId }) {
         </Panel>
 
         <Panel title={t('impact.breaksTitle')} bodyClassName="card-pad">
-          <p className="body-copy">{t('impact.breaksBody')}</p>
+          <p className="body-copy">
+            {t('impact.breaksBody', { passing: timingPass, total: echoTotal, failing: timingFail })}
+          </p>
         </Panel>
 
         <Panel title={t('impact.businessTitle')} bodyClassName="card-pad">
