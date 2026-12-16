@@ -1,4 +1,20 @@
 import { expect, test } from '@playwright/test';
+import { echoAlerts } from '../../src/data/echoAlerts.js';
+
+// The Echo Alert UI depends on the measured data, and the daily NISAR refresh
+// can honestly move a site from "confident" to "insufficient". Pick the sites
+// from the bundled data instead of hard-coding one, so the tests check the
+// real contract and not a snapshot of it.
+const echoSites = Object.values(echoAlerts);
+const confidentEcho = echoSites.find((echo) => echo.insufficient !== true && echo.confidence != null);
+const weakEcho = echoSites.find((echo) => echo.insufficient === true);
+const consensusEcho = echoSites.find((echo) => echo.insufficient !== true && echo.methodsTotal);
+const baselineEcho = echoSites.find(
+  (echo) =>
+    echo.insufficient !== true &&
+    echo.methodErrorDays != null &&
+    echo.baselineMidpointErrorDays != null,
+);
 
 async function openApp(page, { language = 'en' } = {}) {
   await page.addInitScript(
@@ -190,22 +206,28 @@ test('Selecting a story-only place shows a full radar story card', async ({ page
   expect(errors).toEqual([]);
 });
 
-test('Echo Alert times a confident site and marks a weak site insufficient', async ({ page }) => {
+test('Echo Alert times a confident site when the measured data supports a date', async ({ page }) => {
+  test.skip(!confidentEcho, 'no confident Echo site in the current measured data');
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await openApp(page);
 
-  // Big Sur has a confident (if late) change-point.
-  await openCaseFile(page, 'bigsur');
+  await openCaseFile(page, confidentEcho.site);
   await caseSection(page, /Echo Alert|إنذار الصدى/);
-  const body = page.locator('.casefile-single-body');
   await expect(page.getByTestId('echo-index')).toBeVisible();
   await expect(page.getByTestId('echo-index')).not.toContainText(/Insufficient|غير كافٍ/);
   await expect(page.getByTestId('echo-source')).toBeVisible();
 
-  // Cantzama's record cannot support a date — it must say so honestly.
-  await page.keyboard.press('Escape');
-  await openCaseFile(page, 'cantzama');
+  expect(errors).toEqual([]);
+});
+
+test('Echo Alert marks a weak record insufficient instead of guessing a date', async ({ page }) => {
+  test.skip(!weakEcho, 'no insufficient Echo site in the current measured data');
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await openApp(page);
+
+  await openCaseFile(page, weakEcho.site);
   await caseSection(page, /Echo Alert|إنذار الصدى/);
   await expect(page.getByTestId('echo-insufficient')).toBeVisible();
   await expect(page.getByTestId('echo-index')).toContainText(/Insufficient|غير كافٍ/);
@@ -351,20 +373,22 @@ test('Impact & access facet renders in the case file', async ({ page }) => {
 });
 
 test('Echo Alert shows the multi-method consensus', async ({ page }) => {
+  test.skip(!consensusEcho, 'no confident Echo site with a method consensus in the current data');
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await openApp(page);
-  await openCaseFile(page, 'bigsur');
+  await openCaseFile(page, consensusEcho.site);
   await caseSection(page, /Echo Alert|إنذار الصدى/);
   await expect(page.locator('.casefile-single-body')).toContainText(/Consensus:|توافق:/);
   expect(errors).toEqual([]);
 });
 
 test('Echo Alert shows a confidence badge and baseline comparison', async ({ page }) => {
+  test.skip(!baselineEcho, 'no confident Echo site with a baseline comparison in the current data');
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await openApp(page);
-  await openCaseFile(page, 'bigsur');
+  await openCaseFile(page, baselineEcho.site);
   await caseSection(page, /Echo Alert|إنذار الصدى/);
   await expect(page.getByTestId('echo-confidence')).toBeVisible();
   await expect(page.getByTestId('echo-baseline')).toBeVisible();

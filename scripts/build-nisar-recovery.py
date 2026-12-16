@@ -13,6 +13,7 @@ same 2.5 km study window.
 import importlib.util
 import json
 import os
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -49,6 +50,25 @@ def site_wkt(site):
     b = site['bbox']
     return (f'POLYGON (({b[0]} {b[1]}, {b[2]} {b[1]}, {b[2]} {b[3]}, '
             f'{b[0]} {b[3]}, {b[0]} {b[1]}))')
+
+
+def recorded_track(site_id):
+    """Track used by the committed recovery snapshot, if there is one.
+
+    A site's recovery curve must stay on one track. Relative orbits repeat, so
+    several tracks can clip a site, and their post-event pass counts drift by
+    one as new passes land. Re-picking the "best" track on every rebuild would
+    then silently replace the whole measured series (and flip the Echo Alert)
+    without any new pass for that site. Keep the recorded track instead; a
+    deliberate switch means editing the snapshot by hand.
+    """
+    path = os.path.join(CACHE, f'{site_id}-recovery.mjs')
+    try:
+        with open(path, encoding='utf-8') as handle:
+            match = re.search(r'"track"\s*:\s*"?(\d+)"?', handle.read())
+    except OSError:
+        return None
+    return int(match.group(1)) if match else None
 
 
 def window_db(grid, bbox):
@@ -92,7 +112,18 @@ def main():
         def post_count(lst):
             return sum(1 for r in lst if time.mktime(time.strptime(r['startTime'][:10], '%Y-%m-%d')) > event_ms)
 
-        best_track = max(by_track, key=lambda k: post_count(by_track[k]))
+        pinned = recorded_track(site_id)
+        pinned_key = None
+        if pinned is not None:
+            pinned_key = next((k for k in by_track if str(k) == str(pinned)), None)
+        if pinned_key is not None:
+            best_track = pinned_key
+            log(site_id, 'keeping recorded track', best_track)
+        else:
+            best_track = max(by_track, key=lambda k: post_count(by_track[k]))
+            if pinned is not None:
+                log(site_id, 'WARNING recorded track', pinned,
+                    'has no granules; falling back to track', best_track)
         passes = []
         seen = set()
         for r in by_track[best_track]:

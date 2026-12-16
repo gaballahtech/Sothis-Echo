@@ -272,7 +272,7 @@ ASF DAAC (NISAR GCOV + GSLC)
 
 ### Automated refresh pipeline
 
-The same builders now also run unattended. Every day at 06:17 UTC, GitHub Actions runs a cheap ASF check and compares the newest post-event granule on the recorded best track with the last date already in each `<site>-recovery.mjs`. Greece and the Alps are reported without a recovery snapshot until one exists; they are never given synthesized passes. When a newer pass is found, the workflow rebuilds the committed artifacts, validates dates/granules/dB ranges/file sizes/manifest consistency, bumps `SITE_DATA_VERSION`, and only commits after parity, build and E2E pass. Manual runs support `only` (one site) and `force` inputs for controlled testing.
+The same builders now also run unattended. Every day at 06:17 UTC, GitHub Actions runs a cheap ASF check and compares the newest post-event granule on the recorded best track with the last date already in each `<site>-recovery.mjs`. Greece and the Alps are reported without a recovery snapshot until one exists; they are never given synthesized passes. Each recovery series stays on the track recorded in its snapshot: the builder does not re-pick a "best" track on refresh, so a new pass at one site cannot rewrite another site's measured history. When a newer pass is found, the workflow rebuilds the committed artifacts, validates dates/granules/dB ranges/file sizes/manifest consistency, bumps `SITE_DATA_VERSION`, and only commits after parity, build and E2E pass. Manual runs support `only` (one site) and `force` inputs for controlled testing.
 
 ## Architecture
 
