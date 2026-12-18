@@ -7,7 +7,7 @@
  */
 export const cantzamaRecovery = {
   "site": "cantzama",
-  "computedAt": "2026-12-16",
+  "computedAt": "2026-12-18",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "kind": "landslide",

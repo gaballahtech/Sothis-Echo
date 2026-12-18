@@ -5,7 +5,7 @@
 export const lensesSnapshot = {
   "site": "greece",
   "label": "Attica megafire",
-  "computedAt": "2026-12-16",
+  "computedAt": "2026-12-18",
   "pair": {
     "before": "NISAR_L2_PR_GCOV_025_158_A_021_2005_DHDH_A_20260719T033512_20260719T033547_P05023_N_F_J_001",
     "after": "NISAR_L2_PR_GCOV_027_158_A_021_2005_DHDH_A_20260812T033511_20260812T033546_P05023_N_F_J_001"

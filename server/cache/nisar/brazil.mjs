@@ -6,7 +6,7 @@
  */
 export const brazilSnapshot = {
   "site": "brazil",
-  "computedAt": "2026-12-16",
+  "computedAt": "2026-12-18",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "thresholdDb": 2.0,

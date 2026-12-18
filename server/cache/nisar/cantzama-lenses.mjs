@@ -5,7 +5,7 @@
 export const lensesSnapshot = {
   "site": "cantzama",
   "label": "Cantzama landslide",
-  "computedAt": "2026-12-16",
+  "computedAt": "2026-12-18",
   "pair": {
     "before": "NISAR_L2_PR_GCOV_024_112_D_090_4005_DHDH_A_20260703T233946_20260703T234021_P05023_N_F_J_001",
     "after": "NISAR_L2_PR_GCOV_025_112_D_090_4005_DHDH_A_20260715T233946_20260715T234020_P05023_N_F_J_001"

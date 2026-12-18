@@ -5,7 +5,7 @@
 export const lensesSnapshot = {
   "site": "alps",
   "label": "Alpine glacier",
-  "computedAt": "2026-12-16",
+  "computedAt": "2026-12-18",
   "pair": {
     "before": "NISAR_L2_PR_GCOV_024_037_D_065_4005_DHDH_A_20260628T183426_20260628T183501_P05023_N_F_J_001",
     "after": "NISAR_L2_PR_GCOV_036_037_D_065_4005_DHDH_A_20261119T183425_20261119T183500_P05036_N_F_J_001"

@@ -10,9 +10,9 @@ export const alpsEcho = {
   "onsetDate": "2026-09-23",
   "ciLow": "2026-09-11",
   "ciHigh": "2026-09-23",
-  "confidence": 0.779,
-  "effectSize": 1.015,
-  "echoIndex": 40,
+  "confidence": 0.761,
+  "effectSize": 0.99,
+  "echoIndex": 38,
   "leadDays": -39,
   "withinRevisit": false,
   "timingErrorDays": 39,
@@ -65,12 +65,12 @@ export const alpsEcho = {
       "change": 0.19
     },
     {
-      "date": "2026-12-04",
-      "change": 0.21
+      "date": "2026-12-16",
+      "change": 0.19
     }
   ],
   "note": {
-    "en": "Training-free Bayesian change-point on the measured NISAR L-band series: the surface first changed at 2026-09-23 (confidence 78%, effect 1.0σ, 11 passes). Recorded event -39 d relative to the event date; uncertainty ±12 d (one revisit).",
-    "ar": "كشف تغيّر بيزي بلا تدريب على سلسلة NISAR المقاسة: تغيّر السطح أولًا في 2026-09-23 (ثقة 78%، أثر 1.0σ، 11 ممرات). الفارق الزمني -39 يومًا عن تاريخ الحدث؛ عدم اليقين ±12 يوم (دورة واحدة)."
+    "en": "Training-free Bayesian change-point on the measured NISAR L-band series: the surface first changed at 2026-09-23 (confidence 76%, effect 1.0σ, 11 passes). Recorded event -39 d relative to the event date; uncertainty ±12 d (one revisit).",
+    "ar": "كشف تغيّر بيزي بلا تدريب على سلسلة NISAR المقاسة: تغيّر السطح أولًا في 2026-09-23 (ثقة 76%، أثر 1.0σ، 11 ممرات). الفارق الزمني -39 يومًا عن تاريخ الحدث؛ عدم اليقين ±12 يوم (دورة واحدة)."
   }
 };
