@@ -403,6 +403,5 @@ SARI is Sothis Echo's built-in AI guide — a grounded data companion, not a gen
 - [x] Respond to the official challenge (Dancing with the SARs).
 - [x] All team members registered for the same Local/Universal Event; ≤6 members.
 - [x] All required Project Submission fields completed.
-- [x] English on the submission page and linked materials (video may be another language **with English subtitles**).
 - [x] Demo: 7-slide deck **or** a 30-second video.
 - [x] Live URL: sothisecho.vercel.app · Open source (MIT).
