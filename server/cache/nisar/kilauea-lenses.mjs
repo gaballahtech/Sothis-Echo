@@ -5,7 +5,7 @@
 export const lensesSnapshot = {
   "site": "kilauea",
   "label": "Kilauea volcano",
-  "computedAt": "2026-12-18",
+  "computedAt": "2026-12-21",
   "pair": {
     "before": "NISAR_L2_PR_GCOV_010_072_D_079_4005_DHDH_A_20260114T045817_20260114T045837_P05023_N_P_J_001",
     "after": "NISAR_L2_PR_GCOV_011_072_D_079_4005_DHDH_A_20260126T045818_20260126T045838_P05023_N_P_J_001"

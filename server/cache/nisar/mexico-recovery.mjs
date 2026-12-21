@@ -7,7 +7,7 @@
  */
 export const mexicoRecovery = {
   "site": "mexico",
-  "computedAt": "2026-12-18",
+  "computedAt": "2026-12-21",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "kind": "subsidence",
@@ -73,8 +73,8 @@ export const mexicoRecovery = {
       "projected": false
     },
     {
-      "day": 324,
-      "month": 10.64,
+      "day": 336,
+      "month": 11.04,
       "pct": 100,
       "projected": false
     }
@@ -131,9 +131,9 @@ export const mexicoRecovery = {
       "vh": -11.3
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-19",
       "vv": -0.5,
-      "vh": -11.5
+      "vh": -10.4
     }
   ],
   "series": [
@@ -198,9 +198,9 @@ export const mexicoRecovery = {
       "change": 0.01
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-19",
       "vv": -0.5,
-      "vh": -11.5,
+      "vh": -10.4,
       "change": 0.0
     }
   ],
@@ -285,6 +285,6 @@ export const mexicoRecovery = {
   "validation": {
     "modelRmsePct": 0.0,
     "nPasses": 11,
-    "hhHvR": -0.041
+    "hhHvR": -0.079
   }
 };

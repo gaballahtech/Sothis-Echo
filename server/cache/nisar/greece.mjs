@@ -6,7 +6,7 @@
  */
 export const greeceSnapshot = {
   "site": "greece",
-  "computedAt": "2026-12-18",
+  "computedAt": "2026-12-21",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "thresholdDb": 2.0,

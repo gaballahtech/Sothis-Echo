@@ -5,7 +5,7 @@
 export const lensesSnapshot = {
   "site": "sundarbans",
   "label": "Central Vietnam flood",
-  "computedAt": "2026-12-18",
+  "computedAt": "2026-12-21",
   "pair": {
     "before": "NISAR_L2_PR_GCOV_030_054_A_010_4005_DHDH_A_20260909T222101_20260909T222140_P05023_N_F_J_001",
     "after": "NISAR_L2_PR_GCOV_031_054_A_010_4005_DHDH_A_20260921T222101_20260921T222140_P05023_N_F_J_001"
