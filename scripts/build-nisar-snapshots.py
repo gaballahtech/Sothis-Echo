@@ -213,22 +213,64 @@ def asf_granules(wkt):
     return {row['granuleName']: row for row in rows if row.get('granuleName')}
 
 
-def signed_url(download_url):
-    """Resolve ASF's 303 to a CloudFront signed URL (GET redirect, not HEAD)."""
-    out = subprocess.run(
-        ['curl', '-s', '-D', '-', '-o', '/dev/null', '-m', str(FETCH_TIMEOUT),
-         '-H', f'Authorization: Bearer {token()}', '-r', '0-0', download_url],
-        capture_output=True, text=True, timeout=FETCH_TIMEOUT + 5,
-    ).stdout
-    for line in out.splitlines():
-        if line.lower().startswith('location:'):
-            return line.split(':', 1)[1].strip()
-    raise RuntimeError(f'no signed redirect for {download_url}')
+def signed_url(download_url, attempts=3):
+    """Resolve ASF's 303 to a CloudFront signed URL (GET redirect, not HEAD).
+
+    A rejected token makes ASF answer 401 with a redirect to Earthdata Login.
+    The old code returned that login URL as if it were the file, so the real
+    401 turned into a FileNotFoundError inside fsspec, and one bad response
+    killed the whole build. Detect the login redirect, retry with backoff,
+    and report the actual status.
+    """
+    detail = 'no response'
+    for attempt in range(1, attempts + 1):
+        out = subprocess.run(
+            ['curl', '-s', '-D', '-', '-o', '/dev/null', '-m', str(FETCH_TIMEOUT),
+             '-H', f'Authorization: Bearer {token()}', '-r', '0-0', download_url],
+            capture_output=True, text=True, timeout=FETCH_TIMEOUT + 5,
+        ).stdout
+        status = ''
+        location = None
+        for line in out.splitlines():
+            low = line.lower()
+            if low.startswith('http/'):
+                status = line.strip()
+            elif low.startswith('location:'):
+                location = line.split(':', 1)[1].strip()
+        if location and 'urs.earthdata.nasa.gov' not in location and '/oauth/authorize' not in location:
+            return location
+        detail = status or 'no headers'
+        if location and '/oauth/authorize' in location:
+            detail += ' with an Earthdata Login redirect, so the token was rejected'
+        print(f'[asf] sign attempt {attempt}/{attempts} failed: {detail}', flush=True)
+        if attempt < attempts:
+            time.sleep(5 * attempt)
+    raise RuntimeError(
+        f'ASF returned no signed download URL ({detail}). Check that EARTHDATA_TOKEN is '
+        'valid and that ASF is not throttling this runner.'
+    )
+
+
+def with_retry(fn, label, attempts=3):
+    """Retry network reads; each attempt resolves a fresh signed URL."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return fn()
+        except (OSError, RuntimeError) as exc:
+            if attempt == attempts:
+                raise
+            wait = 5 * attempt
+            print(f'[asf] {label} failed (attempt {attempt}/{attempts}): '
+                  f'{type(exc).__name__}: {exc}; retry in {wait}s', flush=True)
+            time.sleep(wait)
 
 
 def open_granule(url):
-    handle = h5py.File(fsspec.filesystem('http', block_size=2 ** 22).open(signed_url(url), 'rb'), 'r')
-    return handle['science/LSAR/GCOV/grids/frequencyA']
+    def _open():
+        handle = h5py.File(fsspec.filesystem('http', block_size=2 ** 22).open(signed_url(url), 'rb'), 'r')
+        return handle['science/LSAR/GCOV/grids/frequencyA']
+
+    return with_retry(_open, f'open granule {url.rsplit("/", 1)[-1][:60]}')
 
 
 def lonlat_to_xy(proj, lng, lat):
