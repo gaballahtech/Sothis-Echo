@@ -21,7 +21,9 @@ export default function ImpactFacet({ embedded = false, siteId }) {
   const site = sites.find((s) => s.id === siteId) ?? sites[0];
   const siteName = site ? localized(site.name, language) : '';
   const echoList = Object.values(echoAlerts);
-  const timingPass = echoList.filter((e) => !e.insufficient).length;
+  // A site passes only when the change date is both confident and within one
+  // revisit of the recorded event; kilauea lands inside ±12 d but is insufficient.
+  const timingPass = echoList.filter((e) => e.withinRevisit === true && !e.insufficient).length;
   const echoTotal = echoList.length;
   const timingFail = echoTotal - timingPass;
 

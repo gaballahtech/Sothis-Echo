@@ -23,7 +23,9 @@ const CRITERIA = [
 export default function SubmissionFacet({ embedded = false }) {
   const { t } = useTranslation();
   const echoList = Object.values(echoAlerts);
-  const timingPass = echoList.filter((e) => !e.insufficient).length;
+  // A site passes only when the change date is both confident and within one
+  // revisit of the recorded event; kilauea lands inside ±12 d but is insufficient.
+  const timingPass = echoList.filter((e) => e.withinRevisit === true && !e.insufficient).length;
   const echoTotal = echoList.length;
   const timingFail = echoTotal - timingPass;
 
