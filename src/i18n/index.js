@@ -639,7 +639,7 @@ subtitle:
     detectable: 'timed',
     insufficientShort: 'insufficient',
     matrixFootnote:
-      'Error is the gap between the detected onset and the recorded event date, in days. A large value means the record dates the change after the event, not before it. Sites marked insufficient have a step inside the pass-to-pass noise and are shown as measured, without an invented date.',
+      'Error is the detected onset minus the recorded event date, in days: a negative value means the onset falls before the recorded event, a positive value after it. Sites marked insufficient have a step inside the pass-to-pass noise and are shown as measured, without an invented date.',
   },
   impact: {
     title: 'Impact & path to real use',
@@ -664,7 +664,7 @@ subtitle:
     reproLine: 'Open-source (MIT) · reproducible with scripts/build-*.py · live at sothisecho.vercel.app',
     breaksTitle: 'What breaks first',
     breaksBody:
-      'The change-timing is only confident where the radar step is clearly above noise ({{passing}} of the {{total}} sites with an Echo Alert record fall within one 12-day revisit of the recorded event date; the matrix shows why the other {{failing}} do not). The 2.5 km window mean smooths local damage, and GCOV amplitude is not centimetre InSAR. Mitigation: per-site detectability, explicit uncertainty, and a path to validated GUNW.',
+      'A change date is reported only where the radar step is clearly above noise. Sites whose onset falls within one 12-day revisit of the recorded event date: {{passing}} of the {{total}} with an Echo Alert record. The matrix shows the other {{failing}} and the measured evidence behind each. The 2.5 km window mean smooths local damage, and GCOV amplitude is not centimetre InSAR. Mitigation: per-site detectability, explicit uncertainty, and a path to validated GUNW.',
     businessTitle: 'Could this be a company?',
     businessBody:
       'Yes — a decision-support layer for emergency managers, insurers and NGOs who need to know where and when the ground changed, and how sure the record is. The data pipeline is open and automated, so the path from prototype to product is ingest → alert → report, not a rewrite.',
@@ -726,7 +726,7 @@ subtitle:
     categoryBody:
       'Best Use of Data (makes NISAR data accessible) · Global Connection (bilingual EN/AR + RTL) · Local Impact (community risk).',
     breadthTitle: 'Breadth',
-    breadthBody: '7 hazard types across 9 measured sites on 5 continents. Breadth is not the claim: traceability is. The matrix marks every site whose onset falls within one 12-day revisit of the recorded date ({{passing}} of {{total}} today), next to the sites that honestly cannot be timed.',
+    breadthBody: '7 hazard types across 9 measured sites on 5 continents. Breadth is not the claim: traceability is. The matrix marks every measured onset against the ±12-day revisit ({{passing}} of {{total}} fall inside today) and shows the sites that honestly cannot be timed.',
     accessTitle: 'Accessibility',
     accessBody: 'Sonification (hear the change), bilingual English/Arabic + RTL, a color-vision-deficient-safe palette, and documented GitHub specs (README) for judges and screen-reader users.',
     honestTitle: 'Honesty',
@@ -1476,7 +1476,7 @@ radarCaptionSentinel:
     detectable: 'مؤرَّخ',
     insufficientShort: 'غير كافٍ',
     matrixFootnote:
-      'الخطأ هو الفجوة بين البداية المكتشفة وتاريخ الحدث المسجّل، بالأيام. القيمة الكبيرة تعني أن السجل يؤرّخ التغيّر بعد الحدث، لا قبله. المواقع المعلّمة «غير كافٍ» خطوتها داخل ضوضاء المرورات وتُعرض كما قيست، دون تاريخ مُختلق.',
+      'الخطأ هو البداية المكتشفة ناقص تاريخ الحدث المسجّل، بالأيام: القيمة السالبة تعني أن البداية قبل الحدث، والموجبة بعده. المواقع المعلّمة «غير كافٍ» خطوتها داخل ضوضاء المرورات وتُعرض كما قيست، دون تاريخ مُختلق.',
   },
   impact: {
     title: 'الأثر والطريق إلى التطبيق الحقيقي',
@@ -1501,7 +1501,7 @@ radarCaptionSentinel:
     reproLine: 'مفتوح المصدر (MIT) · قابل للتكرار عبر scripts/build-*.py · حيّ على sothisecho.vercel.app',
     breaksTitle: 'إيه اللي بيكسر الأول',
     breaksBody:
-      'توقيت التغير واثق فقط عندما تكون خطوة الرادار أعلى بوضوح من الضوضاء ({{passing}} من {{total}} موقعًا لها سجل إنذار صدى يقع ضمن 12 يومًا من تاريخ الحدث المسجّل، والمصفوفة توضح لماذا لا تقع الـ{{failing}} الأخرى)؛ والباقي «غير كافٍ» بصدق. متوسط نافذة 2.5 كم يُنعّم الضرر المحلي، وGCOV سعة وليس قياس تداخل InSAR سنتيمتريًا. الحل: قابلية كشف لكل موقع، وعدم يقين صريح، وطريق إلى GUNW متحقق.',
+      'تاريخ التغير يُعرض فقط عندما تكون خطوة الرادار أعلى بوضوح من الضوضاء. المواقع التي تقع بدايتها ضمن 12 يومًا من تاريخ الحدث المسجّل: {{passing}} من {{total}} موقعًا لها سجل إنذار صدى. والمصفوفة تعرض الـ{{failing}} الأخرى والدليل المقاس وراء كل حالة. متوسط نافذة 2.5 كم يُنعّم الضرر المحلي، وGCOV سعة وليس قياس تداخل InSAR سنتيمتريًا. الحل: قابلية كشف لكل موقع، وعدم يقين صريح، وطريق إلى GUNW متحقق.',
     businessTitle: 'ممكن تكون شركة؟',
     businessBody:
       'أيوه — طبقة دعم قرار لإدارة الطوارئ وشركات التأمين والمنظمات اللي محتاجة تعرف فين وإمتى اتغيّر السطح، وإقد إيه السجل متأكد. خط البيانات مفتوح وآلي، فالمسار من نموذج أولي إلى منتج هو استيعاب → إنذار → تقرير، مش إعادة كتابة.',
@@ -1562,7 +1562,7 @@ radarCaptionSentinel:
     categoryTitle: 'ملاءمة الفئة',
     categoryBody: 'أفضل استخدام للبيانات (Best Use of Data): يجعل بيانات نيسار متاحة · التواصل العالمي (Global Connection): لغتان + دعم RTL · الأثر المحلي (Local Impact): خطر يمسّ المجتمع.',
     breadthTitle: 'الاتساع',
-    breadthBody: '7 أنواع مخاطر عبر 9 مواقع مُقاسة في 5 قارات. الاتساع مش الادعاء؛ القابلية للتتبع هي الادعاء. المصفوفة تعلّم كل موقع تاريخه يقع ضمن 12 يومًا من التاريخ المسجّل ({{passing}} من {{total}} حاليًا)، جنب المواقع اللي ما تنجح توقيتها بصدق.',
+    breadthBody: '7 أنواع مخاطر عبر 9 مواقع مُقاسة في 5 قارات. الاتساع مش الادعاء؛ القابلية للتتبع هي الادعاء. المصفوفة تقارن كل بداية مقاسة بحد ±12 يومًا ({{passing}} من {{total}} داخل الحد حاليًا)، وتعرض المواقع اللي ما تنجح توقيتها بصدق.',
     accessTitle: 'الإتاحة',
     accessBody: 'تحويل البيانات إلى صوت (اسمع التغيّر)، ولغتان إنجليزي/عربي مع دعم RTL، ولوحة ألوان صديقة لعمى الألوان، ومواصفات GitHub موثّقة (README) للمحكّمين وقارئات الشاشة.',
     honestTitle: 'الصدق',

@@ -64,7 +64,9 @@ export default function EchoMatrix() {
                       </span>
                     </td>
                     <td dir="ltr">{insufficient ? '—' : String(echo.onsetDate ?? '—').slice(0, 10)}</td>
-                    <td dir="ltr">{insufficient || error == null ? '—' : `${error} d`}</td>
+                    <td dir="ltr">
+                      {insufficient || error == null ? '—' : `${lead < 0 ? '\u2212' : '+'}${error} d`}
+                    </td>
                     <td dir="ltr">
                       {insufficient || !Number.isFinite(conf) ? '—' : `${Math.round(conf * 100)}%`}
                       {!insufficient && Number.isFinite(conf) ? (
