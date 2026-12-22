@@ -639,7 +639,7 @@ subtitle:
     detectable: 'timed',
     insufficientShort: 'insufficient',
     matrixFootnote:
-      'Error is the detected onset minus the recorded event date, in days: a negative value means the onset falls before the recorded event, a positive value after it. Sites marked insufficient have a step inside the pass-to-pass noise and are shown as measured, without an invented date.',
+      'Timing error is the detected onset minus the recorded event date, in days: a negative value means the onset falls after the recorded event (late), a positive value before it (early). Sites marked insufficient have a step inside the pass-to-pass noise and are shown as measured, without an invented date.',
   },
   impact: {
     title: 'Impact & path to real use',
@@ -1476,7 +1476,7 @@ radarCaptionSentinel:
     detectable: 'مؤرَّخ',
     insufficientShort: 'غير كافٍ',
     matrixFootnote:
-      'الخطأ هو البداية المكتشفة ناقص تاريخ الحدث المسجّل، بالأيام: القيمة السالبة تعني أن البداية قبل الحدث، والموجبة بعده. المواقع المعلّمة «غير كافٍ» خطوتها داخل ضوضاء المرورات وتُعرض كما قيست، دون تاريخ مُختلق.',
+      'خطأ التوقيت هو البداية المكتشفة ناقص تاريخ الحدث المسجّل، بالأيام: القيمة السالبة تعني أن البداية بعد الحدث (متأخرة)، والموجبة قبله (مبكّرة). المواقع المعلّمة «غير كافٍ» خطوتها داخل ضوضاء المرورات وتُعرض كما قيست، دون تاريخ مُختلق.',
   },
   impact: {
     title: 'الأثر والطريق إلى التطبيق الحقيقي',
