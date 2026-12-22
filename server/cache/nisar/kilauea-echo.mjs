@@ -9,7 +9,7 @@ export const kilaueaEcho = {
   "insufficient": true,
   "onsetDate": "2026-01-19",
   "ciLow": "2026-01-19",
-  "ciHigh": "2026-12-09",
+  "ciHigh": "2026-12-21",
   "confidence": 0.169,
   "effectSize": 1.534,
   "echoIndex": 13,
@@ -61,7 +61,7 @@ export const kilaueaEcho = {
       "change": 0.07
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-21",
       "change": 0.03
     }
   ],

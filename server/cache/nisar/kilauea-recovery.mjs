@@ -7,7 +7,7 @@
  */
 export const kilaueaRecovery = {
   "site": "kilauea",
-  "computedAt": "2026-12-21",
+  "computedAt": "2026-12-22",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "kind": "volcano",
@@ -73,8 +73,8 @@ export const kilaueaRecovery = {
       "projected": false
     },
     {
-      "day": 328,
-      "month": 10.78,
+      "day": 340,
+      "month": 11.17,
       "pct": 100,
       "projected": false
     }
@@ -126,9 +126,9 @@ export const kilaueaRecovery = {
       "vh": -17.1
     },
     {
-      "date": "2026-12-09",
-      "vv": -8.5,
-      "vh": -15.4
+      "date": "2026-12-21",
+      "vv": -9.2,
+      "vh": -16.4
     }
   ],
   "series": [
@@ -187,9 +187,9 @@ export const kilaueaRecovery = {
       "change": 0.07
     },
     {
-      "date": "2026-12-09",
-      "vv": -8.5,
-      "vh": -15.4,
+      "date": "2026-12-21",
+      "vv": -9.2,
+      "vh": -16.4,
       "change": 0.03
     }
   ],
@@ -274,6 +274,6 @@ export const kilaueaRecovery = {
   "validation": {
     "modelRmsePct": 6.6,
     "nPasses": 10,
-    "hhHvR": 0.934
+    "hhHvR": 0.908
   }
 };

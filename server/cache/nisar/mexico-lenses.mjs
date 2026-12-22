@@ -5,7 +5,7 @@
 export const lensesSnapshot = {
   "site": "mexico",
   "label": "Mexico City subsidence",
-  "computedAt": "2026-12-21",
+  "computedAt": "2026-12-22",
   "pair": {
     "before": "NISAR_L2_PR_GCOV_010_019_A_011_4005_DHDH_A_20260110T120542_20260110T120616_P05023_N_F_J_001",
     "after": "NISAR_L2_PR_GCOV_011_019_A_011_4005_DHDH_A_20260122T120542_20260122T120617_P05023_N_F_J_001"

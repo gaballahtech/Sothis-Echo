@@ -7,7 +7,7 @@
  */
 export const limpopoRecovery = {
   "site": "limpopo",
-  "computedAt": "2026-12-21",
+  "computedAt": "2026-12-22",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "kind": "wetland",

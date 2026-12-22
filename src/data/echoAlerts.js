@@ -82,13 +82,13 @@ export const echoAlerts = {
     "method": "bayesian-single-changepoint",
     "revisitDays": 12,
     "nPasses": 11,
-    "insufficient": false,
+    "insufficient": true,
     "onsetDate": "2026-11-14",
-    "ciLow": "2026-11-02",
-    "ciHigh": "2026-11-14",
-    "confidence": 0.753,
-    "effectSize": 4.987,
-    "echoIndex": 75,
+    "ciLow": "2026-10-09",
+    "ciHigh": "2026-11-26",
+    "confidence": 0.419,
+    "effectSize": 3.554,
+    "echoIndex": 42,
     "leadDays": -81,
     "withinRevisit": false,
     "timingErrorDays": 81,
@@ -141,14 +141,15 @@ export const echoAlerts = {
         "change": 0.17
       },
       {
-        "date": "2026-12-08",
-        "change": 0.17
+        "date": "2026-12-20",
+        "change": 0.11
       }
     ],
     "note": {
-      "en": "Training-free Bayesian change-point on the measured NISAR L-band series: the surface first changed at 2026-11-14 (confidence 75%, effect 5.0σ, 11 passes). Recorded event -81 d relative to the event date; uncertainty ±12 d (one revisit).",
-      "ar": "كشف تغيّر بيزي بلا تدريب على سلسلة NISAR المقاسة: تغيّر السطح أولًا في 2026-11-14 (ثقة 75%، أثر 5.0σ، 11 ممرات). الفارق الزمني -81 يومًا عن تاريخ الحدث؛ عدم اليقين ±12 يوم (دورة واحدة)."
-    }
+      "en": "The backscatter step is within the pass-to-pass noise, so a change date would be a guess. The measured series is shown instead.",
+      "ar": "خطوة الارتداد داخل ضوضاء الممرات، لذا فإن تاريخ التغير سيكون تخمينًا. تُعرض السلسلة المقاسة بدلًا من ذلك."
+    },
+    "reason": "weak-signal"
   },
   brazil: {
     "site": "brazil",
@@ -156,19 +157,19 @@ export const echoAlerts = {
     "eventDate": "2026-09-01",
     "method": "bayesian-single-changepoint",
     "revisitDays": 12,
-    "nPasses": 5,
+    "nPasses": 6,
     "insufficient": true,
     "onsetDate": "2026-09-15",
     "ciLow": "2026-09-15",
-    "ciHigh": "2026-11-26",
-    "confidence": 0.474,
-    "effectSize": 4.5,
-    "echoIndex": 47,
+    "ciHigh": "2026-12-20",
+    "confidence": 0.458,
+    "effectSize": 4.919,
+    "echoIndex": 46,
     "leadDays": -14,
     "withinRevisit": false,
     "timingErrorDays": 14,
     "baselineThresholdErrorDays": 14,
-    "baselineMidpointErrorDays": 38,
+    "baselineMidpointErrorDays": 62,
     "methodErrorDays": 14,
     "methodsAgree": true,
     "methodsAgreeCount": 4,
@@ -194,6 +195,10 @@ export const echoAlerts = {
       {
         "date": "2026-11-26",
         "change": 0.03
+      },
+      {
+        "date": "2026-12-20",
+        "change": 0.02
       }
     ],
     "note": {
@@ -288,7 +293,7 @@ export const echoAlerts = {
     "insufficient": true,
     "onsetDate": "2026-01-19",
     "ciLow": "2026-01-19",
-    "ciHigh": "2026-12-09",
+    "ciHigh": "2026-12-21",
     "confidence": 0.169,
     "effectSize": 1.534,
     "echoIndex": 13,
@@ -340,7 +345,7 @@ export const echoAlerts = {
         "change": 0.07
       },
       {
-        "date": "2026-12-09",
+        "date": "2026-12-21",
         "change": 0.03
       }
     ],

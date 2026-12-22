@@ -5,19 +5,19 @@ export const brazilEcho = {
   "eventDate": "2026-09-01",
   "method": "bayesian-single-changepoint",
   "revisitDays": 12,
-  "nPasses": 5,
+  "nPasses": 6,
   "insufficient": true,
   "onsetDate": "2026-09-15",
   "ciLow": "2026-09-15",
-  "ciHigh": "2026-11-26",
-  "confidence": 0.474,
-  "effectSize": 4.5,
-  "echoIndex": 47,
+  "ciHigh": "2026-12-20",
+  "confidence": 0.458,
+  "effectSize": 4.919,
+  "echoIndex": 46,
   "leadDays": -14,
   "withinRevisit": false,
   "timingErrorDays": 14,
   "baselineThresholdErrorDays": 14,
-  "baselineMidpointErrorDays": 38,
+  "baselineMidpointErrorDays": 62,
   "methodErrorDays": 14,
   "methodsAgree": true,
   "methodsAgreeCount": 4,
@@ -43,6 +43,10 @@ export const brazilEcho = {
     {
       "date": "2026-11-26",
       "change": 0.03
+    },
+    {
+      "date": "2026-12-20",
+      "change": 0.02
     }
   ],
   "note": {

@@ -7,7 +7,7 @@
  */
 export const bigsurRecovery = {
   "site": "bigsur",
-  "computedAt": "2026-12-21",
+  "computedAt": "2026-12-22",
   "source": "nisar-gcov-asf-h5",
   "calibrated": true,
   "kind": "wildfire",
@@ -73,8 +73,8 @@ export const bigsurRecovery = {
       "projected": false
     },
     {
-      "day": 105,
-      "month": 3.45,
+      "day": 117,
+      "month": 3.84,
       "pct": 100,
       "projected": false
     }
@@ -131,9 +131,9 @@ export const bigsurRecovery = {
       "vh": -19.5
     },
     {
-      "date": "2026-12-08",
-      "vv": -14.0,
-      "vh": -19.7
+      "date": "2026-12-20",
+      "vv": -14.7,
+      "vh": -20.1
     }
   ],
   "series": [
@@ -198,10 +198,10 @@ export const bigsurRecovery = {
       "change": 0.17
     },
     {
-      "date": "2026-12-08",
-      "vv": -14.0,
-      "vh": -19.7,
-      "change": 0.17
+      "date": "2026-12-20",
+      "vv": -14.7,
+      "vh": -20.1,
+      "change": 0.11
     }
   ],
   "measurements": {
@@ -241,8 +241,8 @@ export const bigsurRecovery = {
     0.12,
     0.18,
     0.173,
-    0.17,
-    0.17
+    0.15,
+    0.11
   ],
   "stablePulse": [
     0.03,
@@ -269,7 +269,7 @@ export const bigsurRecovery = {
   "model": {
     "name": "gompertz",
     "params": [
-      104.4524,
+      104.4512,
       3.0,
       0.3998
     ],
@@ -285,6 +285,6 @@ export const bigsurRecovery = {
   "validation": {
     "modelRmsePct": 14.4,
     "nPasses": 11,
-    "hhHvR": 0.918
+    "hhHvR": 0.906
   }
 };
